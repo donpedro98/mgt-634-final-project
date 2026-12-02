@@ -3,7 +3,8 @@
 # the author, approvals dismissed when new commits arrive, the "PR checklist" check must pass, all review
 # conversations resolved, and the rules apply to admins too. Run once by the repository owner:
 #   sh .github/setup_branch_protection.sh
-# Needs GitHub Pro (free for students with the GitHub Student Developer Pack) because the repository is private.
+# Works on a public repository with a free account. If the repository is made private again, it needs GitHub Pro
+# (free for students with the GitHub Student Developer Pack).
 set -e
 REPO=${REPO:-donpedro98/mgt-634-final-project}
 gh api -X PUT "repos/$REPO/branches/main/protection" -H "Accept: application/vnd.github+json" --input - <<'JSON'

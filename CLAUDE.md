@@ -28,7 +28,7 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 ### Data
 
 - **Never commit data.** Raw downloads go to `submission/data/`; panels, parquet files, run outputs (`output/`, `logs/`) and the ITAD key are all ignored by git. Check `git status` before every commit and stop if a data file appears.
-- **IsThereAnyDeal (ITAD) prices:** used with permission for this academic project only (`submission/docs/itad_approval_2026-11-20.md`). Never share, upload or commit the raw ITAD data, and keep this repository private. Credit isthereanydeal.com as the price source on any slide or page that uses its prices. Tell Danny before pulling ITAD data, since the approval was sent to Danny.
+- **IsThereAnyDeal (ITAD) prices:** used with permission for this academic project only (`submission/docs/itad_approval_2026-11-20.md`). Never share, upload or commit the raw ITAD data. The repository is public for now, so anything committed is visible to everyone; only aggregated results (coefficients, summaries, figures) may be committed. Credit isthereanydeal.com as the price source on any slide or page that uses its prices. Tell Danny before pulling ITAD data, since the approval was sent to Danny.
 - **The ITAD key** lives only in `~/.itad_key`. Never print it, log it, copy it, commit it or put it on a command line. Check for it with `test -s ~/.itad_key && echo present`. Every ITAD script stops by itself if the key is missing.
 - **Be polite to the APIs.** Steam: the scripts' defaults (about 1 request per second, 1.5 s for `appdetails`). ITAD: `--min-interval 3.2`, never faster. All downloaders are resumable; if one stops, run the same command again.
 - Mendeley data are CC BY 4.0; Steam data come from Steam's public web API.

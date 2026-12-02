@@ -15,7 +15,7 @@ We use **Python 3.11**, managed by **uv**, on our own computers. Do not use `pip
    - macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` (or `brew install uv`)
    - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
    - Close and reopen your terminal, then check with `uv --version`.
-3. **Clone the repository** (accept the GitHub invitation first; the repository is private):
+3. **Clone the repository** (accept the GitHub invitation first, so you can push branches):
    ```bash
    git clone https://github.com/donpedro98/mgt-634-final-project.git
    cd mgt-634-final-project/submission
@@ -110,6 +110,6 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 
 ## Rules for the data
 
-- IsThereAnyDeal gave permission for academic use in this project. **Do not share the raw ITAD price data** outside the team; our code downloads it with each person's own key. Keep this repository private.
+- IsThereAnyDeal gave permission for academic use in this project. **Do not share the raw ITAD price data** outside the team; our code downloads it with each person's own key. The repository is public for now, so anything committed is visible to everyone: never commit raw ITAD data.
 - Credit IsThereAnyDeal (isthereanydeal.com) as the price source on any slide or page that uses its prices.
 - Mendeley data are CC BY 4.0; Steam data come from Steam's public web API.
