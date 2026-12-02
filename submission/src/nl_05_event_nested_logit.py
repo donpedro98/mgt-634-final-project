@@ -21,7 +21,7 @@ Outputs: output/nested_logit/n3/{results.csv, simulation_check.json, binned_cont
 regression frame (ITAD prices) in output/nested_logit/panel/n3_frame.parquet (excluded from submission).
 
 Example:
-  sbatch --job-name=nl_n3 --mem=32G --time=02:00:00 run_py.sbatch nl_05_event_nested_logit.py
+  uv run python -I nl_05_event_nested_logit.py   # the team gave this run 32 GB of memory
 """
 import argparse
 import json

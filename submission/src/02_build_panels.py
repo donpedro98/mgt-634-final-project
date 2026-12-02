@@ -10,8 +10,8 @@ Turns the raw downloads from 01_download.py into tidy panels (runbook section 3)
   data_dictionary.md    every column documented
   build_report.json     checks, counts and missing-data numbers
 
-Usage (as a Slurm job, see 02_build_panels.sbatch):
-  python -I 02_build_panels.py --raw /gpfs/scratch60/$USER/steam_data --out output/panels
+Usage (or run 02_build_panels.sh):
+  uv run python -I 02_build_panels.py --raw ../data --out output/panels
 Refuses to overwrite: if any output file already exists, pass a new --out (e.g. output/panels_v2).
 """
 import argparse

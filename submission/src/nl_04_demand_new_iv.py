@@ -15,7 +15,7 @@ SW conditional F per endogenous variable (nl_common.sw_fstats) plus linearmodels
 Outputs: output/nested_logit/n2/results.csv, reduced_forms.csv, first_stages.csv.
 
 Example:
-  sbatch --job-name=nl_n2 --mem=32G --time=02:00:00 run_py.sbatch nl_04_demand_new_iv.py
+  uv run python -I nl_04_demand_new_iv.py   # the team gave this run 32 GB of memory
 """
 import argparse
 import json

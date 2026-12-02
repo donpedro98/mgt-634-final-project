@@ -7,7 +7,7 @@ defaults reproduce Iteration 1 exactly:
   --age0-month YYYY-MM       month at which the pre-determined age instrument is measured (default 2019-05)
   --run LABEL                adds a `run` column to results_table.csv (default: no column, as Iteration 1)
   --use-suffix SFX           copy columns ending in SFX (e.g. _wide) to the unsuffixed names (default: none)
-Usage: python -I nl_01_demand_iter1spec.py --panels output/panels_v2 --out output/nested_logit/_repro_check
+Usage: uv run python -I nl_01_demand_iter1spec.py --panels output/panels_v2 --out output/nested_logit/_repro_check
 
 Original docstring of 04_demand.py follows.
 
@@ -27,7 +27,7 @@ Specs: (a) OLS logit, (b) 2SLS logit, (c) 2SLS nested logit, (d) GMM nested logi
   (f) (c) with M x 0.5 and x 2, (g) (c) to Feb 2020, (h) (c) with zero months kept at 0.5 reviews.
 Every spec except (a) is run under both nest definitions (A2); the rival instruments follow the nest definition.
 
-Usage: python -I 04_demand.py --panels output/panels_v2 --out output/demand
+Usage: uv run python -I 04_demand.py --panels output/panels_v2 --out output/demand
 """
 import argparse
 import json

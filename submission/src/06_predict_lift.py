@@ -9,7 +9,7 @@ Models: LASSO (CV on the training set) and gradient boosting; baselines: trainin
 Split: train = events whose first week ends before the Summer 2020 sale (start <= 2020-06-18);
   test = events starting in the Summer 2020 sale window (2020-06-25 .. 2020-07-08).
 
-Usage: python -I 06_predict_lift.py --panels output/panels_v2 --out output/prediction
+Usage: uv run python -I 06_predict_lift.py --panels output/panels_v2 --out output/prediction
 """
 import argparse
 import json

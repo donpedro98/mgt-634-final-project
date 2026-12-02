@@ -15,8 +15,8 @@ instruments need (other publishers' games; tested on appid 620, 20 Nov 2026).
   Checks written to output/nested_logit/games_nests_checks.json.
 
 Examples:
-  sbatch --job-name=nl_p2 --time=02:00:00 run_py.sbatch nl_02_download_appdetails.py --data /gpfs/scratch60/$USER/steam_data
-  python -I nl_02_download_appdetails.py --data /gpfs/scratch60/$USER/steam_data --build
+  uv run python -I nl_02_download_appdetails.py --data ../data            # download only
+  uv run python -I nl_02_download_appdetails.py --data ../data --build
 """
 import argparse
 import json
@@ -175,7 +175,7 @@ def build(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="steam_data root on scratch")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--id-map", default="output/itad/id_map.parquet")
     ap.add_argument("--panels", default="output/panels_v2")
     ap.add_argument("--out", default="output/nested_logit")

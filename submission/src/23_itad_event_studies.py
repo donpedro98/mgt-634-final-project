@@ -30,7 +30,7 @@ used or edited, rule E5):
   D. compare_iterations.csv: each estimate next to Iteration 1 (and I2/I4/I5 when they exist).
 
 Example:
-  sbatch --job-name=itad_es --mem=64G --time=04:00:00 run_py.sbatch 23_itad_event_studies.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 23_itad_event_studies.py --data ../data   # the team gave this run 64 GB of memory
 """
 import argparse
 import json

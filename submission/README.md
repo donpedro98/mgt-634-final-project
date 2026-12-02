@@ -16,10 +16,11 @@ We ask whether discounts on Steam raise sales and revenue, and how they should b
 
 | Folder | Contents |
 |---|---|
-| `src/` | Every script, in pipeline order (numbered), plus the Slurm wrappers (`*.sbatch`) and the Python environment (`requirements.txt`, `requirements_itad.txt`, `pyproject.toml`, `uv.lock`). |
+| `src/` | Every script, in pipeline order (numbered), plus four shell helpers (`*.sh`) that chain several steps. |
+| `pyproject.toml`, `uv.lock`, `.python-version` | The Python environment (Python 3.11 and the exact package versions), managed with uv. |
 | `results/` | A copy of the project's `output/` folder, limited to the small result files: coefficient tables (CSV), summaries (JSON) and figures (PNG). Every number in the slides and report is read from these files. |
-| `docs/` | `DECISIONS.md` is the log of every judgment call (alternatives and reasons) and every run (Slurm job ids, checks). It is split by part, with `DECISIONS_ITAD.md` and `DECISIONS_NL.md` covering the ITAD expansion and the nested logit. `ITERATIONS.md` compares Iteration 1 (18 Nov) with Iteration 2 (20 Nov), and `itad_approval_2026-11-20.md` records the data permission. |
-| `docs/process/` | The runbooks that Claude Code followed on the Yale cluster, with the checkpoints where the team decided, and the handoff files between sessions. |
+| `docs/` | `DECISIONS.md` is the log of every judgment call (alternatives and reasons) and every run, with the checks on it. It is split by part, with `DECISIONS_ITAD.md` and `DECISIONS_NL.md` covering the ITAD expansion and the nested logit. `ITERATIONS.md` compares Iteration 1 (18 Nov) with Iteration 2 (20 Nov), and `itad_approval_2026-11-20.md` records the data permission. |
+| `docs/process/` | The runbooks that Claude Code followed to build Iterations 1 and 2, with the checkpoints where the team decided, and the handoff files between sessions. These and the decision logs record how the results were first produced, so they describe that setup, not the uv workflow below. |
 
 **Not included (too large or not ours to redistribute):**
 
@@ -44,51 +45,59 @@ Under our agreement with IsThereAnyDeal, the raw ITAD price data are not redistr
 
 ## Environment
 
-- Python 3.11 with the packages in `src/requirements.txt` (Iteration 1) and `src/requirements_itad.txt` (Iteration 2). The main ones are pandas, numpy, pyarrow, statsmodels, linearmodels, scikit-learn, matplotlib and reportlab.
-- On the Yale SOM cluster we used `module load python/3.11.11-wepq` and a venv at `~/venvs/steam`.
+- Python 3.11, managed with [uv](https://docs.astral.sh/uv/). From this folder, run `uv sync` once; uv installs Python 3.11 if needed and the exact versions in `uv.lock` (the ones the results were produced with). The main packages are pandas, numpy, pyarrow, statsmodels, linearmodels, scikit-learn, scipy, matplotlib and reportlab.
+- Optional: `uv sync --group ppml` adds `pyfixest` for the Poisson (PPML) robustness check, which has not been run yet.
 - `01_download.py` uses only the standard library.
-- Scripts are run from the folder that holds them and write into `./output/...`. To reuse the results shipped here, copy `results/` to `output/` next to the scripts.
+- Scripts are run from `src/` and write into `src/output/...` (ignored by git). To reuse the results shipped here, copy `results/` to `src/output/`.
 - Every script refuses to overwrite an existing output folder, so give re-runs a new `--out`.
-- `run_py.sbatch` exits 0 even if Python fails, so check the log for `Traceback`.
+- Raw downloads go to `data/` in this folder (also ignored by git), about 8 GB. To keep them elsewhere, set `DATA` to another folder.
+- Some steps are memory-hungry. When the team first ran them, `23_itad_event_studies.py` was given 64 GB, `22_build_itad_panels.py`, `14_rule_timed_events.py` and `23d_rank_refwindow.py` 48 GB, and several others 32 GB (each script's usage note says how much). These were allocations, not measured peaks, so smaller machines may still work, but expect those steps to be slow or fail on a laptop.
 
 ## How to run it (pipeline order)
 
-Raw data go to a scratch folder; below `DATA=/gpfs/scratch60/$USER/steam_data`. On a laptop, any folder works and the `sbatch ... run_py.sbatch` wrapper can be replaced by `python -I`. Exact commands and job ids for every run are logged in `docs/DECISIONS*.md`.
+All commands run from `src/`, with `DATA=../data`. Use Git Bash on Windows for the `.sh` helpers. The exact commands behind the shipped results are logged in `docs/DECISIONS*.md`.
+
+```bash
+cd src
+DATA=../data
+```
 
 **Iteration 1: 2019–20, Mendeley prices**
 
 ```bash
-sbatch 01_download.sbatch                         # Mendeley + review histograms + appdetails (~75 min, resumable)
-sbatch 02_build_panels.sbatch output/panels_v2    # game-day / game-month / spells panels
-sbatch run_py.sbatch 03_event_study.py --panels output/panels_v2 --out output/event_study          # daily players event study
-sbatch run_py.sbatch 04_demand.py --panels output/panels_v2 --out output/demand                    # IV logit / nested logit (fails validity rules)
-sbatch run_py.sbatch 04b_demand_diagnostics.py --panels output/panels_v2 --out output/demand/diagnostics
-sbatch run_py.sbatch 04c_alpha_event_study.py --panels output/panels_v2 --out output/demand/event_alpha  # alpha = 0.137
-sbatch run_py.sbatch 05_optimal_discount.py --panels output/panels_v2 --alpha <alpha from headline.json> --out output/optimal_v2
-sbatch run_py.sbatch 06_predict_lift.py --panels output/panels_v2 --out output/prediction
-sbatch run_py.sbatch 10_download_topsellers.py --data $DATA --out output/topsellers
-sbatch run_py.sbatch 12_download_news.py --data $DATA                                           # then 03_event_study_v2.py --exclude-news ...
+sh 01_download.sh                                 # Mendeley + review histograms + appdetails (~75 min, resumable)
+sh 02_build_panels.sh output/panels_v2            # game-day / game-month / spells panels
+uv run python -I 03_event_study.py --panels output/panels_v2 --out output/event_study          # daily players event study
+uv run python -I 04_demand.py --panels output/panels_v2 --out output/demand                    # IV logit / nested logit (fails validity rules)
+uv run python -I 04b_demand_diagnostics.py --panels output/panels_v2 --out output/demand/diagnostics
+uv run python -I 04c_alpha_event_study.py --panels output/panels_v2 --out output/demand/event_alpha  # alpha = 0.137
+uv run python -I 05_optimal_discount.py --panels output/panels_v2 --alpha output/demand/event_alpha/headline.json --out output/optimal_v2
+uv run python -I 06_predict_lift.py --panels output/panels_v2 --out output/prediction
+sh event_study_robustness.sh                      # reference window and slope-matched controls (~1 h)
+uv run python -I 10_download_topsellers.py --data $DATA --out output/topsellers
+uv run python -I 12_download_news.py --data $DATA                                          # then 03_event_study_v2.py --exclude-news ...
 ```
 
 **Iteration 2: 2019–2026, ITAD prices and weekly revenue rank**
 
 ```bash
-sbatch run_py.sbatch 18_itad_preflight.py --data $DATA            # key check, API test, rate limits
-sbatch run_py.sbatch 19_build_topsellers_long.py --data $DATA     # weekly top 100, 2019-2026 (after 10_ with a later --through)
-sbatch run_py.sbatch 20_itad_lookup.py --data $DATA               # Steam appid -> ITAD id
-sbatch --time=04:00:00 run_py.sbatch 21_itad_history.py --data $DATA --min-interval 3.2   # price histories (resumable)
-sbatch --mem=48G run_py.sbatch 22_build_itad_panels.py --data $DATA --require-complete    # panels + validation vs Mendeley
-sbatch run_py.sbatch 22a_download_review_histograms.py --data $DATA                       # reviews for the added games
-sbatch --mem=64G run_py.sbatch 23_itad_event_studies.py --data $DATA   # weekly rank, payoff, alpha by tier (X6)
-sbatch run_py.sbatch 23b_payoff_pretrend.py --data $DATA               # payoff against the pre-dip baseline
-sbatch run_py.sbatch 23d_rank_refwindow.py                             # rank study, weeks -4..-2 reference
-sbatch --mem=32G run_py.sbatch 24_cooldown_change.py --data $DATA      # 2022 cool-down natural experiment (X7)
-sbatch run_py.sbatch 14_rule_timed_events.py                           # rule-timed vs freely timed discounts
-sbatch run_py.sbatch 15_saturation.py --out output/saturation_v2 --extra-specs   # discount fatigue
-sbatch s4_i7b.sbatch                                                   # event-study fixes (reference window, slope matching)
-sbatch nl_pipeline.sbatch                                              # nested logit: nl_02 -> nl_03 -> N1 -> N2 -> N3 -> N4
-sbatch --mem=16G run_py.sbatch 07_build_report_v2.py                   # full report PDF (next free report/final_report_vN.pdf)
+uv run python -I 18_itad_preflight.py --data $DATA            # key check, API test, rate limits
+uv run python -I 19_build_topsellers_long.py --data $DATA     # weekly top 100, 2019-2026 (after 10_ with a later --through)
+uv run python -I 20_itad_lookup.py --data $DATA               # Steam appid -> ITAD id
+uv run python -I 21_itad_history.py --data $DATA --min-interval 3.2   # price histories (~3.3 h, resumable)
+uv run python -I 22_build_itad_panels.py --data $DATA --require-complete   # panels + validation vs Mendeley
+uv run python -I 22a_download_review_histograms.py --data $DATA            # reviews for the added games
+uv run python -I 23_itad_event_studies.py --data $DATA        # weekly rank, payoff, alpha by tier (X6)
+uv run python -I 23b_payoff_pretrend.py --data $DATA          # payoff against the pre-dip baseline
+uv run python -I 23d_rank_refwindow.py                        # rank study, weeks -4..-2 reference
+uv run python -I 24_cooldown_change.py --data $DATA           # 2022 cool-down natural experiment (X7)
+uv run python -I 14_rule_timed_events.py                      # rule-timed vs freely timed discounts
+sh nl_pipeline.sh                                             # nested logit: nl_02 -> nl_03 -> N1 -> N2 -> N3 -> N4 (~2-3 h)
+uv run python -I 15_saturation.py --out output/saturation_v2 --extra-specs   # discount fatigue (needs the nested logit panel)
+uv run python -I 07_build_report_v2.py                        # full report PDF (next free report/final_report_vN.pdf)
 ```
+
+`pilot_analysis.py` and `api_feasibility_check.py` are the pilot scripts from the proposal stage and are not part of the pipeline.
 
 ## Where each headline number comes from
 
@@ -108,7 +117,7 @@ sbatch --mem=16G run_py.sbatch 07_build_report_v2.py                   # full re
 
 ## How we used AI
 
-Claude Code ran the pipeline on the Yale SOM cluster from written runbooks (`docs/process/`):
+Claude Code ran the pipeline from written runbooks (`docs/process/`):
 
 - downloading, building panels, estimating and drafting;
 - under fixed rules: never overwrite an output, every number from `output/`, one-request-per-second scraping;

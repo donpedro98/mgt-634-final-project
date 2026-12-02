@@ -11,7 +11,7 @@ Output (new folder): output/itad/event_studies_refwindow/ {rank_refwindow_summar
 reproduction_check.json}
 
 Example:
-  sbatch --job-name=s4_rankref --mem=48G --time=01:00:00 run_py.sbatch 23d_rank_refwindow.py
+  uv run python -I 23d_rank_refwindow.py   # the team gave this run 48 GB of memory
 """
 import argparse
 import importlib.util

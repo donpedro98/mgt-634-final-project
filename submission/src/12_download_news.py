@@ -13,8 +13,8 @@ the flags is_update / is_announcement (definitions below). Refuses to overwrite 
   is_dev_update    is_update & is_announcement (excludes press articles whose title mentions an update)
 
 Examples:
-  python -I 12_download_news.py --data /gpfs/scratch60/$USER/steam_data --limit 5 --out output/_test_news
-  sbatch --job-name=news run_py.sbatch 12_download_news.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 12_download_news.py --data ../data --limit 5 --out output/_test_news
+  uv run python -I 12_download_news.py --data ../data
 """
 import argparse
 import json
@@ -181,7 +181,7 @@ def build_panel(ids, raw_dir, out, lf):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="raw data folder, e.g. /gpfs/scratch60/$USER/steam_data")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--out", default="output/news", help="panel output folder (must not already hold outputs)")
     ap.add_argument("--panels", default="output/panels_v2", help="folder with games.parquet")
     ap.add_argument("--sleep", type=float, default=1.0, help="seconds between requests (default 1.0)")

@@ -20,7 +20,7 @@ F >= 10 per endogenous variable: SW F for N2, linearmodels partial F for N1 (Ite
   6. figures: forest plot of alpha and lambda (all specs, valid marked), N3 binned scatter for controls, diversion by nest.
 
 Example:
-  sbatch --job-name=nl_n4 --mem=32G --time=01:00:00 run_py.sbatch nl_06_implications.py
+  uv run python -I nl_06_implications.py   # the team gave this run 32 GB of memory
 """
 import argparse
 import json

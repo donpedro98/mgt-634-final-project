@@ -22,7 +22,7 @@ Outputs (refuses to overwrite; panels hold ITAD prices and are excluded from the
   output/itad/history_coverage.json, event_counts_by_year.csv, build_report.json
 
 Example:
-  sbatch --job-name=itad_panels --mem=48G run_py.sbatch 22_build_itad_panels.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 22_build_itad_panels.py --data ../data   # the team gave this run 48 GB of memory
 """
 import argparse
 import glob
@@ -272,7 +272,7 @@ def load_reviews(raw, ids):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="steam_data root on scratch")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--itad", default="output/itad")
     ap.add_argument("--panels", default="output/panels_v2")
     ap.add_argument("--convention", default="", choices=["", *CONVENTIONS], help="force a day convention")

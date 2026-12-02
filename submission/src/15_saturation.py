@@ -23,7 +23,7 @@ Specs: all events; publisher-timed only; before / from the Mar 2022 cool-down ch
 Output: output/saturation/ {saturation_results.csv, events_summary.json}
 
 Example:
-  sbatch --job-name=s4_i8 --mem=32G --time=01:00:00 run_py.sbatch 15_saturation.py
+  uv run python -I 15_saturation.py   # the team gave this run 32 GB of memory
 """
 import argparse
 import json

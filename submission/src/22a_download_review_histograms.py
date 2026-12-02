@@ -8,7 +8,7 @@ Standard library only; resumable (skips files on disk); failures in _failed_last
 Steam, not ITAD: no key involved. Polite rate: 1 request per second.
 
 Example:
-  sbatch --job-name=hist_ts --time=02:00:00 run_py.sbatch 22a_download_review_histograms.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 22a_download_review_histograms.py --data ../data
 """
 import argparse
 import json
@@ -55,7 +55,7 @@ def fetch(url, tries=5, timeout=60):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="steam_data root on scratch")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--id-map", default="output/itad/id_map.parquet")
     ap.add_argument("--sleep", type=float, default=1.0)
     ap.add_argument("--limit", type=int, default=0, help="fetch at most this many (test)")

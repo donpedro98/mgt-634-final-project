@@ -18,7 +18,7 @@ rule - free with its SE (same regression, so the shared controls are accounted f
 Output: output/rule_timed/ {rule_timed_summary.csv, coefs_rule_timed.csv, gap_counts.csv}
 
 Example:
-  sbatch --job-name=s4_i6 --mem=48G --time=01:00:00 run_py.sbatch 14_rule_timed_events.py
+  uv run python -I 14_rule_timed_events.py   # the team gave this run 48 GB of memory
 """
 import argparse
 import importlib.util

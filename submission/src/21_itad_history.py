@@ -13,7 +13,7 @@ Mendeley games are requested first, then top-seller-only games. ITAD enforced 10
 5-minute window on 20 Nov 2026 (documented: 1000), so the full run uses --min-interval 3.2.
 
 Example:
-  sbatch --job-name=itad_hist run_py.sbatch 21_itad_history.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 21_itad_history.py --data ../data
   ... --max 20      # small test run
 """
 import argparse
@@ -32,7 +32,7 @@ SINCE = "2019-01-01T00:00:00Z"
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="steam_data root on scratch")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--id-map", default="output/itad/id_map.parquet")
     ap.add_argument("--max", type=int, default=0, help="request at most this many ITAD ids (0 = all)")
     ap.add_argument("--min-interval", type=float, default=ic.MIN_INTERVAL,

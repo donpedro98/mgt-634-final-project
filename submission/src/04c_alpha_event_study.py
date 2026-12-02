@@ -14,7 +14,7 @@ Outcomes: y = ln s_jt - ln s_0t (the logit left-hand side) and price_avg. With g
   alpha = -(response of y) / (response of price): 2SLS of y on price, instruments treated x 1[k = 0] and
   treated x 1[k = +1], controls treated x 1[k = -3], treated x 1[k = -2]. SEs clustered by game.
 
-Usage: python -I 04c_alpha_event_study.py --panels output/panels_v2 --out output/demand/event_alpha
+Usage: uv run python -I 04c_alpha_event_study.py --panels output/panels_v2 --out output/demand/event_alpha
 """
 import argparse
 import importlib.util

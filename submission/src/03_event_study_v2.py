@@ -9,7 +9,7 @@ Model, on the stacked data: y = sum_k b_k 1[event day = k] x treated + game x st
   y = log(players_mean + 1), SEs clustered by game. Panels are balanced within stack, so the two-way FE are removed
   exactly by two-way demeaning within stack.
 
-Usage: python -I 03_event_study.py --panels output/panels_v2 --out output/event_study
+Usage: uv run python -I 03_event_study.py --panels output/panels_v2 --out output/event_study
 Refuses to overwrite existing outputs; pass a new --out for a rerun.
 
 v2 (Iteration 2, IMPROVEMENTS_RUNBOOK.md rule 7): a copy of 03_event_study.py with extra options. With no new flags it

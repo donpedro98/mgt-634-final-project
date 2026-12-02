@@ -5,7 +5,7 @@ instrument set (sale interactions only, rival characteristics only, each instrum
 and the sale_share control. Also reports the reduced form (demeaned y on each instrument).
 Reuses the data and share code of 04_demand.py.
 
-Usage: python -I 04b_demand_diagnostics.py --panels output/panels_v2 --out output/demand/diagnostics
+Usage: uv run python -I 04b_demand_diagnostics.py --panels output/panels_v2 --out output/demand/diagnostics
 """
 import argparse
 import importlib.util

@@ -9,9 +9,8 @@ Do NOT use the item price fields (best_purchase_option): they show today's price
 price in that week. The chart is the top 100 only.
 
 Examples:
-  python -I 10_download_topsellers.py --data /gpfs/scratch60/$USER/steam_data --out output/topsellers
-  python -I 10_download_topsellers.py --data DIR --skip-panel --through 2026-11-17   # extend raw download only
-  sbatch --job-name=topsellers run_py.sbatch 10_download_topsellers.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 10_download_topsellers.py --data ../data --out output/topsellers
+  uv run python -I 10_download_topsellers.py --data DIR --skip-panel --through 2026-11-17   # extend raw download only
 """
 import argparse
 import glob
@@ -202,7 +201,7 @@ def build_panel(raw_dir, weeks, panels, out, lf):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="raw data folder, e.g. /gpfs/scratch60/$USER/steam_data")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--out", default="output/topsellers", help="panel output folder (must not already hold outputs)")
     ap.add_argument("--panels", default="output/panels_v2", help="folder with games.parquet and spells.parquet")
     ap.add_argument("--through", default="", help="last week to download, YYYY-MM-DD (default 2020-09-01); "

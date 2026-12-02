@@ -21,7 +21,7 @@ Threats to report: Steam Deck launch (25 Feb 2022) and the 2022 discount-rule ch
 post-COVID demand decline (month FE absorb common shocks); the groups are selected on behaviour (pre-trends shown).
 
 Example:
-  sbatch --job-name=itad_cd --mem=32G --time=01:00:00 run_py.sbatch 24_cooldown_change.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 24_cooldown_change.py --data ../data   # the team gave this run 32 GB of memory
 """
 import argparse
 import importlib.util

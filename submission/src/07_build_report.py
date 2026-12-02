@@ -4,7 +4,7 @@ Every number in the text and tables is read from output/ (and DECISIONS.md for t
 Figure 1 (the sale calendar) is drawn here from output/panels_v2; all other figures come from the phase outputs.
 Never overwrites: writes report/final_report.pdf, or final_report_v2.pdf, _v3, ... if earlier versions exist.
 
-Usage: python -I 07_build_report.py
+Usage: uv run python -I 07_build_report.py
 """
 import glob
 import json

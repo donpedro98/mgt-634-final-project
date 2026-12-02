@@ -22,7 +22,7 @@ Outputs (new files only; refuses to overwrite):
   output/itad/event_studies/figures/fig_payoff_pretrend.png
 
 Example:
-  sbatch --job-name=itad_g6 --mem=32G --time=01:00:00 run_py.sbatch 23b_payoff_pretrend.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 23b_payoff_pretrend.py --data ../data   # the team gave this run 32 GB of memory
 """
 import argparse
 import importlib.util

@@ -7,13 +7,13 @@
    POST /lookup/id/shop/61/v1             bulk Steam appid -> ITAD id
    GET  /games/history/v2                 price log, country=US, shops=61, since=2019-01-01
 3. Writes output/itad/preflight.json (no key, no raw prices: only statuses, counts and dates).
-   Raw responses go to scratch (<data>/itad/preflight/), per rule E3.
+   Raw responses go to the raw data folder (<data>/itad/preflight/), per rule E3.
 
 About 5 requests, at most 1 per second. Never overwrites: if preflight.json exists it writes
 preflight_v2.json, _v3, ...
 
 Example:
-  sbatch --job-name=itad_pre run_py.sbatch 18_itad_preflight.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 18_itad_preflight.py --data ../data
 """
 import argparse
 import json
@@ -48,7 +48,7 @@ def rate_headers(h):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", required=True, help="steam_data root on scratch")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--out", default="output/itad")
     a = ap.parse_args()
     raw_dir = os.path.join(a.data, "itad", "preflight")

@@ -7,7 +7,7 @@ Appids to map:
     the appid is a Mendeley game). Kept: 0 = game, 14 (Call of Duty MW3 / BO6), and missing types
     (F1 2019, MahjongSoul and a few unnamed items; unmatched ones are reported).
 Bulk lookup POST /lookup/id/shop/61/v1 in batches of 100 (no documented maximum), at most 1 request
-per second (itad_common). Raw responses go to scratch <data>/itad/lookup/ (resumable: batches already
+per second (itad_common). Raw responses go to <data>/itad/lookup/ (resumable: batches already
 saved are not re-requested).
 
 Outputs (refuses to overwrite):
@@ -16,7 +16,7 @@ Outputs (refuses to overwrite):
   output/itad/id_map_coverage.json   shares found by source list; the exclusion counts
 
 Example:
-  sbatch --job-name=itad_lookup run_py.sbatch 20_itad_lookup.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 20_itad_lookup.py --data ../data
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ NON_GAME_TYPES = [4, 6, 10, 11]   # Steam chart item_type: DLC, software, hardwa
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="steam_data root on scratch")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--panels", default="output/panels_v2")
     ap.add_argument("--topsellers", default="output/itad/topsellers_2019_2026.parquet")
     ap.add_argument("--out", default="output/itad")

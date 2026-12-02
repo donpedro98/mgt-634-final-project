@@ -1,6 +1,6 @@
 """Download everything the Steam discount project needs (MGT 634 final project).
 
-Standard library only, so it runs on the cluster's system python3 (3.9+) with nothing
+Standard library only, so it runs on any Python 3.9 or later with nothing
 to install. Every step is resumable: rerun the same command and it skips what is done.
 
 Steps (run all by default, or pick with --steps):
@@ -12,9 +12,9 @@ Steps (run all by default, or pick with --steps):
                   (Steam's API does not go further back). Not in the default run.
 
 Examples:
-  python3 -I 01_download.py --out /gpfs/scratch60/$USER/steam_data                 # full run
-  python3 -I 01_download.py --out DIR --steps histograms --limit 5                # quick test
-  python3 -I 01_download.py --out DIR --steps mendeley --mendeley-files "application*,PriceHistory.zip"
+  uv run python -I 01_download.py --out ../data                 # full run
+  uv run python -I 01_download.py --out DIR --steps histograms --limit 5                # quick test
+  uv run python -I 01_download.py --out DIR --steps mendeley --mendeley-files "application*,PriceHistory.zip"
 """
 import argparse
 import fnmatch
@@ -194,7 +194,7 @@ def step_recent_reviews(out, ids, sleep, limit, max_pages, lf):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", required=True, help="data folder, e.g. /gpfs/scratch60/$USER/steam_data")
+    ap.add_argument("--out", required=True, help="data folder, e.g. ../data")
     ap.add_argument("--steps", default="mendeley,histograms,appdetails",
                     help="comma list from: mendeley,histograms,appdetails,recent_reviews")
     ap.add_argument("--limit", type=int, default=0, help="only fetch this many apps per step (for testing)")

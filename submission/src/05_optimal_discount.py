@@ -11,7 +11,7 @@ alpha options (output/demand/event_alpha/headline.json):
   headline  = D, all event months (Checkpoint B, B2);   headline -1 SE / +1 SE (sensitivity)
   D_salefree = D, sale-free event months (13 events);   A = sale calendar as instrument (upper);  B = month FE (lower)
 
-Usage: python -I 05_optimal_discount.py --panels output/panels_v2 --alpha output/demand/event_alpha/headline.json --out output/optimal
+Usage: uv run python -I 05_optimal_discount.py --panels output/panels_v2 --alpha output/demand/event_alpha/headline.json --out output/optimal
 """
 import argparse
 import importlib.util

@@ -9,7 +9,7 @@ output/itad/topsellers_2019_2026.parquet with one row per week x rank:
 Does not touch output/topsellers/ (the other session's 2019-2020 panel). Refuses to overwrite.
 
 Example:
-  sbatch --job-name=ts_long run_py.sbatch 19_build_topsellers_long.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I 19_build_topsellers_long.py --data ../data
 """
 import argparse
 import glob
@@ -25,7 +25,7 @@ FIRST_WEEK = date(2019, 1, 1)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", required=True, help="steam_data root on scratch")
+    ap.add_argument("--data", required=True, help="raw data folder, e.g. ../data")
     ap.add_argument("--panels", default="output/panels_v2", help="folder with games.parquet (Mendeley sample)")
     ap.add_argument("--out", default="output/itad")
     ap.add_argument("--through", default="", help="last week_start to include, YYYY-MM-DD (default: last file on disk)")

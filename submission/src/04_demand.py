@@ -14,7 +14,7 @@ Specs: (a) OLS logit, (b) 2SLS logit, (c) 2SLS nested logit, (d) GMM nested logi
   (f) (c) with M x 0.5 and x 2, (g) (c) to Feb 2020, (h) (c) with zero months kept at 0.5 reviews.
 Every spec except (a) is run under both nest definitions (A2); the rival instruments follow the nest definition.
 
-Usage: python -I 04_demand.py --panels output/panels_v2 --out output/demand
+Usage: uv run python -I 04_demand.py --panels output/panels_v2 --out output/demand
 """
 import argparse
 import json

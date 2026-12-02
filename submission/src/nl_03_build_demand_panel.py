@@ -5,7 +5,7 @@ plus panel/spells.parquet (the ITAD spells in the column layout nl_01 reads) and
 
 Inputs (read-only): output/itad/panels/{game_month_itad, spells_itad}.parquet, sale_windows_itad.csv;
 output/nested_logit/games_nests.parquet (P2); output/panels_v2/games.parquet and game_month.parquet (check);
-output/itad/cooldown/groups.csv (X7 constrained games); review histograms in both scratch folders.
+output/itad/cooldown/groups.csv (X7 constrained games); review histograms in both raw data folders.
 
 Rows: game-months 2019-01..2026-10 with >= 15 observed price days, price > 0, age >= 0 (when known).
 Samples (flag columns): in_mendeley; in_wide = all paid games with a nest and no P2 exclusion.
@@ -15,7 +15,7 @@ Copied code (rule L2): reviews parser from 23_itad_event_studies.py load_reviews
 up/down votes; running review totals and rival instruments from 02_build_panels.py (lines 421-470).
 
 Example:
-  sbatch --job-name=nl_p3 --mem=32G --time=01:00:00 run_py.sbatch nl_03_build_demand_panel.py --data /gpfs/scratch60/$USER/steam_data
+  uv run python -I nl_03_build_demand_panel.py --data ../data   # the team gave this run 32 GB of memory
 """
 import argparse
 import json
