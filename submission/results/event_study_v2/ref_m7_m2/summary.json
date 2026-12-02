@@ -1,0 +1,252 @@
+{
+ "settings": {
+  "panels": "output/panels_v2",
+  "ref_window": [
+   -7,
+   -2
+  ],
+  "window": [
+   -14,
+   21
+  ],
+  "omitted": -1,
+  "pretrend_days": [
+   -14,
+   -2
+  ],
+  "week1": [
+   0,
+   6
+  ],
+  "late": [
+   15,
+   21
+  ],
+  "n_match": 5,
+  "seed": 634,
+  "outcome": "log(players_mean + 1)",
+  "cluster": "appid"
+ },
+ "platform_stacks": [
+  {
+   "stack": 1,
+   "name": "Summer 2019",
+   "start": "2019-06-25",
+   "treated": 1323,
+   "controls": 131,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 2,
+   "name": "Halloween 2019",
+   "start": "2019-10-28",
+   "treated": 849,
+   "controls": 331,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 3,
+   "name": "Autumn 2019",
+   "start": "2019-11-26",
+   "treated": 1193,
+   "controls": 176,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 4,
+   "name": "Winter 2019",
+   "start": "2019-12-19",
+   "treated": 1300,
+   "controls": 124,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 5,
+   "name": "Lunar New Year 2020",
+   "start": "2020-01-23",
+   "treated": 1130,
+   "controls": 257,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 6,
+   "name": "Summer 2020",
+   "start": "2020-06-25",
+   "treated": 1287,
+   "controls": 136,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  }
+ ],
+ "platform": {
+  "week1": {
+   "beta": 0.1876,
+   "se": 0.0116,
+   "pct": 20.6379,
+   "ci_lo_pct": 17.9374,
+   "ci_hi_pct": 23.4002
+  },
+  "late_days_15_21": {
+   "beta": 0.1343,
+   "se": 0.0121,
+   "pct": 14.3701,
+   "ci_lo_pct": 11.6867,
+   "ci_hi_pct": 17.1178
+  },
+  "pretrend": {
+   "F": 2.559,
+   "df1": 12,
+   "df2": 1492,
+   "p": 0.0023501096708157003
+  },
+  "n_rows": 296532,
+  "n_stacks": 6,
+  "n_treated_units": 7082,
+  "n_control_units": 1155,
+  "n_treated_games": 1432,
+  "n_clusters": 1493
+ },
+ "platform_clean_stacks": [
+  {
+   "stack": 1,
+   "name": "Summer 2019",
+   "start": "2019-06-25",
+   "treated": 1173,
+   "controls": 131,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 2,
+   "name": "Halloween 2019",
+   "start": "2019-10-28",
+   "treated": 627,
+   "controls": 331,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 3,
+   "name": "Autumn 2019",
+   "start": "2019-11-26",
+   "treated": 921,
+   "controls": 176,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 4,
+   "name": "Winter 2019",
+   "start": "2019-12-19",
+   "treated": 1128,
+   "controls": 124,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 5,
+   "name": "Lunar New Year 2020",
+   "start": "2020-01-23",
+   "treated": 974,
+   "controls": 257,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  },
+  {
+   "stack": 6,
+   "name": "Summer 2020",
+   "start": "2020-06-25",
+   "treated": 1125,
+   "controls": 136,
+   "dropped_players_gt10pct": 0,
+   "dropped_players_any_missing": 0
+  }
+ ],
+ "platform_clean_treated": {
+  "week1": {
+   "beta": 0.2141,
+   "se": 0.0117,
+   "pct": 23.8791,
+   "ci_lo_pct": 21.0677,
+   "ci_hi_pct": 26.7557
+  },
+  "late_days_15_21": {
+   "beta": 0.1722,
+   "se": 0.0124,
+   "pct": 18.7915,
+   "ci_lo_pct": 15.9402,
+   "ci_hi_pct": 21.7129
+  },
+  "pretrend": {
+   "F": 4.987,
+   "df1": 12,
+   "df2": 1489,
+   "p": 3.623747331290527e-08
+  },
+  "n_rows": 255708,
+  "n_stacks": 6,
+  "n_treated_units": 5948,
+  "n_control_units": 1155,
+  "n_treated_games": 1424,
+  "n_clusters": 1490
+ },
+ "publisher_candidate_events": 4139,
+ "publisher_events_dropped_window_touches_sale": 685,
+ "publisher_events_dropped_players_missing": 0,
+ "publisher_events_dropped_too_few_controls": 0,
+ "publisher": {
+  "week1": {
+   "beta": 0.4627,
+   "se": 0.0108,
+   "pct": 58.828,
+   "ci_lo_pct": 55.5091,
+   "ci_hi_pct": 62.2178
+  },
+  "late_days_15_21": {
+   "beta": 0.2152,
+   "se": 0.0086,
+   "pct": 24.0093,
+   "ci_lo_pct": 21.9349,
+   "ci_hi_pct": 26.119
+  },
+  "pretrend": {
+   "F": 2.247,
+   "df1": 12,
+   "df2": 1499,
+   "p": 0.008231044715589613
+  },
+  "n_rows": 746064,
+  "n_stacks": 3454,
+  "n_treated_units": 3454,
+  "n_control_units": 17270,
+  "n_treated_games": 1230,
+  "n_clusters": 1500
+ },
+ "pilot_comparison": {
+  "pilot_platform_week1_pct": 36.0,
+  "now_platform_week1_pct": 20.6,
+  "pilot_publisher_week1_pct": 61.0,
+  "now_publisher_week1_pct": 58.8,
+  "note": "pilot = raw change vs the pre-week, no control group; now = difference from controls with FE"
+ },
+ "platform_pre_level_cutoffs_players": [
+  34.3,
+  136.0
+ ],
+ "publisher_pre_level_cutoffs_players": [
+  31.6,
+  133.6
+ ],
+ "decay_check": {
+  "platform_late_pct": 14.37,
+  "publisher_late_pct": 24.01,
+  "platform_day21_pct": 8.41,
+  "publisher_day21_pct": 20.62
+ },
+ "run_seconds": 28
+}

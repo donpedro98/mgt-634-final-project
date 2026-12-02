@@ -1,0 +1,62 @@
+{
+ "games_requested": 1507,
+ "games_with_raw_file": 1507,
+ "games_missing_raw_file": 0,
+ "stop_reasons": {
+  "reached_stop_date": 1464,
+  "feed_exhausted": 43
+ },
+ "items_downloaded_incl_outside_window": 76534,
+ "items_2019-03-01_to_2020-08-31": 14695,
+ "games_with_any_item": 992,
+ "games_with_any_update": 413,
+ "items_is_update": 3511,
+ "items_is_announcement": 10765,
+ "items_is_dev_update": 3322,
+ "items_external": 14403,
+ "is_update_by_rule": {
+  "feedname_steam_updates": 17,
+  "feedlabel_contains_Update": 17,
+  "title_regex": 3511
+ },
+ "top_feednames": {
+  "steam_community_announcements": 10748,
+  "rps": 1960,
+  "eurogamer": 795,
+  "pcgamer": 635,
+  "steam_announce": 243,
+  "PCGamesN": 168,
+  "steam_release": 32,
+  "The Loadout": 27,
+  "Strategy Gamer": 18,
+  "steam_updates": 17,
+  "portal2_blog": 14,
+  "GamingOnLinux": 10,
+  "l4d_blog": 10,
+  "PC Gamer": 7,
+  "Wargamer.com": 6
+ },
+ "top_feedlabels": {
+  "Community Announcements": 10748,
+  "Rock, Paper, Shotgun": 1960,
+  "Eurogamer": 795,
+  "PC Gamer": 642,
+  "Announcement": 243,
+  "PCGamesN": 168,
+  "Product Release": 32,
+  "The Loadout": 27,
+  "Strategy Gamer": 18,
+  "Product Update": 17,
+  "Portal 2 Blog": 14,
+  "GamingOnLinux": 10,
+  "L4D Blog": 10,
+  "Wargamer.com": 6,
+  "pressakey.com": 5
+ },
+ "definitions": {
+  "is_update": "feedname == steam_updates | 'Update' in feedlabel | title ~ /update|patch|hotfix/i",
+  "is_announcement": "feedname in ['steam_community_announcements', 'steam_updates'] (is_external_url is True for every post)",
+  "is_dev_update": "is_update & is_announcement",
+  "date": "UTC calendar day of the post"
+ }
+}

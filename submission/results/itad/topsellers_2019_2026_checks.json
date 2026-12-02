@@ -1,0 +1,50 @@
+{
+ "first_week": "2019-01-01",
+ "last_week": "2026-11-10",
+ "weeks_expected": 411,
+ "weeks_missing_on_disk": [],
+ "weeks_loaded": 411,
+ "weeks_distinct_echoed": 411,
+ "no_duplicate_weeks": true,
+ "echoed_equals_requested": true,
+ "all_weeks_tuesday": true,
+ "rows_per_week_min_max": [
+  100,
+  100
+ ],
+ "weeks_not_exactly_ranks_1_to_100": [],
+ "appid_unique_within_week": true,
+ "rows": 41100,
+ "distinct_appids_ever_top100": 3046,
+ "distinct_appids_ever_top100_item_type_0": 2428,
+ "item_type_counts_rows": {
+  "0": 38399,
+  "4": 1760,
+  "10": 702,
+  "<NA>": 95,
+  "14": 86,
+  "6": 52,
+  "11": 6
+ },
+ "distinct_mendeley_games_ever_top100": 279,
+ "distinct_appids_by_year": {
+  "2019": 708,
+  "2020": 623,
+  "2021": 618,
+  "2022": 646,
+  "2023": 664,
+  "2024": 698,
+  "2025": 679,
+  "2026": 698
+ },
+ "mendeley_rows_per_week_mean_by_year": {
+  "2019": 47.66,
+  "2020": 37.83,
+  "2021": 31.81,
+  "2022": 26.87,
+  "2023": 23.17,
+  "2024": 19.85,
+  "2025": 15.33,
+  "2026": 14.0
+ }
+}

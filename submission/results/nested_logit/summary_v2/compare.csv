@@ -1,0 +1,32 @@
+source,spec,alpha,alpha_se,lam,valid,note,price,elasticity_median,p_star_median,diversion_median
+Iteration 1 Table 2,a_ols_logit,0.046707307054787435,0.005471131661843913,0.0,True,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,b_2sls_logit_genre,-0.0027501783611207993,0.008647708781185738,0.0,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,c_2sls_nl_genre,0.014796527342753496,0.015055546052172797,-0.8477675809243657,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,d_gmm_nl_genre,-0.0029694413200673786,0.01727667176430223,-1.1418280239661671,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,e_2sls_nl_monthfe_genre,-0.004374798208671038,0.0059914154083997835,0.2737389449904484,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,f_2sls_nl_M0.5_genre,0.014817880929214322,0.015085302233747854,-0.8513246165687081,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,f_2sls_nl_M2_genre,0.014785553294622833,0.015040713003541883,-0.845994232488338,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,g_2sls_nl_precovid_genre,-0.061338748256814846,0.014809480224208131,-0.3861593440434081,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,h_2sls_nl_pseudo_genre,0.011978295911585501,0.015409321768022427,-0.6886085215119415,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,b_2sls_logit_tag,0.013605508249680622,0.008135331302966176,0.0,True,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,c_2sls_nl_tag,-0.014146874919145347,0.024101723797772923,-1.8783848521502726,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,d_gmm_nl_tag,-0.02401332046977389,0.0242843166469792,-1.8969810892243348,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,e_2sls_nl_monthfe_tag,0.003762796061711482,0.004185500886465304,0.48818147661518196,True,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,f_2sls_nl_M0.5_tag,-0.01424398653532144,0.024176884977236926,-1.8872520658659244,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,f_2sls_nl_M2_tag,-0.01409882820412367,0.024064361706394224,-1.8739765084811095,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,g_2sls_nl_precovid_tag,-0.07082736253711852,0.016713717024632344,-0.521253519081804,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 Table 2,h_2sls_nl_pseudo_tag,-0.009154935031020495,0.022743123225734768,-1.4596786395448564,False,Iteration 1 rule: sign and nesting only,,,,
+Iteration 1 headline,event-study alpha,0.137,0.018,0.0,True,,,,,
+X6 (Gate C),"event-study alpha, 2019-2026",0.152,0.008,0.0,True,log-price elasticity -3.65,,,,
+N1,N1.0|b_2sls_logit_genre,0.015795082701232838,,0.0,True,,dollar,-0.2988203923801982,63.310871230313,0.0014216779091084859
+N1,N1.0|b_2sls_logit_tag,0.022101208994997956,,0.0,True,,dollar,-0.41812328994305153,45.246413768415174,0.0014216765115600922
+N1,N1.1|b_2sls_logit_genre,0.022126262944142955,,0.0,True,,dollar,-0.4185972748569512,45.19518047373684,0.0014216788816046367
+N1,N1.1|e_2sls_nl_monthfe_genre,0.013219638781489499,,0.6723171826567105,True,,dollar,-0.7606882184378476,24.793346297987426,0.6725933190411912
+N1,N1.1|e_2sls_nl_monthfe_tag,0.016428327710362844,,0.23576817696404434,True,,dollar,-0.4063033730233856,46.52297452653793,0.23668486746973594
+N1,N1.2|e_2sls_nl_monthfe_genre,0.02134307202535751,,0.2616082528482567,True,,dollar,-0.5461138583006868,34.5994734172145,0.2624709778279915
+N3,4_iv_rule_timed_rivals,0.041267382066141674,,0.1380595866781891,True,,dollar,-0.9055954822568367,20.887737284562608,0.1392002164214671
+N3,5a_before_2022-03,0.04614966778671358,,0.057133487577512604,True,,dollar,-0.9259726625189966,20.431043782899522,0.058452776128572366
+N3,6a_mendeley_genre,0.05645821587431978,,0.02569018781166206,True,,dollar,-1.096268522619233,17.257351689003507,0.02706628345968947
+N3,6b_mendeley_tag,0.057799484482484544,,0.0006539266472194273,True,,dollar,-1.0941991149553263,17.28989298898977,0.00207453448094037
+plain logit,"X6 alpha (dollar), lambda = 0",0.152,,0.0,True,,dollar,-2.8756227808952812,6.578950309012479,0.001421674497578876
+plain logit,"X6 elasticity (log price), lambda = 0",3.65,,0.0,True,,log,-3.649998368560606,,0.0014216742464497041

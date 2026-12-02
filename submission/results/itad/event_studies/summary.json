@@ -1,0 +1,164 @@
+{
+ "decisions": "sample=all games; COVID kept; platform windows=all 34",
+ "estimator_reviews": "log-OLS, units with q>0 in all 7 months (pyfixest not installed)",
+ "price_source": "IsThereAnyDeal (isthereanydeal.com)",
+ "A_universe_games": 919,
+ "monthly_games_with_reviews": 3630,
+ "monthly_games_without_reviews": 2,
+ "compare": [
+  {
+   "estimate": "rank_publisher_top100_wk0_1_pp",
+   "itad_2019_2026": 18.959560760310712,
+   "itad_se": 0.719255869099497,
+   "itad_source": "revenue_rank_summary.csv",
+   "iteration1": 58.7,
+   "iteration1_source": "Iteration 1 daily event study, log players (not revenue)",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "different outcome: ITAD = top-100 probability (sales); Iteration 1 = log players"
+  },
+  {
+   "estimate": "rank_publisher_top100_wk2_6_pp",
+   "itad_2019_2026": 3.5870977960115376,
+   "itad_se": 0.38954571852891007,
+   "itad_source": "revenue_rank_summary.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": ""
+  },
+  {
+   "estimate": "rank_platform_top100_wk0_1_pp",
+   "itad_2019_2026": 12.415315280818199,
+   "itad_se": 1.0315294216242894,
+   "itad_source": "revenue_rank_summary.csv",
+   "iteration1": 22.9,
+   "iteration1_source": "Iteration 1 daily event study, log players (not revenue)",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "different outcome: ITAD = top-100 probability (sales); Iteration 1 = log players"
+  },
+  {
+   "estimate": "rank_platform_top100_wk2_6_pp",
+   "itad_2019_2026": 3.447423799576533,
+   "itad_se": 0.5585803979248187,
+   "itad_source": "revenue_rank_summary.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": ""
+  },
+  {
+   "estimate": "net_payoff_R_upper_months",
+   "itad_2019_2026": 1.4504478122445594,
+   "itad_se": 0.11084329991821573,
+   "itad_source": "payoff_summary.csv",
+   "iteration1": NaN,
+   "iteration1_source": "no Iteration 1 counterpart",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": ""
+  },
+  {
+   "estimate": "net_payoff_R_lower_months",
+   "itad_2019_2026": -0.7009258627344684,
+   "itad_se": 0.07638941806513316,
+   "itad_source": "payoff_summary.csv",
+   "iteration1": NaN,
+   "iteration1_source": "no Iteration 1 counterpart",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": ""
+  },
+  {
+   "estimate": "alpha_dollar_all_event_months_pooled",
+   "itad_2019_2026": 0.15184939516711385,
+   "itad_se": 0.007549772988087448,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": 0.137,
+   "iteration1_source": "output/demand/event_alpha/headline.json robustness_all_months (team's headline at Checkpoint B; 151 events, Mendeley 2019-08..2020-06; sale-free variant: 0.185, 13 events)",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=1105, F=713, Hansen J p=0.00648"
+  },
+  {
+   "estimate": "alpha_dollar_all_event_months_mendeley_iter1_window_2019-08_2020-06",
+   "itad_2019_2026": 0.15125668418731386,
+   "itad_se": 0.018135110078858246,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": 0.137,
+   "iteration1_source": "output/demand/event_alpha/headline.json robustness_all_months (team's headline at Checkpoint B; 151 events, Mendeley 2019-08..2020-06; sale-free variant: 0.185, 13 events)",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=147, F=153, Hansen J p=0.000327"
+  },
+  {
+   "estimate": "alpha_dollar_all_event_months_tier_lt10",
+   "itad_2019_2026": 0.4047726204565784,
+   "itad_se": 0.04667432778045321,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=159, F=199, Hansen J p=0.537"
+  },
+  {
+   "estimate": "alpha_dollar_all_event_months_tier_10to20",
+   "itad_2019_2026": 0.24436425696566516,
+   "itad_se": 0.015508906806673448,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=426, F=601, Hansen J p=0.0271"
+  },
+  {
+   "estimate": "alpha_dollar_all_event_months_tier_ge20",
+   "itad_2019_2026": 0.10446262418237594,
+   "itad_se": 0.00722255463131467,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=520, F=610, Hansen J p=0.0196"
+  },
+  {
+   "estimate": "alpha_dollar_sale_free_event_months_pooled",
+   "itad_2019_2026": 0.140191166910658,
+   "itad_se": 0.015917672107705488,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=240, F=168, Hansen J p=0.00349"
+  },
+  {
+   "estimate": "alpha_dollar_sale_free_event_months_tier_10to20",
+   "itad_2019_2026": 0.1351322112643196,
+   "itad_se": 0.033153522231062556,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=69, F=97, Hansen J p=0.00467"
+  },
+  {
+   "estimate": "alpha_dollar_sale_free_event_months_tier_ge20",
+   "itad_2019_2026": 0.12144057017203799,
+   "itad_se": 0.016427135672018478,
+   "itad_source": "alpha_by_tier.csv",
+   "iteration1": NaN,
+   "iteration1_source": "",
+   "iteration2_I2_I4_I5": null,
+   "iteration2_source": "not yet produced by the other session (checked 20 Nov)",
+   "note": "n_events=154, F=186, Hansen J p=0.0159"
+  }
+ ]
+}

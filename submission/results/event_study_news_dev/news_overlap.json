@@ -1,0 +1,18 @@
+{
+ "news_file": "output/news/news_items.parquet",
+ "news_days": 7,
+ "news_flag": "is_dev_update",
+ "events": 3454,
+ "events_with_update": 204,
+ "share_events_with_update": 0.0591,
+ "control_units": 17270,
+ "share_controls_with_update": 0.0393,
+ "share_events_with_announcement": 0.1836,
+ "share_controls_with_announcement": 0.0878,
+ "share_event_games_with_any_news": 0.6757,
+ "share_control_units_with_any_news": 0.6354,
+ "note": "update/announcement within +-news_days of the event start; controls = the matched controls of the same events, evaluated on the same calendar days (so the comparison holds dates fixed)",
+ "diff_events_minus_controls": 0.0198,
+ "diff_se": 0.0041,
+ "events_dropped": 204
+}

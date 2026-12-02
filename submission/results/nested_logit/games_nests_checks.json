@@ -1,0 +1,43 @@
+{
+ "mendeley_games": 1507,
+ "nest_rule_reproduces_mendeley": 1507,
+ "mendeley_with_appdetails_genres": 1463,
+ "appdetails_order_same_nest": 1415,
+ "appdetails_sorted_same_nest": 1414,
+ "added_games": 2166,
+ "added_missing_file": 0,
+ "added_success_false": 11,
+ "added_type_counts": {
+  "game": 2155,
+  "nan": 11
+ },
+ "added_free": 121,
+ "added_no_genre": 13,
+ "added_no_release_date": 11,
+ "added_nest_genre": {
+  "Action": 1232,
+  "Adventure": 291,
+  "Simulation": 151,
+  "Indie": 150,
+  "RPG": 129,
+  "Casual": 119,
+  "Strategy": 56,
+  "Other": 38
+ },
+ "added_nest_genre_alpha": {
+  "Action": 1232,
+  "Adventure": 291,
+  "Simulation": 151,
+  "Indie": 150,
+  "RPG": 129,
+  "Casual": 119,
+  "Strategy": 56,
+  "Other": 38
+ },
+ "added_nest_order_vs_alpha_same": 2166,
+ "exclusions": {
+  "None": 3541,
+  "free_to_play": 121,
+  "success_false_or_missing": 11
+ }
+}

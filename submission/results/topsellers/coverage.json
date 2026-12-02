@@ -1,0 +1,36 @@
+{
+ "weeks": 88,
+ "first_week": "2019-01-01",
+ "last_week": "2020-09-01",
+ "rows": 8800,
+ "distinct_appids": 926,
+ "non_game_rows_item_type_ne_0": 689,
+ "distinct_in_sample_games": 248,
+ "in_sample_game_weeks": 3916,
+ "in_sample_rows_per_week_mean": 44.5,
+ "in_sample_rows_per_week_min_max": [
+  32,
+  62
+ ],
+ "in_sample_games_with_ge4_weeks_2019-05_2020-07": 96,
+ "spells_starting_in_window": 13257,
+ "share_spells_starting_in_top100": 0.0596,
+ "clean_custom_spells_starting_in_window": 4347,
+ "share_clean_custom_spells_starting_in_top100": 0.0876,
+ "n_clean_custom_spells_starting_in_top100": 381,
+ "meets_100_game_target": true,
+ "checks": {
+  "weeks_requested": 88,
+  "weeks_distinct_echoed": 88,
+  "no_duplicate_weeks": true,
+  "echoed_equals_requested": true,
+  "all_weeks_tuesday": true,
+  "rows_per_week_min_max": [
+   100,
+   100
+  ],
+  "ranks_1_to_100_unique_every_week": true,
+  "appid_unique_within_week": true
+ },
+ "note": "in_sample = appid in output/panels_v2/games.parquet. A spell 'starts in the top 100' if the game is ranked in the Steam week (Tue-Mon) containing its start day. Spells are those in spells.parquet whose start falls between the first week_start and the last week's Monday."
+}

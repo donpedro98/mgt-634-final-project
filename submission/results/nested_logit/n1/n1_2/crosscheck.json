@@ -1,0 +1,13 @@
+{
+ "review_response": {
+  "theta": 1.2040856753560711,
+  "se": 0.0458876110545823,
+  "note": "within-game, month FE: log(reviews + 0.5) on share_days_disc x depth; descriptive (discount timing is endogenous)",
+  "implied_pct_50off_full_month": 82.58448979402289
+ },
+ "median_list_price": 19.990000000000002,
+ "model_implied_pct_50off_full_month": {
+  "a_ols_logit": 0.45433147626174897,
+  "e_2sls_nl_monthfe_genre": 33.49629793343798
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "timestamp": "2026-11-20T15:17:41+00:00",
+ "key_file": {
+  "path": "~/.itad_key",
+  "regular_file": true,
+  "mode": "600",
+  "key_length": 40
+ },
+ "key_test": {
+  "test_request": "GET /games/lookup/v1?appid=620",
+  "test_status": 200,
+  "test_found": true,
+  "test_game": {
+   "id": "018d937f-21e1-728e-86d7-9acb3c59f2bb",
+   "title": "Portal 2",
+   "type": "game"
+  }
+ },
+ "auth": "ITAD-API-Key header (key never in URLs)",
+ "limits": {
+  "source": "https://docs.isthereanydeal.com/ (OpenAPI 2.11.0, read 2026-11-20)",
+  "documented": "1000 requests per 5-minute window (accounts with verified email); 429 + Retry-After when exceeded",
+  "used": "1 request at a time, min 1.0 s between requests, honour Retry-After, 60 s wait on bare 429, stop after 5 errors in a row"
+ },
+ "endpoints": {
+  "GET /service/shops/v1": {
+   "status": 200,
+   "n_shops": 35,
+   "steam": {
+    "id": 61,
+    "title": "Steam",
+    "deals": 21685,
+    "games": 335296,
+    "update": "2026-11-20T16:15:21+01:00"
+   }
+  },
+  "POST /lookup/id/shop/{shop}/v1": {
+   "status": 200,
+   "sent": [
+    "app/620",
+    "app/220",
+    "app/730",
+    "app/1"
+   ],
+   "returned_keys": [
+    "app/1",
+    "app/220",
+    "app/620",
+    "app/730"
+   ],
+   "n_found": 3,
+   "app620_matches_single_lookup": true
+  },
+  "GET /games/history/v2": {
+   "status": 200,
+   "params": {
+    "country": "US",
+    "shops": 61,
+    "since": "2019-01-01T00:00:00Z"
+   },
+   "n_entries": 84,
+   "n_null_deal": 0,
+   "earliest": "2019-01-01T01:00:00+01:00",
+   "latest": "2026-10-08T19:19:57+02:00",
+   "entries_by_year": {
+    "2019": 11,
+    "2020": 8,
+    "2021": 10,
+    "2022": 8,
+    "2023": 16,
+    "2024": 12,
+    "2025": 12,
+    "2026": 7
+   },
+   "shops_in_response": [
+    61
+   ],
+   "currencies": [
+    "USD"
+   ],
+   "cut_values": [
+    0,
+    72,
+    80,
+    90
+   ],
+   "order": "newest first",
+   "reaches_2019": true
+  }
+ },
+ "rate_headers_seen": {},
+ "n_requests": 4
+}

@@ -1,0 +1,140 @@
+{
+ "note": "linear small-change approximation; exact when lambda = 0, overstates lambda and understates alpha when lambda > 0, more so for larger price changes",
+ "grid": [
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.5,
+   "b1": 0.3003776183342395,
+   "b2": -0.19344560252402995,
+   "alpha_hat": 0.10693201581020953,
+   "lambda_hat": 0.6440080442637275,
+   "b1_theory": 0.3,
+   "b2_theory": -0.15,
+   "depth": [
+    0.2,
+    0.8
+   ],
+   "frac_month": 1.0
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.5,
+   "b1": 0.3002232891896589,
+   "b2": -0.17063430485007444,
+   "alpha_hat": 0.12958898433958446,
+   "lambda_hat": 0.5683579888510257,
+   "b1_theory": 0.3,
+   "b2_theory": -0.15,
+   "depth": [
+    0.2,
+    0.8
+   ],
+   "frac_month": 0.4
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.5,
+   "b1": 0.2999802365906486,
+   "b2": -0.15793944757446218,
+   "alpha_hat": 0.14204078901618641,
+   "lambda_hat": 0.5264995099993387,
+   "b1_theory": 0.3,
+   "b2_theory": -0.15,
+   "depth": [
+    0.05,
+    0.3
+   ],
+   "frac_month": 0.4
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.2,
+   "b1": 0.18751035815722605,
+   "b2": -0.04673968131053312,
+   "alpha_hat": 0.14077067684669292,
+   "lambda_hat": 0.24926453007647845,
+   "b1_theory": 0.18749999999999997,
+   "b2_theory": -0.0375,
+   "depth": [
+    0.2,
+    0.8
+   ],
+   "frac_month": 1.0
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.2,
+   "b1": 0.18749389931087737,
+   "b2": -0.041201431240951256,
+   "alpha_hat": 0.14629246806992613,
+   "lambda_hat": 0.21974811656477708,
+   "b1_theory": 0.18749999999999997,
+   "b2_theory": -0.0375,
+   "depth": [
+    0.2,
+    0.8
+   ],
+   "frac_month": 0.4
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.2,
+   "b1": 0.18746590408403918,
+   "b2": -0.03898374709274805,
+   "alpha_hat": 0.14848215699129114,
+   "lambda_hat": 0.2079511326778229,
+   "b1_theory": 0.18749999999999997,
+   "b2_theory": -0.0375,
+   "depth": [
+    0.05,
+    0.3
+   ],
+   "frac_month": 0.4
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.0,
+   "b1": 0.14999999999999994,
+   "b2": -1.1256740778622397e-17,
+   "alpha_hat": 0.14999999999999994,
+   "lambda_hat": 7.504493852414934e-17,
+   "b1_theory": 0.15,
+   "b2_theory": -0.0,
+   "depth": [
+    0.2,
+    0.8
+   ],
+   "frac_month": 1.0
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.0,
+   "b1": 0.15000000000000016,
+   "b2": -1.1389360327138882e-17,
+   "alpha_hat": 0.15000000000000016,
+   "lambda_hat": 7.592906884759246e-17,
+   "b1_theory": 0.15,
+   "b2_theory": -0.0,
+   "depth": [
+    0.2,
+    0.8
+   ],
+   "frac_month": 0.4
+  },
+  {
+   "true_alpha": 0.15,
+   "true_lambda": 0.0,
+   "b1": 0.1499999999999999,
+   "b2": 5.253111148718986e-18,
+   "alpha_hat": 0.1499999999999999,
+   "lambda_hat": -3.502074099145993e-17,
+   "b1_theory": 0.15,
+   "b2_theory": -0.0,
+   "depth": [
+    0.05,
+    0.3
+   ],
+   "frac_month": 0.4
+  }
+ ]
+}

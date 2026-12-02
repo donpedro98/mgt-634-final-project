@@ -1,0 +1,112 @@
+{
+ "coef_max_abs_diff": 0.0,
+ "np_point": [
+  {
+   "spec": "pooled",
+   "outcome": "R_upper",
+   "new": 1.4504478122445594,
+   "published": 1.4504478122445594,
+   "identical": true
+  },
+  {
+   "spec": "pooled",
+   "outcome": "R_lower",
+   "new": -0.7009258627344684,
+   "published": -0.7009258627344684,
+   "identical": true
+  },
+  {
+   "spec": "period_2019-20",
+   "outcome": "R_upper",
+   "new": 1.7241239204141883,
+   "published": 1.7241239204141883,
+   "identical": true
+  },
+  {
+   "spec": "period_2019-20",
+   "outcome": "R_lower",
+   "new": -0.637256062318058,
+   "published": -0.637256062318058,
+   "identical": true
+  },
+  {
+   "spec": "period_2021-Mar2022",
+   "outcome": "R_upper",
+   "new": 1.757960645523524,
+   "published": 1.757960645523524,
+   "identical": true
+  },
+  {
+   "spec": "period_2021-Mar2022",
+   "outcome": "R_lower",
+   "new": -0.20977891253131775,
+   "published": -0.20977891253131775,
+   "identical": true
+  },
+  {
+   "spec": "period_Apr2022+",
+   "outcome": "R_upper",
+   "new": 1.268491826136148,
+   "published": 1.268491826136148,
+   "identical": true
+  },
+  {
+   "spec": "period_Apr2022+",
+   "outcome": "R_lower",
+   "new": -0.827124386870414,
+   "published": -0.827124386870414,
+   "identical": true
+  },
+  {
+   "spec": "mendeley_only",
+   "outcome": "R_upper",
+   "new": 1.4909097139262344,
+   "published": 1.4909097139262344,
+   "identical": true
+  },
+  {
+   "spec": "mendeley_only",
+   "outcome": "R_lower",
+   "new": -1.0708869261382912,
+   "published": -1.0708869261382912,
+   "identical": true
+  }
+ ],
+ "np_boot": [
+  {
+   "spec": "pooled",
+   "outcome": "R_upper",
+   "identical": true,
+   "np_ci_lo": [
+    1.237894996911937,
+    1.237894996911937
+   ],
+   "np_ci_hi": [
+    1.6485043109992923,
+    1.6485043109992923
+   ],
+   "np_boot_se": [
+    0.11084329991821573,
+    0.11084329991821573
+   ]
+  },
+  {
+   "spec": "pooled",
+   "outcome": "R_lower",
+   "identical": true,
+   "np_ci_lo": [
+    -0.8453024354872973,
+    -0.8453024354872973
+   ],
+   "np_ci_hi": [
+    -0.548252400925004,
+    -0.548252400925004
+   ],
+   "np_boot_se": [
+    0.07638941806513316,
+    0.07638941806513316
+   ]
+  }
+ ],
+ "all_identical": true
+}

@@ -1,0 +1,53 @@
+{
+ "spec": "b_2sls_logit_tag",
+ "label": "(b) 2SLS logit",
+ "estimator": "2sls",
+ "nested": false,
+ "nest_def": "tag",
+ "month_fe": false,
+ "m_factor": 1.0,
+ "sample": "2019-01..2026-10",
+ "zeros": "dropped",
+ "n": 124363,
+ "n_games": 1503,
+ "alpha": 0.0092358273784746,
+ "alpha_se": 0.005626406871244176,
+ "lambda": 0.0,
+ "lambda_se": 0.0,
+ "valid": true,
+ "instruments": [
+  "z_sale_x_logage0",
+  "z_sale_x_typdepth",
+  "z_sale_x_noprev",
+  "n_rivals_tag",
+  "n_rivals_disc_tag",
+  "rival_score_sum_tag",
+  "rival_score_mean_tag",
+  "rival_age_mean_tag"
+ ],
+ "coefs": {
+  "log_age": -0.8748365491318298,
+  "cum_score_prev": 5.911752553603183,
+  "december": -0.03816375569538171,
+  "sale_share": 0.9165541850087361,
+  "price_avg": -0.0092358273784746
+ },
+ "ses": {
+  "log_age": 0.03156667788975465,
+  "cum_score_prev": 0.5192461287428214,
+  "december": 0.005856930674400279,
+  "sale_share": 0.052735607840483735,
+  "price_avg": 0.005626406871244176
+ },
+ "elasticity_mean": -0.15827003116155636,
+ "elasticity_median": -0.13844501742774207,
+ "elasticity_p10": -0.2769824609821013,
+ "elasticity_p90": -0.03869811242640692,
+ "share_elastic": 0.0002090653972644597,
+ "fs_price_avg_F": 380.25297232827097,
+ "fs_price_avg_partialR2": 0.00027530657482965903,
+ "fs_price_avg_sheaR2": 0.0002753065748305558,
+ "hansen_J": 571.2569556366018,
+ "hansen_J_p": 3.7571649912579184e-119,
+ "hansen_J_df": 7
+}

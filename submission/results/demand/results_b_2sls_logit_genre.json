@@ -1,0 +1,53 @@
+{
+ "spec": "b_2sls_logit_genre",
+ "label": "(b) 2SLS logit",
+ "estimator": "2sls",
+ "nested": false,
+ "nest_def": "genre",
+ "month_fe": false,
+ "m_factor": 1.0,
+ "sample": "2019-05..2020-07",
+ "zeros": "dropped",
+ "n": 20006,
+ "n_games": 1457,
+ "alpha": -0.0027501783611207993,
+ "alpha_se": 0.008647708781185738,
+ "lambda": 0.0,
+ "lambda_se": 0.0,
+ "valid": false,
+ "instruments": [
+  "z_sale_x_logage0",
+  "z_sale_x_typdepth",
+  "z_sale_x_noprev",
+  "n_rivals_genre",
+  "n_rivals_disc_genre",
+  "rival_score_sum_genre",
+  "rival_score_mean_genre",
+  "rival_age_mean_genre"
+ ],
+ "coefs": {
+  "log_age": 0.7725599904194135,
+  "cum_score_prev": 5.181314383980934,
+  "december": -0.3578931414527679,
+  "sale_share": 2.502504424991211,
+  "price_avg": 0.0027501783611207993
+ },
+ "ses": {
+  "log_age": 0.0714206461642306,
+  "cum_score_prev": 1.0109416494887065,
+  "december": 0.016302846710851082,
+  "sale_share": 0.09308659903377882,
+  "price_avg": 0.008647708781185738
+ },
+ "elasticity_mean": 0.04902590702387382,
+ "elasticity_median": 0.04122517192119192,
+ "elasticity_p10": 0.011889937310450623,
+ "elasticity_p90": 0.09389248877623774,
+ "share_elastic": 0.0,
+ "fs_price_avg_F": 279.40017829158614,
+ "fs_price_avg_partialR2": 0.036403150217813374,
+ "fs_price_avg_sheaR2": 0.03640315021781352,
+ "hansen_J": 427.93794854057194,
+ "hansen_J_p": 2.4201154047180704e-88,
+ "hansen_J_df": 7
+}

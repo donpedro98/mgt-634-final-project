@@ -1,0 +1,165 @@
+{
+ "all_identical": true,
+ "rows": [
+  {
+   "design": "publisher",
+   "spec": "pooled",
+   "outcome": "top100",
+   "new": 0.18959560760310712,
+   "published": 0.18959560760310712,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "pooled",
+   "outcome": "neg_log_rank",
+   "new": 0.17613321470521004,
+   "published": 0.17613321470521004,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "period_2019-20",
+   "outcome": "top100",
+   "new": 0.3309505521370047,
+   "published": 0.3309505521370047,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "period_2019-20",
+   "outcome": "neg_log_rank",
+   "new": 0.35910919251985024,
+   "published": 0.35910919251985024,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "period_2021-Mar2022",
+   "outcome": "top100",
+   "new": 0.22487243424733458,
+   "published": 0.22487243424733458,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "period_2021-Mar2022",
+   "outcome": "neg_log_rank",
+   "new": 0.23837123788802422,
+   "published": 0.23837123788802422,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "period_Apr2022+",
+   "outcome": "top100",
+   "new": 0.1553940741254023,
+   "published": 0.1553940741254023,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "period_Apr2022+",
+   "outcome": "neg_log_rank",
+   "new": 0.12941218032141433,
+   "published": 0.12941218032141433,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "mendeley_only",
+   "outcome": "top100",
+   "new": 0.21808376995354334,
+   "published": 0.21808376995354334,
+   "identical": true
+  },
+  {
+   "design": "publisher",
+   "spec": "mendeley_only",
+   "outcome": "neg_log_rank",
+   "new": 0.2248892647040382,
+   "published": 0.2248892647040382,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "pooled",
+   "outcome": "top100",
+   "new": 0.12415315280818198,
+   "published": 0.12415315280818198,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "pooled",
+   "outcome": "neg_log_rank",
+   "new": 0.11199110800129071,
+   "published": 0.11199110800129071,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "period_2019-20",
+   "outcome": "top100",
+   "new": 0.17357302780143746,
+   "published": 0.17357302780143746,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "period_2019-20",
+   "outcome": "neg_log_rank",
+   "new": 0.21243697351633928,
+   "published": 0.21243697351633928,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "period_2021-Mar2022",
+   "outcome": "top100",
+   "new": 0.12830345443122024,
+   "published": 0.12830345443122024,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "period_2021-Mar2022",
+   "outcome": "neg_log_rank",
+   "new": 0.1059229735275042,
+   "published": 0.1059229735275042,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "period_Apr2022+",
+   "outcome": "top100",
+   "new": 0.11420003667526163,
+   "published": 0.11420003667526163,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "period_Apr2022+",
+   "outcome": "neg_log_rank",
+   "new": 0.09432256852321191,
+   "published": 0.09432256852321191,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "mendeley_only",
+   "outcome": "top100",
+   "new": 0.1416528616791889,
+   "published": 0.1416528616791889,
+   "identical": true
+  },
+  {
+   "design": "platform",
+   "spec": "mendeley_only",
+   "outcome": "neg_log_rank",
+   "new": 0.10326102904799729,
+   "published": 0.10326102904799729,
+   "identical": true
+  }
+ ]
+}

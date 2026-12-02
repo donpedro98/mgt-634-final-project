@@ -1,0 +1,345 @@
+{
+ "run_started": "2026-11-18 03:00:23",
+ "settings": {
+  "COOLDOWN_DAYS": 42,
+  "PLAYER_START": "2019-03-01",
+  "months": [
+   "2019-05",
+   "2020-07"
+  ],
+  "nests": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Casual",
+   "RPG",
+   "Strategy",
+   "Simulation"
+  ],
+  "MAU": {
+   "2019": 95000000.0,
+   "2020": 120400000.0
+  },
+  "full_sample": false,
+  "DROP_TYPES": [
+   "dlc",
+   "mod"
+  ],
+  "RELEASED_BEFORE": "2019-05-01"
+ },
+ "price_files": 1512,
+ "price_rows": 725268,
+ "price_duplicate_rows": 0,
+ "price_err_final_gt_initial": 0,
+ "price_err_discount_gt_100": 0,
+ "price_err_discount_negative": 0,
+ "sale_runs_before_length_filter": 7,
+ "median_daily_share_discounted": 0.0648,
+ "sale_threshold": 0.3,
+ "sale_windows_found": [
+  [
+   "2019-06-25",
+   "2019-07-08"
+  ],
+  [
+   "2019-10-28",
+   "2019-10-31"
+  ],
+  [
+   "2019-11-26",
+   "2019-12-02"
+  ],
+  [
+   "2019-12-19",
+   "2020-01-01"
+  ],
+  [
+   "2020-01-23",
+   "2020-01-26"
+  ],
+  [
+   "2020-06-25",
+   "2020-07-08"
+  ]
+ ],
+ "sale_windows_match_pilot": true,
+ "cooldown_gap_evidence": {
+  "next_custom": {
+   "n": 2024,
+   "share_lt_14": 0.1502,
+   "share_lt_28": 0.3172,
+   "share_lt_42": 0.4615,
+   "p01": 2.0,
+   "p05": 4.0,
+   "median": 42.0
+  },
+  "next_platform": {
+   "n": 3550,
+   "share_lt_14": 0.2099,
+   "share_lt_28": 0.4372,
+   "share_lt_42": 0.5994,
+   "p01": 1.0,
+   "p05": 2.0,
+   "median": 32.0
+  }
+ },
+ "vs_pilot": {
+  "price_games": {
+   "pilot": 1512,
+   "now": 1512,
+   "match": true
+  },
+  "price_days": {
+   "pilot": 494,
+   "now": 494,
+   "match": true
+  },
+  "share_game_days_discounted": {
+   "pilot": 0.159,
+   "now": 0.159,
+   "match": true
+  },
+  "spells": {
+   "pilot": 13297,
+   "now": 13297,
+   "match": true
+  },
+  "depth_median": {
+   "pilot": 70.0,
+   "now": 70.0,
+   "match": true
+  }
+ },
+ "vs_pilot_all_match": true,
+ "meta_games": 1512,
+ "meta_appdetails_ok": 1471,
+ "meta_genre_source_counts": {
+  "mendeley": 1473,
+  "none": 34,
+  "appdetails": 5
+ },
+ "meta_publisher_source_counts": {
+  "mendeley": 1494,
+  "appdetails": 12,
+  "none": 6
+ },
+ "meta_release_source_counts": {
+  "mendeley": 1493,
+  "appdetails": 15,
+  "none": 4
+ },
+ "meta_nest_genre_counts": {
+  "Action": 712,
+  "Adventure": 171,
+  "Indie": 158,
+  "Simulation": 104,
+  "Casual": 100,
+  "RPG": 96,
+  "Strategy": 94,
+  "Other": 77
+ },
+ "meta_nest_tag_counts": {
+  "Action": 413,
+  "Strategy": 268,
+  "RPG": 203,
+  "Simulation": 192,
+  "Indie": 185,
+  "Adventure": 158,
+  "Casual": 73,
+  "Other": 20
+ },
+ "meta_first_listed_genre_counts": {
+  "Action": 701,
+  "Adventure": 170,
+  "Indie": 157,
+  "Casual": 96,
+  "RPG": 93,
+  "Strategy": 92,
+  "Simulation": 84,
+  "Racing": 34,
+  "nan": 34,
+  "Violent": 9,
+  "Utilities": 6,
+  "Animation & Modeling": 6
+ },
+ "meta_genre_lists_alphabetical_share": 0.925,
+ "meta_has_indie_genre": 705,
+ "meta_types": {
+  "game": 1508,
+  "dlc": 3,
+  "mod": 1
+ },
+ "meta_nest_genre_x_tag": {
+  "Action|Action": 392,
+  "Action|Adventure": 71,
+  "Action|Casual": 19,
+  "Action|Indie": 87,
+  "Action|Other": 1,
+  "Action|RPG": 67,
+  "Action|Simulation": 34,
+  "Action|Strategy": 41,
+  "Adventure|Adventure": 84,
+  "Adventure|Casual": 5,
+  "Adventure|Indie": 31,
+  "Adventure|Other": 1,
+  "Adventure|RPG": 35,
+  "Adventure|Simulation": 7,
+  "Adventure|Strategy": 8,
+  "Casual|Casual": 41,
+  "Casual|Indie": 22,
+  "Casual|RPG": 1,
+  "Casual|Simulation": 22,
+  "Casual|Strategy": 14,
+  "Indie|Casual": 1,
+  "Indie|Indie": 35,
+  "Indie|RPG": 16,
+  "Indie|Simulation": 40,
+  "Indie|Strategy": 66,
+  "Other|Action": 21,
+  "Other|Adventure": 3,
+  "Other|Casual": 7,
+  "Other|Indie": 10,
+  "Other|Other": 18,
+  "Other|RPG": 3,
+  "Other|Simulation": 14,
+  "Other|Strategy": 1,
+  "RPG|RPG": 81,
+  "RPG|Simulation": 1,
+  "RPG|Strategy": 14,
+  "Simulation|Simulation": 73,
+  "Simulation|Strategy": 31,
+  "Strategy|Simulation": 1,
+  "Strategy|Strategy": 93
+ },
+ "meta_freetoplay_flag_counts": {
+  "0.0": 1505,
+  "nan": 7
+ },
+ "delisted_41_missing_genre": 32,
+ "delisted_41_missing_release": 1,
+ "delisted_41_missing_publisher": 3,
+ "delisted_n": 41,
+ "released_after_2019_05_01": 1,
+ "release_date_missing": 4,
+ "sample_dropped": [
+  {
+   "appid": 33340,
+   "name": "Dawn of Discovery - Venice",
+   "type": "dlc",
+   "release_date": "2010-02-25"
+  },
+  {
+   "appid": 57730,
+   "name": "Patrician IV: Rise of a Dynasty",
+   "type": "dlc",
+   "release_date": "2011-04-11"
+  },
+  {
+   "appid": 201310,
+   "name": "X3: Albion Prelude",
+   "type": "dlc",
+   "release_date": "2011-12-15"
+  },
+  {
+   "appid": 272230,
+   "name": "Sub Rosa",
+   "type": "game",
+   "release_date": "2021-03-25"
+  },
+  {
+   "appid": 505040,
+   "name": "FORTIFY",
+   "type": "mod",
+   "release_date": "2016-08-10"
+  }
+ ],
+ "sample_games": 1507,
+ "price_days_total": 494,
+ "price_game_days_observed": 722850,
+ "price_games_full_494_days": 513,
+ "price_missing_days_leading": 2604,
+ "price_missing_days_trailing": 17366,
+ "price_missing_days_internal": 1638,
+ "price_games_with_internal_gaps": 946,
+ "share_game_days_discounted_sample": 0.159,
+ "games_ever_discounted": 1449,
+ "players_paid_games": 1507,
+ "players_by_source": {
+  "part1_5min": 742,
+  "part2_hourly": 765
+ },
+ "players_window": [
+  "2019-03-01",
+  "2020-08-12"
+ ],
+ "players_missing_days_total": 0,
+ "players_games_missing_gt_10pct_days": 0,
+ "players_day_obs_completeness_median": 1.0,
+ "players_days_lt_half_expected_obs": 0,
+ "reviews_games": 1507,
+ "reviews_missing_files": [],
+ "reviews_rollup_type_not_month": 0,
+ "reviews_dates_not_month_start": 0,
+ "reviews_duplicate_months": 0,
+ "game_day_rows": 744458,
+ "game_month_rows": 22006,
+ "game_month_games": 1502,
+ "spells": 13257,
+ "spells_per_game_median": 9.0,
+ "spell_days_median": 7.0,
+ "depth_median": 70.0,
+ "spells_overlapping_sale_share": 0.547,
+ "spells_touching_sale_pilot_def_share": 0.5461,
+ "spells_clean": 10735,
+ "spells_clean_pilot_def": 11138,
+ "spells_custom": 6006,
+ "spells_left_censored": 86,
+ "zero_review_game_months": 1924,
+ "zero_review_share": 0.0874,
+ "zero_review_share_by_nest_genre": {
+  "Action": 0.0825,
+  "Adventure": 0.1148,
+  "Casual": 0.2785,
+  "Indie": 0.0775,
+  "Other": 0.0983,
+  "RPG": 0.0014,
+  "Simulation": 0.0341,
+  "Strategy": 0.0283
+ },
+ "games_by_nest_genre": {
+  "Action": 708,
+  "Adventure": 168,
+  "Casual": 100,
+  "Indie": 157,
+  "Other": 77,
+  "RPG": 96,
+  "Simulation": 104,
+  "Strategy": 92
+ },
+ "zero_review_share_by_nest_tag": {
+  "Action": 0.068,
+  "Adventure": 0.0899,
+  "Casual": 0.2889,
+  "Indie": 0.2625,
+  "Other": 0.0068,
+  "RPG": 0.0168,
+  "Simulation": 0.0387,
+  "Strategy": 0.0391
+ },
+ "games_by_nest_tag": {
+  "Action": 410,
+  "Adventure": 155,
+  "Casual": 73,
+  "Indie": 184,
+  "Other": 20,
+  "RPG": 203,
+  "Simulation": 191,
+  "Strategy": 266
+ },
+ "zero_review_share_released_months": 0.0874,
+ "games_all_months_zero_reviews": 16,
+ "game_months_before_release": 0,
+ "game_months_missing_cum_score": 75,
+ "game_month_partial_price_months": 1457,
+ "run_seconds": 12
+}

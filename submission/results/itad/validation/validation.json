@@ -1,0 +1,137 @@
+{
+ "convention_used": "pacific_end",
+ "convention_rule": "highest price agreement on the overlap",
+ "by_convention": [
+  {
+   "convention": "utc_end",
+   "game_days_compared": 721311,
+   "games": 1505,
+   "mendeley_days_without_itad_price": 1539,
+   "price_agree_share": 0.988,
+   "on_discount_agree_share": 0.9941,
+   "mendeley_spells": 13171,
+   "mendeley_spells_matched_pm1": 12814,
+   "mendeley_spells_matched_share": 0.9729,
+   "mendeley_spells_matched_exact_day": 12111,
+   "itad_spells_in_overlap": 12852,
+   "itad_spells_matched_pm1": 12814,
+   "itad_spells_matched_share": 0.997,
+   "depth_abs_diff_median_matched": 0.0,
+   "depth_abs_diff_share_le1_matched": 0.9962,
+   "games_price_agree_lt_50pct": 9,
+   "price_agree_share_excl_games_lt_50pct": 0.9928
+  },
+  {
+   "convention": "pacific_end",
+   "game_days_compared": 721313,
+   "games": 1505,
+   "mendeley_days_without_itad_price": 1537,
+   "price_agree_share": 0.9887,
+   "on_discount_agree_share": 0.9948,
+   "mendeley_spells": 13171,
+   "mendeley_spells_matched_pm1": 12813,
+   "mendeley_spells_matched_share": 0.9728,
+   "mendeley_spells_matched_exact_day": 12612,
+   "itad_spells_in_overlap": 12852,
+   "itad_spells_matched_pm1": 12813,
+   "itad_spells_matched_share": 0.997,
+   "depth_abs_diff_median_matched": 0.0,
+   "depth_abs_diff_share_le1_matched": 0.9961,
+   "games_price_agree_lt_50pct": 9,
+   "price_agree_share_excl_games_lt_50pct": 0.9935
+  },
+  {
+   "convention": "utc_start",
+   "game_days_compared": 721303,
+   "games": 1505,
+   "mendeley_days_without_itad_price": 1547,
+   "price_agree_share": 0.9528,
+   "on_discount_agree_share": 0.9589,
+   "mendeley_spells": 13171,
+   "mendeley_spells_matched_pm1": 12153,
+   "mendeley_spells_matched_share": 0.9227,
+   "mendeley_spells_matched_exact_day": 106,
+   "itad_spells_in_overlap": 12792,
+   "itad_spells_matched_pm1": 12152,
+   "itad_spells_matched_share": 0.95,
+   "depth_abs_diff_median_matched": 0.0,
+   "depth_abs_diff_share_le1_matched": 0.9961,
+   "games_price_agree_lt_50pct": 9,
+   "price_agree_share_excl_games_lt_50pct": 0.9574
+  }
+ ],
+ "sale_windows_overlap": {
+  "median_daily_share": 0.0632,
+  "threshold": 0.3,
+  "runs_before_length_filter": 7,
+  "windows": 6,
+  "found": [
+   [
+    "2019-06-25",
+    "2019-07-08"
+   ],
+   [
+    "2019-10-28",
+    "2019-10-31"
+   ],
+   [
+    "2019-11-26",
+    "2019-12-02"
+   ],
+   [
+    "2019-12-19",
+    "2020-01-01"
+   ],
+   [
+    "2020-01-23",
+    "2020-01-26"
+   ],
+   [
+    "2020-06-25",
+    "2020-07-08"
+   ]
+  ],
+  "iteration1": [
+   [
+    "2019-06-25",
+    "2019-07-08"
+   ],
+   [
+    "2019-10-28",
+    "2019-10-31"
+   ],
+   [
+    "2019-11-26",
+    "2019-12-02"
+   ],
+   [
+    "2019-12-19",
+    "2020-01-01"
+   ],
+   [
+    "2020-01-23",
+    "2020-01-26"
+   ],
+   [
+    "2020-06-25",
+    "2020-07-08"
+   ]
+  ],
+  "reproduces_iteration1_exact": true,
+  "iteration1_windows_matched_pm1": 6
+ },
+ "targets": {
+  "price_agree_ge_0.90": true,
+  "mendeley_spells_matched_ge_0.90": true,
+  "itad_spells_matched_ge_0.90": true
+ },
+ "disagreement_patterns": {
+  "n": 8183,
+  "itad_on_discount_mendeley_not": 776,
+  "mendeley_on_discount_itad_not": 2949,
+  "both_on_discount_depth_differs": 718,
+  "neither_on_discount_list_differs": 3740,
+  "games_with_any_disagreement": 426,
+  "share_in_games_agree_lt_50pct": 0.4295
+ }
+}

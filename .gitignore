@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Python and uv
+__pycache__/
+*.pyc
+.venv/
+
+# Pipeline runs: scripts write to output/ and logs/ next to themselves.
+# The shipped reference results live in submission/results/ and ARE tracked.
+output/
+logs/
+work/
+reference/
+verify/
+
+# Raw and panel data are never committed (size, and ITAD's no-redistribution terms)
+*.parquet
+steam_data/
+lift_events.csv
+id_map*.parquet
+
+# Secrets
+.itad_key
+*.key
+.env
+
+# Office lock files
+~$*

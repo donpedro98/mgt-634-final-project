@@ -1,0 +1,28 @@
+{
+ "log_entries": 266739,
+ "timestamps_with_ties": 424,
+ "timestamps_ambiguous": 424,
+ "timestamps_ambiguous_at_since": 162,
+ "games_ambiguous_at_since": 162,
+ "timestamps_ambiguous_elsewhere": 262,
+ "reviews_missing_files": 0,
+ "reviews_last_rollup_month_counts_top": {
+  "2026-11": 1247,
+  "2026-10": 129,
+  "2026-09": 31,
+  "2019-11": 25,
+  "2026-08": 13
+ },
+ "convention": "pacific_end",
+ "last_full_day": "2026-11-19",
+ "windows": {
+  "median_daily_share": 0.1056,
+  "threshold": 0.3,
+  "runs_before_length_filter": 36,
+  "windows": 34
+ },
+ "game_day_rows": 10506240,
+ "spells": 130255,
+ "game_month_rows": 246869,
+ "game_week_rows": 1004895
+}

@@ -1,0 +1,38 @@
+{
+ "spec": "a_ols_logit",
+ "label": "(a) OLS logit",
+ "estimator": "ols",
+ "nested": false,
+ "nest_def": "genre",
+ "month_fe": false,
+ "m_factor": 1.0,
+ "sample": "2019-05..2020-07",
+ "zeros": "dropped",
+ "n": 20197,
+ "n_games": 1462,
+ "alpha": 0.03948161389548343,
+ "alpha_se": 0.0059023947063168705,
+ "lambda": 0.0,
+ "lambda_se": 0.0,
+ "valid": true,
+ "instruments": [],
+ "coefs": {
+  "log_age": 0.6792536530380726,
+  "cum_score_prev": 5.018992462370696,
+  "december": -0.37327579599184235,
+  "sale_share": 2.0840578295604164,
+  "price_avg": -0.03948161389548343
+ },
+ "ses": {
+  "log_age": 0.07096302832127713,
+  "cum_score_prev": 0.9835850380143101,
+  "december": 0.01600887437263238,
+  "sale_share": 0.06426114237385999,
+  "price_avg": 0.0059023947063168705
+ },
+ "elasticity_mean": -0.7097712851514781,
+ "elasticity_median": -0.5924870138054258,
+ "elasticity_p10": -1.3750928334465289,
+ "elasticity_p90": -0.17154123859540293,
+ "share_elastic": 0.2013665395850869
+}

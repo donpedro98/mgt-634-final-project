@@ -1,0 +1,276 @@
+{
+ "price_source": "IsThereAnyDeal (isthereanydeal.com)",
+ "change_date": "2022-03-28",
+ "platform_windows": "all 34 (CHECKPOINT F)",
+ "first_stage": {
+  "gap_mode_20_50_by_halfyear": {
+   "2019H1": 42,
+   "2019H2": 42,
+   "2020H1": 42,
+   "2020H2": 42,
+   "2021H1": 42,
+   "2021H2": 42,
+   "2022H1": 28,
+   "2022H2": 28,
+   "2023H1": 35,
+   "2023H2": 35,
+   "2024H1": 35,
+   "2024H2": 35,
+   "2025H1": 35,
+   "2025H2": 30,
+   "2026H1": 30,
+   "2026H2": 30
+  },
+  "first_month_30_beats_28_for_3_months": "2023-03",
+  "custom_gaps_total": 49899
+ },
+ "groups": {
+  "constrained": 154,
+  "unconstrained": 1308,
+  "constrained_mendeley": 119,
+  "unconstrained_mendeley": 809
+ },
+ "per_discount_lift_reviews": {
+  "did": {
+   "tp": {
+    "coef": -0.07107403653665749,
+    "se": 0.026309671820308796
+   },
+   "post": {
+    "coef": 0.06253433237427669,
+    "se": 0.013050738645628461
+   },
+   "n_events": 7820
+  },
+  "did_plus_prev180": {
+   "tp": {
+    "coef": -0.07106487405969619,
+    "se": 0.026331832564148654
+   },
+   "post": {
+    "coef": 0.062453915043464585,
+    "se": 0.013226915420469809
+   },
+   "n_spells_prev180": {
+    "coef": -0.0006041909984207062,
+    "se": 0.006181642879288427
+   },
+   "n_events": 7820
+  },
+  "mean_lift_by_group_period": [
+   {
+    "treat": 0.0,
+    "post": 0.0,
+    "mean": -0.017239184124852144,
+    "size": 2801
+   },
+   {
+    "treat": 0.0,
+    "post": 1.0,
+    "mean": 0.025829395387250417,
+    "size": 3574
+   },
+   {
+    "treat": 1.0,
+    "post": 0.0,
+    "mean": -0.05447790333525547,
+    "size": 626
+   },
+   {
+    "treat": 1.0,
+    "post": 1.0,
+    "mean": -0.05827358796856613,
+    "size": 819
+   }
+  ]
+ },
+ "did": [
+  {
+   "sample": "all",
+   "outcome": "discount_days",
+   "did": -0.07126735762458697,
+   "se": 0.2168338094820161,
+   "p": 0.7424051412240373,
+   "n_obs": 34830,
+   "n_constrained": 154,
+   "n_unconstrained": 1308,
+   "constrained_pre_mean": 8.488321564367192,
+   "pretrend_wald_p": 4.913714079952557e-19,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "all",
+   "outcome": "starts_all",
+   "did": -0.026637362459823895,
+   "se": 0.01786559408871913,
+   "p": 0.13597445687293208,
+   "n_obs": 34830,
+   "n_constrained": 154,
+   "n_unconstrained": 1308,
+   "constrained_pre_mean": 0.9386203150461706,
+   "pretrend_wald_p": 1.6305838714788017e-17,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "all",
+   "outcome": "starts_custom",
+   "did": -0.001146718952170726,
+   "se": 0.014997317571879266,
+   "p": 0.9390523190934931,
+   "n_obs": 34830,
+   "n_constrained": 154,
+   "n_unconstrained": 1308,
+   "constrained_pre_mean": 0.5486148832156437,
+   "pretrend_wald_p": 2.903474213236081e-20,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "all",
+   "outcome": "mean_depth_new",
+   "did": -0.6778305881039298,
+   "se": 0.828596358860961,
+   "p": 0.41334139422006305,
+   "n_obs": 19333,
+   "n_constrained": 154,
+   "n_unconstrained": 1308,
+   "constrained_pre_mean": 63.12046908315565,
+   "pretrend_wald_p": 0.007237269645268053,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "all",
+   "outcome": "top100_weeks",
+   "did": 0.06913296981301895,
+   "se": 0.02346753343060194,
+   "p": 0.0032246545835697303,
+   "n_obs": 17351,
+   "n_constrained": 46,
+   "n_unconstrained": 687,
+   "constrained_pre_mean": 0.22385321100917432,
+   "pretrend_wald_p": 0.002108045662233607,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "all",
+   "outcome": "ln1p_q",
+   "did": 0.08749767283414385,
+   "se": 0.035618397203398246,
+   "p": 0.01403365518595466,
+   "n_obs": 34830,
+   "n_constrained": 154,
+   "n_unconstrained": 1308,
+   "constrained_pre_mean": 3.1855579168536186,
+   "pretrend_wald_p": 0.008374868819225917,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "all",
+   "outcome": "ln1p_R_upper",
+   "did": 0.1157314199154375,
+   "se": 0.03987156037427055,
+   "p": 0.0037031459906201897,
+   "n_obs": 34830,
+   "n_constrained": 154,
+   "n_unconstrained": 1308,
+   "constrained_pre_mean": 4.954748596687344,
+   "pretrend_wald_p": 0.021004417242087264,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "mendeley_only",
+   "outcome": "discount_days",
+   "did": -0.040105879243878303,
+   "se": 0.26323021280466796,
+   "p": 0.8789040754473166,
+   "n_obs": 22254,
+   "n_constrained": 119,
+   "n_unconstrained": 809,
+   "constrained_pre_mean": 8.474089635854341,
+   "pretrend_wald_p": 1.9309413520210373e-22,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "mendeley_only",
+   "outcome": "starts_all",
+   "did": -0.030838456090177758,
+   "se": 0.02189379524046584,
+   "p": 0.15898353226366488,
+   "n_obs": 22254,
+   "n_constrained": 119,
+   "n_unconstrained": 809,
+   "constrained_pre_mean": 0.9404761904761905,
+   "pretrend_wald_p": 7.485608694778187e-26,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "mendeley_only",
+   "outcome": "starts_custom",
+   "did": 0.0013012262647370384,
+   "se": 0.01818014301042465,
+   "p": 0.9429415728777275,
+   "n_obs": 22254,
+   "n_constrained": 119,
+   "n_unconstrained": 809,
+   "constrained_pre_mean": 0.5532212885154062,
+   "pretrend_wald_p": 4.4885340237787383e-26,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "mendeley_only",
+   "outcome": "mean_depth_new",
+   "did": 0.2960483747985741,
+   "se": 0.8129187248943955,
+   "p": 0.7157307176695396,
+   "n_obs": 12308,
+   "n_constrained": 119,
+   "n_unconstrained": 809,
+   "constrained_pre_mean": 67.45916515426497,
+   "pretrend_wald_p": 0.03634505894329751,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "mendeley_only",
+   "outcome": "top100_weeks",
+   "did": 0.003722030989443771,
+   "se": 0.0762600862624049,
+   "p": 0.9610751930428039,
+   "n_obs": 4775,
+   "n_constrained": 11,
+   "n_unconstrained": 188,
+   "constrained_pre_mean": 0.4015151515151515,
+   "pretrend_wald_p": 0.18849277782087595,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "mendeley_only",
+   "outcome": "ln1p_q",
+   "did": 0.06474371147747032,
+   "se": 0.0383653364945632,
+   "p": 0.09151084241840465,
+   "n_obs": 22254,
+   "n_constrained": 119,
+   "n_unconstrained": 809,
+   "constrained_pre_mean": 2.748750400234406,
+   "pretrend_wald_p": 0.035496545535288734,
+   "pretrend_months": 11
+  },
+  {
+   "sample": "mendeley_only",
+   "outcome": "ln1p_R_upper",
+   "did": 0.09944565025021981,
+   "se": 0.04175182298193089,
+   "p": 0.01723568010715728,
+   "n_obs": 22254,
+   "n_constrained": 119,
+   "n_unconstrained": 809,
+   "constrained_pre_mean": 4.160991114849224,
+   "pretrend_wald_p": 0.33460071001842523,
+   "pretrend_months": 11
+  }
+ ],
+ "threats": [
+  "Steam Deck launch 25 Feb 2022 and the discount-rule changes announced with the cool-down change",
+  "post-COVID demand decline (common shocks absorbed by month FE)",
+  "constrained group selected on pre-period behaviour: see the pre-period coefficients"
+ ]
+}

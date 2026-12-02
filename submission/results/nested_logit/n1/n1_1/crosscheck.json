@@ -1,0 +1,16 @@
+{
+ "review_response": {
+  "theta": 1.2169329105490856,
+  "se": 0.060723378336280505,
+  "note": "within-game, month FE: log(reviews + 0.5) on share_days_disc x depth; descriptive (discount timing is endogenous)",
+  "implied_pct_50off_full_month": 83.76111779375768
+ },
+ "median_list_price": 14.990000000000002,
+ "model_implied_pct_50off_full_month": {
+  "a_ols_logit": 0.12109989953301703,
+  "b_2sls_logit_genre": 18.037990584375784,
+  "e_2sls_nl_monthfe_genre": 35.30606900145783,
+  "b_2sls_logit_tag": 7.167465830790554,
+  "e_2sls_nl_monthfe_tag": 17.482176559158248
+ }
+}

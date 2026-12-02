@@ -1,0 +1,4 @@
+convention,game_days_compared,games,mendeley_days_without_itad_price,price_agree_share,on_discount_agree_share,mendeley_spells,mendeley_spells_matched_pm1,mendeley_spells_matched_share,mendeley_spells_matched_exact_day,itad_spells_in_overlap,itad_spells_matched_pm1,itad_spells_matched_share,depth_abs_diff_median_matched,depth_abs_diff_share_le1_matched,games_price_agree_lt_50pct,price_agree_share_excl_games_lt_50pct
+utc_end,721311,1505,1539,0.988,0.9941,13171,12814,0.9729,12111,12852,12814,0.997,0.0,0.9962,9,0.9928
+pacific_end,721313,1505,1537,0.9887,0.9948,13171,12813,0.9728,12612,12852,12813,0.997,0.0,0.9961,9,0.9935
+utc_start,721303,1505,1547,0.9528,0.9589,13171,12153,0.9227,106,12792,12152,0.95,0.0,0.9961,9,0.9574

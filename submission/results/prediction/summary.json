@@ -1,0 +1,108 @@
+{
+ "n_events": 10668,
+ "n_train": 9347,
+ "n_test": 1142,
+ "train_end": "2020-06-18",
+ "test_window": [
+  "2020-06-25",
+  "2020-07-08"
+ ],
+ "top_tags": [
+  "Singleplayer",
+  "Action",
+  "Adventure",
+  "Indie",
+  "Multiplayer",
+  "Strategy",
+  "Great Soundtrack",
+  "Atmospheric",
+  "Open World",
+  "Simulation",
+  "RPG",
+  "Co-op",
+  "Casual",
+  "Story Rich",
+  "Sandbox",
+  "First-Person",
+  "Funny",
+  "Sci-fi",
+  "Third Person",
+  "Shooter",
+  "Difficult",
+  "Fantasy",
+  "2D",
+  "Survival",
+  "FPS",
+  "Classic",
+  "Early Access",
+  "Comedy",
+  "Gore",
+  "Horror"
+ ],
+ "lift_mean_train": 0.3443765832930436,
+ "lift_mean_test": 0.3581180283154971,
+ "lift_mean_train_pct": 41.110993588847954,
+ "lift_mean_test_pct": 43.06344658915335,
+ "models": {
+  "train_mean": {
+   "r2_oos": -0.0011270473373787837,
+   "mae_oos": 0.25998672038906345
+  },
+  "depth_only_ols": {
+   "r2_oos": 0.012126607721129501,
+   "mae_oos": 0.25445572509882874
+  },
+  "lasso": {
+   "r2_oos": 0.03787481343358223,
+   "mae_oos": 0.22102967737395024
+  },
+  "gradient_boosting": {
+   "r2_oos": 0.11018440778924987,
+   "mae_oos": 0.20702016916404062
+  }
+ },
+ "lasso_alpha": 0.012356902509421291,
+ "lasso_nonzero": 22,
+ "lasso_top": {
+  "starts_in_sale": 0.09414542984264265,
+  "age_years": 0.06200585080421867,
+  "depth": 0.05991713051439464,
+  "cum_score_prev": 0.05840481678739734,
+  "pre_level": 0.03434847628132624,
+  "tag_Singleplayer": 0.0277874289823134,
+  "tag_Adventure": 0.02090578459494902,
+  "tagnest_Action": 0.019813476119762006,
+  "tag_Horror": 0.015555734824670812,
+  "tag_Early Access": 0.014643330059919047,
+  "tag_Funny": 0.013081208080894587,
+  "tag_2D": 0.010058248292464282
+ },
+ "lasso_top_signed": {
+  "starts_in_sale": -0.09414542984264265,
+  "age_years": -0.06200585080421867,
+  "depth": 0.05991713051439464,
+  "cum_score_prev": 0.05840481678739734,
+  "pre_level": -0.03434847628132624,
+  "tag_Singleplayer": 0.0277874289823134,
+  "tag_Adventure": 0.02090578459494902,
+  "tagnest_Action": 0.019813476119762006,
+  "tag_Horror": 0.015555734824670812,
+  "tag_Early Access": 0.014643330059919047,
+  "tag_Funny": 0.013081208080894587,
+  "tag_2D": 0.010058248292464282
+ },
+ "gbm_permutation_importance_top": {
+  "pre_level": 0.3410868371381227,
+  "age_years": 0.09715615406993432,
+  "cum_score_prev": 0.08090139473500638,
+  "depth": 0.0750866154436272,
+  "list_price": 0.06305210337294789,
+  "tag_Horror": 0.017613385967525114,
+  "tag_Casual": 0.012668780744851532,
+  "tagnest_Action": 0.011584225565876327,
+  "tag_Funny": 0.010293166143416877,
+  "tag_Indie": 0.009859124898092287,
+  "tag_Adventure": 0.009218238736029338,
+  "tag_2D": 0.008551008761442613
+ }
+}
