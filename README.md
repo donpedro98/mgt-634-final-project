@@ -33,10 +33,42 @@ To add a package, run `uv add <package>` inside `submission/` and commit the cha
 
 ## Working together on GitHub
 
-- **Before you start,** run `git pull` to get everyone's latest changes, then `uv sync` in case the environment changed.
-- **Work on a branch** for anything bigger than a typo: `git switch -c <your-name>/<topic>`. Push it with `git push -u origin <branch>` and open a pull request so someone else can look before it goes into `main`.
+`main` holds the reviewed version of the project. Nobody commits to it directly: every change goes through a branch and a pull request that a teammate reviews.
+
+1. **Start from the latest `main`** and make a branch named after you and the topic:
+   ```bash
+   git switch main
+   git pull
+   git switch -c megan/literature-slide
+   cd submission && uv sync      # in case the environment changed
+   ```
+2. **Do the work** (analysis, slides, write-ups) and commit as you go:
+   ```bash
+   git status                    # check that no data files are listed
+   git add <files>
+   git commit -m "Add literature slide with five Steam pricing papers"
+   ```
+3. **Push the branch and open a pull request** into `main`:
+   ```bash
+   git push -u origin megan/literature-slide
+   gh pr create                  # or use the "Compare & pull request" button on GitHub
+   ```
+   The description opens with our template. Fill in what changed, how to check it and any judgment calls, then tick the author checklist.
+4. **Ask a teammate to review.** At least one other member must look at the change and either **approve** it or **request changes**. The reviewer pulls the branch (`git fetch && git switch <branch>`), runs the commands under "How to check it", and ticks each box in the reviewer checklist by editing the description.
+5. **Merge** once it is approved and the **PR checklist** check is green. That check fails until every box in the description is ticked. If new commits are pushed during review, it unticks the reviewer checklist and GitHub dismisses the approval, so the reviewer checks the new code too.
+6. After merging, delete the branch, then `git switch main && git pull` before starting the next piece of work.
+
+Rules to keep in mind:
+
 - **Commit the code, not the data.** `.gitignore` already keeps out raw downloads, parquet panels, run outputs (`output/`, `logs/`) and the ITAD key. If `git status` shows a large data file, don't commit it.
 - **Never change a result by hand.** Change the script, rerun it into a new `--out` folder, and log the decision in `submission/docs/DECISIONS.md` as a new dated entry.
+- **You can't approve your own pull request.** Ask someone else.
+
+## Using an AI assistant
+
+The course expects us to use AI tools. `CLAUDE.md` holds the rules for any AI coding assistant working in this repository (Claude Code reads it automatically; with other tools, tell the assistant to read it first). It covers uv, the data rules, how to verify the shipped numbers, how to rerun the study from raw data, the reference numbers to compare against, and the branch and pull request rules. When the team agrees a new rule, add it to the "Team rules" section of `CLAUDE.md` through a pull request.
+
+To check every headline number yourself (about 30 minutes, no downloads, any laptop), open Claude Code in the repository and ask it to follow "Verifying the shipped results" in `CLAUDE.md`. A full rerun from raw data takes about 8–10 hours plus about 8 GB of disk, and the 2019–2026 part needs your own IsThereAnyDeal API key. Some estimation steps were given 32–64 GB of memory when the team first ran them, so they may not fit on a laptop.
 
 ## What to open first
 
@@ -65,14 +97,8 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 | `slides/` | Draft deck (`.pptx` to edit, `.pdf` to view) |
 | `reports/` | Study guide, full report v8, original proposal |
 | `submission/` | The code and data folder we submit: `README.md` (how to run), `pyproject.toml` and `uv.lock` (the environment), `src/` (every script), `results/` (all result tables and figures), `docs/` (decision logs, runbooks, ITAD permission) |
-| `RECREATE_WITH_LLM.md` | Give this to your own AI assistant to verify our numbers, or rebuild the whole study from raw data |
-
-## Want to recreate it yourself?
-
-Follow Part A of `RECREATE_WITH_LLM.md`:
-
-- **Mode 1 (about 30 minutes)** checks every headline number from the shipped results. No downloads and no ITAD key needed, and it runs on any laptop.
-- **Mode 2** reruns everything from raw data. It takes about 8–10 hours, mostly rate-limited downloads, plus about 8 GB of disk. Some estimation steps were given 32–64 GB of memory when the team first ran them, so they may not fit on a laptop. The 2019–2026 part needs your own IsThereAnyDeal API key.
+| `CLAUDE.md` | Rules and reference for AI coding assistants (see "Using an AI assistant") |
+| `.github/` | Pull request template, the PR checklist check, and the branch protection script |
 
 ## Before 10 Dec: open items for the team
 

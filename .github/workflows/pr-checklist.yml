@@ -1,0 +1,58 @@
+name: PR checklist
+
+# Fails until every box in the pull request description is ticked. When new commits are pushed,
+# it unticks the reviewer checklist so the reviewer checks the new code too.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  checklist:
+    name: PR checklist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Untick the reviewer checklist after new commits
+        if: github.event.action == 'synchronize'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BODY: ${{ github.event.pull_request.body }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess
+          body = os.environ.get("BODY") or ""
+          i = body.find("## Reviewer checklist")
+          if i >= 0:
+              head, tail = body[:i], body[i:]
+              j = tail.find("\n## ", 1)
+              section, rest = (tail, "") if j < 0 else (tail[:j], tail[j:])
+              new = head + re.sub(r"^(\s*[-*] )\[[xX]\]", r"\1[ ]", section, flags=re.M) + rest
+              if new != body:
+                  subprocess.run(["gh", "api", "-X", "PATCH", "repos/%s/pulls/%s" % (os.environ["REPO"], os.environ["PR"]),
+                                  "--input", "-"], input=json.dumps({"body": new}), text=True, check=True)
+                  print("New commits: the reviewer checklist was unticked for a fresh review.")
+                  raise SystemExit("::error::New commits were pushed, so the reviewer needs to recheck and tick the reviewer checklist again.")
+          PY
+      - name: Every box in the description is ticked
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          body = os.environ.get("BODY") or ""
+          missing = [s for s in ("## Author checklist", "## Reviewer checklist") if s not in body]
+          if missing:
+              raise SystemExit("::error::The description is missing %s. Copy it from .github/pull_request_template.md." % " and ".join(missing))
+          body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+          open_boxes = re.findall(r"^\s*[-*] \[ \] (.+)$", body, flags=re.M)
+          for item in open_boxes:
+              print("::error::Not ticked: " + item.strip())
+          if open_boxes:
+              raise SystemExit("%d box(es) still to tick." % len(open_boxes))
+          print("All boxes ticked.")
+          PY
