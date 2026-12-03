@@ -4,7 +4,7 @@ Rules and reference for any AI coding assistant (Claude Code or similar) working
 
 ## The project
 
-"Do Steam Discounts Pay Off?", Team Rocket's final project for MGT 634 Empirical Strategy with AI (Yale SOM, Fall 2026). Team: Megan Ballew, Conor Flanigan, Danny Nguyen, Don-Pedro Ume, Jacob Weisman. Materials are due before class on Thu 10 Dec 2026; presentations are on 10 and 15 Dec.
+"Do Steam Discounts Pay Off?", Team Rocket's final project for MGT 634 Empirical Strategy with AI (Yale SOM, Fall 2026). Team: Megan Ballew, Conor Flanigan, Danny Nguyen, Don-Pedro Ume, Jacob Weisman. Materials are due before class on Thu 10 Dec 2026; presentations are on 10 and 15 Dec, 20 minutes per group including 5 of Q&A.
 
 We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) to Steam's weekly top-100 revenue chart and monthly review counts, and estimate eight models: a stacked event study, a four-month revenue payoff, an IV price coefficient, a revenue-maximizing discount, a natural experiment from Valve's 2022 cool-down change, a discount-fatigue regression, a nested logit, and a prediction of a discount's lift. The analysis is a baseline: it can change if the team finds a better approach from the course.
 
