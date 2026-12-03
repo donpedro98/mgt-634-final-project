@@ -103,4 +103,4 @@ Found by web search and AI; read each paper before citing it.
 | 8–9 Dec | Rehearse; every member presents. |
 | 10 Dec | Materials due before class. |
 
-The syllabus gives 20 minutes per group including 5 for Q&A; our README says about 15 minutes. Confirm with Kevin.
+Talk length: 20 minutes per group including 5 for Q&A, as the syllabus says (team decision, 3 Dec 2026). That leaves about 15 minutes for the 10 slides, so about 90 seconds a slide.

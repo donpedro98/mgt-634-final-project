@@ -4,7 +4,7 @@ Rules and reference for any AI coding assistant (Claude Code or similar) working
 
 ## The project
 
-"Do Steam Discounts Pay Off?", Team Rocket's final project for MGT 634 Empirical Strategy with AI (Yale SOM, Fall 2026). Team: Megan Ballew, Conor Flanigan, Danny Nguyen, Don-Pedro Ume, Jacob Weisman. Materials are due before class on Thu 10 Dec 2026; presentations are on 10 and 15 Dec.
+"Do Steam Discounts Pay Off?", Team Rocket's final project for MGT 634 Empirical Strategy with AI (Yale SOM, Fall 2026). Team: Megan Ballew, Conor Flanigan, Danny Nguyen, Don-Pedro Ume, Jacob Weisman. Materials are due before class on Thu 10 Dec 2026; presentations are on 10 and 15 Dec, 20 minutes per group including 5 of Q&A.
 
 We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) to Steam's weekly top-100 revenue chart and monthly review counts, and estimate eight models: a stacked event study, a four-month revenue payoff, an IV price coefficient, a revenue-maximizing discount, a natural experiment from Valve's 2022 cool-down change, a discount-fatigue regression, a nested logit, and a prediction of a discount's lift. The analysis is a baseline: it can change if the team finds a better approach from the course.
 
@@ -76,6 +76,7 @@ The course's standard for reproducible work (Session 9's guide to working with a
 - **Never commit to `main` directly.** Start every piece of work from an up-to-date `main` on a new branch: `git switch main && git pull && git switch -c <name>/<topic>` (for example `megan/literature-slide`).
 - Make small commits with clear messages. Commit and push only when the user asks.
 - Open a pull request into `main` with `gh pr create`. The description must use the template in `.github/pull_request_template.md`: fill in the summary, how to check the change, and the author checklist.
+- Tasks live on the project board (https://github.com/users/donpedro98/projects/1). Before starting a task, convert its draft to an issue in this repository and set it to In progress; if the pull request finishes it, put `Closes #<issue number>` in the description so the board moves it to In review and then Done.
 - **At least one other team member must review and approve** the pull request before it is merged, and **every box in the description must be ticked**. The `PR checklist` status stays pending until they are (a workflow sets it; the workflow run itself succeeds, so nobody gets failure emails). When new commits are pushed, the reviewer checklist is unticked automatically and the approval is dismissed, so the reviewer looks again.
 - Never approve your own pull request, never merge someone else's without their go-ahead, and never force-push to `main`.
 - Commits list only the person who made them as author. Do not add Claude co-author lines or "Generated with Claude Code" footers.
