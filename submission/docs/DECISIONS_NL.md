@@ -8,7 +8,7 @@ This runbook's own log (rule L6 pre-registration and every judgment call). Run a
 
 - **Integrity:** `sha256sum -c iterations/iter1_live_files.sha256 --quiet`: only `DECISIONS.md` fails (allowed; S2 appended to it).
 - **Collision check:** no `nl_*` files, no `output/nested_logit/`, no `DECISIONS_NL.md` before this step. Created by this runbook: `nl_01_demand_iter1spec.py`, `output/nested_logit/`, this file.
-- **Queue:** only this session's `claude-ddn23` job (4374817) and this runbook's `nl_*` jobs.
+- **Queue:** only this session's `claude-<netid>` job (4374817) and this runbook's `nl_*` jobs.
 - **Gates:**
   - **A open:** no download job in `squeue`. The ITAD session did not download `appdetails` (`DECISIONS_ITAD.md` X6.0: release dates not downloaded), so P2 is not duplicate work.
   - **B open:** review histograms for the 2,166 added games are in `steam_data/steam/review_histograms_2026-11-20/` (2,166 files, 0 failures). **No saved merged monthly file exists** (X6 parsed the histograms inside `23_itad_event_studies.py`), so P3 parses them with a copied parser (`load_reviews`, 23 lines 634–646) and checks monthly counts against X6's for 20 games.

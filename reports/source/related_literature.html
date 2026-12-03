@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Steam Discounts - Literature Review</title>
+<style>
+@page { size: Letter; margin: 0.75in 0.8in 0.8in 0.8in;
+  @top-right { content: "Do Steam Discounts Pay Off? · Related literature"; font: 8pt "Segoe UI", sans-serif; color: #888; }
+  @bottom-center { content: counter(page); font: 8pt "Segoe UI", sans-serif; color: #888; } }
+body { font: 10pt/1.42 Georgia, "Times New Roman", serif; color: #222; }
+.kicker { font: 600 8.5pt "Segoe UI", sans-serif; letter-spacing: .12em; color: #b5532b; text-transform: uppercase; }
+h1 { font: 700 24pt "Franklin Gothic Medium", "Segoe UI", sans-serif; margin: 4px 0 2px; }
+.sub { font-style: italic; color: #555; margin-bottom: 12px; }
+h2 { font: 700 13pt "Franklin Gothic Medium", "Segoe UI", sans-serif; margin: 18px 0 6px; border-bottom: 1px solid #ccc; padding-bottom: 2px; break-after: avoid; }
+.box { background: #fdf6d8; border-left: 4px solid #e0b400; padding: 8px 12px; margin: 10px 0; }
+.warn { background: #fbe9ec; border-left: 4px solid #c0395a; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+.note { background: #eef2ee; border-left: 4px solid #6f8f72; padding: 8px 12px; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font: 8.6pt/1.35 "Segoe UI", sans-serif; margin: 6px 0 10px; }
+th { text-align: left; background: #f0f0f0; border-bottom: 1.5px solid #888; padding: 4px 5px; vertical-align: bottom; }
+td { border-bottom: 1px solid #ddd; padding: 4px 5px; vertical-align: top; }
+tr { page-break-inside: avoid; }
+td.cite { width: 24%; } td.n { width: 3%; color: #888; }
+.tag { display: inline-block; font: 600 7.5pt "Segoe UI", sans-serif; background: #e8e8e8; border-radius: 3px; padding: 0 4px; margin-top: 2px; }
+.small { font-size: 8.5pt; color: #555; }
+ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
+</style></head><body>
+
+<div class="kicker">MGT 634 · Empirical Strategy with AI · Final project · Team Rocket</div>
+<h1>Related literature</h1>
+<div class="sub">Papers that use Steam or similar data, and what each one means for our eight models. Search done 2 Dec 2026; revised 2 Dec after review (PR #2).</div>
+
+<div class="box"><b>In one paragraph.</b> The closest paper is Cao &amp; Wang (2024), who find that Steam discounts raise sales <i>after</i> the sale ends because they build up reviews, which matches our "no slump afterwards" result. They measure sales with SteamSpy's estimated owner counts and find a price elasticity of about −2.2, a direct benchmark for our −3.65. We go further on three fronts: (1) we measure demand with Steam's weekly <b>top-100 revenue chart</b>, following the rank-as-quantity approach of Chevalier &amp; Goolsbee (2003) and Garg &amp; Telang (2013), with the warning from Liebowitz &amp; Zentner (2024) that the rank–sales curve is not a straight line in logs; (2) we use <b>2019–2026 daily prices</b> for 3,673 games; and (3) we use Valve's <b>2022 cool-down change</b> as a natural experiment. The video-game literature (Nair 2007; Liu 2010; Ishihara &amp; Ching 2019) and Dana &amp; Williams (2022) treat sales over time as intertemporal price discrimination, and Hendel &amp; Nevo (2006) show that ignoring consumers' timing <b>overstates price elasticities by about 30%</b>. That is the main caveat for our IV elasticity and the optimal discount built on it.</div>
+
+<div class="note"><b>How the citations were checked.</b> Every entry was matched to its publisher page, DOI or RePEc/NBER/arXiv record (title, authors, year, venue). Findings come from the abstract or the full text; where a detail could not be confirmed, the entry says so. Entries marked <span class="tag">working paper</span> are not peer reviewed. Five papers (#3, #4, #12, #15, #17) were first listed in the team's analysis plan (<code>docs/analysis_plan.md</code>) and checked here. A by-hand Google Scholar pass is still worth doing before the slides are final.</div>
+
+<h2>A. Studies that use Steam data</h2>
+<table>
+<tr><th class="n">#</th><th class="cite">Citation</th><th>Data and method</th><th>Finding that matters to us</th><th>How our project differs</th></tr>
+<tr><td class="n">1</td><td class="cite">Cao, J. &amp; Wang, X. (2024). Endogenous consumer reviews and promotion incentives: Evidence from an online game platform. NUS working paper, 17 Jun 2024. <span class="tag">working paper</span> <span class="tag">closest to ours</span></td>
+<td>Weekly data on 26,999 Steam games, 2019–2021. Sales are <b>SteamSpy's estimated owner counts</b> (SteamSpy samples about 80,000–90,000 public profiles a day). Difference-in-differences around the Summer Sale, then a structural demand and dynamic pricing model.</td>
+<td>In the month after the sale, discounted games have 0.5% more owners, 1.2% more reviews and 10.3% more recent reviews than non-discounted games: a <b>positive post-promotion effect</b> through reviews. Price elasticity <b>about −2.2</b> (price coefficient −0.186 at a mean price of $11.82). Without the review effect, prices would be 14% higher.</td>
+<td>Their −2.2 is a benchmark for our −3.65, from a different sales measure (estimated owners vs reviews and the revenue chart) and a different design (structural logit vs IV from discount starts). We add the top-100 revenue chart, 2019–26 daily prices, the 2022 cool-down natural experiment and a test of within-genre stealing.</td></tr>
+<tr><td class="n">2</td><td class="cite">Choi, H. S. &amp; Chen, C. (2019). The effects of discount pricing and bundling on the sales of game as a service: An empirical investigation. <i>Journal of Electronic Commerce Research</i>, 20(1), 21–34.</td>
+<td>SteamSpy and SteamDB panel of about 5,570 game-as-a-service apps; regressions of daily sales on discount rate and bundling.</td>
+<td>Discounts and bundling both raise daily sales; the discount effect is <b>weaker when more competing games are on sale</b>.</td>
+<td>We use causal designs (stacked event study, IV) instead of pooled regressions. Our nested logit asks a different question: whether a discount takes buyers from same-genre rivals (we find λ ≈ 0).</td></tr>
+<tr><td class="n">3</td><td class="cite">Jeong, S., Cho, S. &amp; Chung, M. <i>Production and Operations Management</i> (Epic Games Store giveaways and Steam sales). Year, volume and pages not yet confirmed (listed as 2026 in the analysis plan).</td>
+<td>Games given away free for a week on the Epic Games Store; synthetic control on the same games' Steam sales.</td>
+<td>Epic's free week <b>raised the same games' Steam sales by 59.2%</b>.</td>
+<td>A cross-store promotion rather than a Steam discount, but the same lesson: a price cut to zero can raise later full-price sales. Also a precedent for the synthetic control proposed for our Model 5.</td></tr>
+<tr><td class="n">4</td><td class="cite">Reimers, I., Riedl, C. &amp; Waldfogel, J. (2025). Information and the welfare benefits from differentiated products. NBER Working Paper 33401, January 2025. <span class="tag">working paper</span></td>
+<td>Steam playtime for 50,000 consumers and 100 games.</td>
+<td>Consumers often buy games they barely play: over 10% of purchases appear regretted, and fully informed consumers could get 90% of their playtime for 40% of their spending.</td>
+<td>A reason discounts may pull in low-value buyers who rarely play or review, so review-based measures may undercount discount sales. We do not model welfare.</td></tr>
+<tr><td class="n">5</td><td class="cite">Murrian, R., Raschky, P. A. &amp; Ackermann, K. (2024). Friends, key players and the adoption and use of experience goods. arXiv:2409.14351. <span class="tag">working paper</span></td>
+<td>Friendship network and game ownership for over 108 million Steam users. IV using the timing of second-degree friends' purchases.</td>
+<td><b>Strong peer effects</b>: a friend's purchase raises the chance of buying the same game in the same week.</td>
+<td>A demand channel we do not separate: part of a discount's lift may come from friends buying together.</td></tr>
+<tr><td class="n">6</td><td class="cite">Lin, D., Bezemer, C.-P., Zou, Y. &amp; Hassan, A. E. (2019; online 2018). An empirical study of game reviews on the Steam platform. <i>Empirical Software Engineering</i>. doi:10.1007/s10664-018-9627-4. Volume and pages not confirmed (the Springer page needs a login).</td>
+<td>Reviews of 6,224 Steam games, compared with mobile-app reviews; what drives daily review counts.</td>
+<td>Background on how Steam reviews arrive and what they say. (A press figure on daily review counts is left out because we could not check it in the paper.)</td>
+<td>We use review counts only as a stand-in for sales, at monthly frequency.</td></tr>
+</table>
+
+<h2>B. Video-game pricing and demand (consoles and other platforms)</h2>
+<table>
+<tr><th class="n">#</th><th class="cite">Citation</th><th>Data and method</th><th>Finding that matters to us</th><th>How our project differs</th></tr>
+<tr><td class="n">7</td><td class="cite">Nair, H. (2007). Intertemporal price discrimination with forward-looking consumers: Application to the US market for console video-games. <i>Quantitative Marketing and Economics</i>, 5(3), 239–292.</td>
+<td>US console games; dynamic demand with consumers who delay purchases, and a forward-looking firm solved by dynamic programming.</td>
+<td>Buyers' waiting for lower prices <b>matters a lot</b> for the optimal price path; ignoring it causes large profit losses.</td>
+<td>Our demand models are static. Steam announces its sale calendar in advance, so waiting is easy; a limit on Models 3–4.</td></tr>
+<tr><td class="n">8</td><td class="cite">Liu, H. (2010). Dynamics of pricing in the video game console market: Skimming or penetration? <i>Journal of Marketing Research</i>, 47(3), 428–443.</td>
+<td>Nintendo 64 vs PlayStation; dynamic oligopoly pricing with indirect network effects.</td>
+<td>Today's price shapes tomorrow's customer base, so firms trade off skimming against building the installed base.</td>
+<td>The same trade-off for one game: a discount today may build reviews and players (Cao &amp; Wang). Our four-month payoff (Model 2) captures part of it.</td></tr>
+<tr><td class="n">9</td><td class="cite">Haviv, A., Huang, Y. &amp; Li, N. (2020). Intertemporal demand spillover effects on video game platforms. <i>Management Science</i>, 66(10), 4788–4807.</td>
+<td>Console game sales; natural experiment from the release timing of console-exclusive games.</td>
+<td>A 1% rise in a platform's total copies sold raises <b>other games' sales by 0.153%</b> the next month, a habit-like effect.</td>
+<td>Related: positive cross-game spillovers on a platform over time. Our nested logit asks a different question and finds no within-genre stealing in the same month (λ ≈ 0, Model 7).</td></tr>
+<tr><td class="n">10</td><td class="cite">Ishihara, M. &amp; Ching, A. T. (2019). Dynamic demand for new and used durable goods without physical depreciation: The case of Japanese video games. <i>Marketing Science</i>, 38(3), 392–416.</td>
+<td>Weekly new and used sales of 20 games in Japan, 2004–2008; dynamic structural model of buying and reselling.</td>
+<td>Games are durable but buyers tire of them ("satiation"); lower new-game prices are the main route to higher profits.</td>
+<td>Steam games cannot be resold, so that channel is shut; but satiation is one reason later discounts reach fewer new buyers (Model 6, fatigue).</td></tr>
+<tr><td class="n">11</td><td class="cite">Ghose, A. &amp; Han, S. P. (2014). Estimating demand for mobile applications in the new economy. <i>Management Science</i>, 60(6), 1470–1488.</td>
+<td>Four months of US Apple App Store and Google Play data; structural demand model.</td>
+<td>Developers would <b>maximize revenue with about a 50% discount</b> on paid apps.</td>
+<td>A comparable digital good with near-zero marginal cost: a benchmark for our optimal discount (Model 4).</td></tr>
+<tr><td class="n">12</td><td class="cite">Li, M., Huang, Y. &amp; Sinha, A. (2020). Data-driven promotion planning for paid mobile applications. <i>Information Systems Research</i>, 31(3), 1007–1029.</td>
+<td>App sales histories; demand model, then promotion planning as a longest-path problem.</td>
+<td>Promotions raise downloads directly and through <b>chart rank, which persists after the promotion ends</b>. Shorter, more frequent promotions raise lifetime revenue by about 10%.</td>
+<td>The closest precedent for the dynamic discount optimization in the analysis plan, and for treating chart rank as part of a discount's payoff (Models 1–2).</td></tr>
+</table>
+
+<h2>C. Methods we borrow: sales rank as quantity, logit demand, sales and timing</h2>
+<table>
+<tr><th class="n">#</th><th class="cite">Citation</th><th>Data and method</th><th>Finding that matters to us</th><th>How our project differs</th></tr>
+<tr><td class="n">13</td><td class="cite">Chevalier, J. &amp; Goolsbee, A. (2003). Measuring prices and price competition online: Amazon.com and BarnesandNoble.com. <i>Quantitative Marketing and Economics</i>, 1(2), 203–222.</td>
+<td>About 20,000 books; public sales ranks converted to quantities; demand elasticities by retailer.</td>
+<td>Public <b>sales ranks can stand in for quantity</b> and give credible price elasticities.</td>
+<td>The precedent for using Steam's top-100 revenue chart as our sales measure, which is what Kevin asked for.</td></tr>
+<tr><td class="n">14</td><td class="cite">Garg, R. &amp; Telang, R. (2013). Inferring app demand from publicly available data. <i>MIS Quarterly</i>, 37(4), 1253–1264.</td>
+<td>Apple App Store ranks; calibrates the rank-to-downloads curve from public data only.</td>
+<td>The top paid iPhone app sells about <b>150 times</b> as much as the app ranked 200: the rank–sales curve is steep.</td>
+<td>The template for the analysis plan's ranks-to-units conversion.</td></tr>
+<tr><td class="n">15</td><td class="cite">Liebowitz, S. J. &amp; Zentner, A. (2024). The challenges of using ranks to estimate sales. <i>Journal of Economics &amp; Management Strategy</i>, 33(1), 3–24.</td>
+<td>Book sales; compares linear and nonlinear log-rank/log-sales fits.</td>
+<td>The log-rank/log-sales relationship is <b>curved</b>, so linear fits can give very poor sales estimates; a simple nonlinear form fixes many of them.</td>
+<td>Use a curved fit (for example, a quadratic in log rank) when converting our chart ranks to units.</td></tr>
+<tr><td class="n">16</td><td class="cite">Berry, S. T. (1994). Estimating discrete-choice models of product differentiation. <i>RAND Journal of Economics</i>, 25(2), 242–262.</td>
+<td>Method paper: inverting market shares turns logit and nested logit demand into linear IV regressions.</td>
+<td>The inversion ln s<sub>j</sub> − ln s<sub>0</sub> = δ<sub>j</sub> (+ λ ln s<sub>j|g</sub>) that we estimate.</td>
+<td>Applied directly in Model 7 and in the Iteration 1 logit (Models 3–4).</td></tr>
+<tr><td class="n">17</td><td class="cite">Dana, J. D., Jr. &amp; Williams, K. R. (2022). Intertemporal price discrimination in sequential quantity-price games. <i>Marketing Science</i>, 41(5), 966–981.</td>
+<td>Theory: oligopolists choose capacity, then compete on price across a series of advance-purchase periods.</td>
+<td>When demand becomes less elastic over time, competition <b>prevents intertemporal price discrimination</b>; inventory controls can restore it.</td>
+<td>Steam's sale calendar is a form of intertemporal price discrimination with unlimited capacity; a frame for the Valve-side questions (Model 5).</td></tr>
+<tr><td class="n">18</td><td class="cite">Hendel, I. &amp; Nevo, A. (2006). Measuring the implications of sales and consumer inventory behavior. <i>Econometrica</i>, 74(6), 1637–1673.</td>
+<td>Two years of household scanner data; dynamic model in which consumers stock up during sales.</td>
+<td>Static models <b>overstate own-price elasticities by about 30%</b> and understate cross-price elasticities up to fivefold.</td>
+<td>Steam buyers cannot stock up, but they can <b>wait</b> for a sale, which has the same effect. Our −3.65 may be too large in absolute value, making deeper discounts look better than they are.</td></tr>
+<tr><td class="n">19</td><td class="cite">Cao, Z., Hui, K.-L. &amp; Xu, H. (2018). When discounts hurt sales: The case of daily-deal markets. <i>Information Systems Research</i>, 29(3), 567–591.</td>
+<td>19,978 Groupon deals, plus a lab experiment.</td>
+<td>Above a threshold, <b>deeper discounts lower sales</b> (−0.035% to −0.256% per 1% deeper), because buyers read them as a sign of low quality.</td>
+<td>A second explanation for our fatigue result (Model 6): a deep last discount may lower the game's perceived value, not only use up demand.</td></tr>
+</table>
+
+<h2 style="break-before: page">D. Data sources and a measurement warning</h2>
+<table>
+<tr><th class="n">#</th><th class="cite">Source</th><th colspan="3">Why it matters</th></tr>
+<tr><td class="n">20</td><td class="cite">Wannigamage, D., Barlow, M., Lakshika, E. &amp; Kasmarik, K. (2020). Steam games dataset: Player count history, price history and data about games. Mendeley Data, version 1, 17 Aug 2020, doi:10.17632/ycy3sy3vj2.1. CC BY 4.0.</td>
+<td colspan="3">Our Iteration 1 data (daily prices Apr 2019–Aug 2020, player counts). CC BY 4.0 requires this credit on the data slide and in the README.</td></tr>
+</table>
+
+<div class="warn"><b>Watch out: Steam's review prompt changed in late 2019.</b> At the end of October 2019, Steam began asking players who had played a game for a few hours to review it. GameDiscoverCo's "NB number" survey of 237 games (Carless, 3 Aug 2020) reports average sales per review of <b>81 for games launched before 2017, 57 for 2019 launches and 41 for 2020 launches</b> (medians 74, 51 and 38; overall average 63, median 58). The same post cites Jake Birkett's 2018 survey at an average of 82. Gamalytic (Jul 2023) says the prompt cut the ratio in half. These are industry sources, not peer reviewed. For us: review counts stand in for sales in Models 2, 3 and 5–7, and the stand-in is <b>not constant over 2019–2026</b>. Game and month fixed effects absorb a platform-wide shift, and the event studies compare nearby months, so the main risk is to comparisons across years (for example, the 2019–20 vs 2022+ splits). Worth one line on the credibility slide.</div>
+
+<h2>Found but not yet read</h2>
+<ul>
+<li>Tudón, J. (2022). Distilling network effects from Steam. <i>Quantitative Marketing and Economics</i>, 20, 293–312. doi:10.1007/s11129-022-09254-5. On Steam and peer reviewed; we could not get the abstract. Likely relevant to spillovers (Model 7).</li>
+<li>Di Lizia, A. (2024). Social influence in online reviews: Evidence from the Steam store. Warwick Economics Research Paper 1505. On how earlier reviews shape later ones on Steam.</li>
+</ul>
+
+<h2>Suggested related-work text for the literature slide (three lines)</h2>
+<p class="small">Slide 2 in the analysis plan, slide 3 in the earlier draft; to settle when the deck is cut.</p>
+<ul>
+<li><b>Closest paper:</b> Cao &amp; Wang (2024) find Steam discounts raise sales after the sale through reviews (elasticity about −2.2, from SteamSpy owner estimates). We add a revenue-ranked sales measure, eight years of prices and a policy change.</li>
+<li><b>Sales rank as quantity:</b> Chevalier &amp; Goolsbee (2003); Garg &amp; Telang (2013); Liebowitz &amp; Zentner (2024) on getting the curve right.</li>
+<li><b>Buyers time their purchases:</b> Nair (2007); Hendel &amp; Nevo (2006); Dana &amp; Williams (2022), so static elasticities like ours are likely too large in size.</li>
+</ul>
+
+<p class="small"><b>Sources checked:</b> publisher and index records at pubsonline.informs.org (Haviv et al.; Ghose &amp; Han; Li, Huang &amp; Sinha; Cao, Hui &amp; Xu; Ishihara &amp; Ching; Dana &amp; Williams), econpapers.repec.org and ideas.repec.org (Nair; Berry; Hendel &amp; Nevo; Chevalier &amp; Goolsbee; Liu; Liebowitz &amp; Zentner; Dana &amp; Williams), aisel.aisnet.org (Garg &amp; Telang), jecr.org (Choi &amp; Chen), link.springer.com and dblp/bibbase (Lin et al.; Tudón), nber.org (Reimers et al.), arxiv.org (Murrian et al.), data.mendeley.com (dataset), the Cao &amp; Wang PDF (china-ces.org), newsletter.gamediscover.co and gamalytic.com (review ratio). The Jeong, Cho &amp; Chung abstract was seen through an index page; confirm its year and volume on the journal site.</p>
+</body></html>
