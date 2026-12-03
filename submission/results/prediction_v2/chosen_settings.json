@@ -1,0 +1,158 @@
+{
+ "chosen": {
+  "train_mean": {
+   "model": "train_mean",
+   "setting": {},
+   "feature_set": "-",
+   "val_mae": 0.3186556466075858
+  },
+  "last_lift": {
+   "model": "last_lift",
+   "setting": {},
+   "feature_set": "-",
+   "val_mae": 0.3195080484572154
+  },
+  "cell_mean": {
+   "model": "cell_mean",
+   "setting": {},
+   "feature_set": "-",
+   "val_mae": 0.2990684316356788
+  },
+  "ols": {
+   "model": "ols",
+   "setting": {},
+   "feature_set": "B",
+   "val_mae": 0.2534155473991655
+  },
+  "ridge": {
+   "model": "ridge",
+   "setting": {
+    "alpha": 562.341325190349
+   },
+   "feature_set": "B",
+   "val_mae": 0.2514389680254938
+  },
+  "lasso": {
+   "model": "lasso",
+   "setting": {
+    "alpha": 0.004641588833612777
+   },
+   "feature_set": "B",
+   "val_mae": 0.25007235564385616
+  },
+  "forest": {
+   "model": "forest",
+   "setting": {
+    "max_features": 1.0,
+    "min_samples_leaf": 2
+   },
+   "feature_set": "B",
+   "val_mae": 0.22730044593653856
+  },
+  "boosting": {
+   "model": "boosting",
+   "setting": {
+    "l2_regularization": 1.0,
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40,
+    "v1_setting": true
+   },
+   "feature_set": "B",
+   "val_mae": 0.23278318207332097
+  },
+  "average": {
+   "model": "average",
+   "setting": {},
+   "feature_set": "chosen lasso+forest+boosting",
+   "val_mae": 0.22489487378564554
+  }
+ },
+ "winner": "average",
+ "within_tie_tolerance": [
+  "average"
+ ],
+ "tie_tolerance": 0.002,
+ "simplicity_order": {
+  "train_mean": 0,
+  "last_lift": 0,
+  "cell_mean": 1,
+  "ols": 2,
+  "lasso": 3,
+  "ridge": 3,
+  "average": 4,
+  "forest": 5,
+  "boosting": 5
+ },
+ "widening_R7": {
+  "ridge": {
+   "chosen_before": {
+    "model": "ridge",
+    "setting": {
+     "alpha": 562.341325190349
+    },
+    "feature_set": "B",
+    "val_mae": 0.2514389680254938
+   },
+   "widened": [],
+   "notes": []
+  },
+  "lasso": {
+   "chosen_before": {
+    "model": "lasso",
+    "setting": {
+     "alpha": 0.004641588833612777
+    },
+    "feature_set": "B",
+    "val_mae": 0.25007235564385616
+   },
+   "widened": [],
+   "notes": []
+  },
+  "forest": {
+   "chosen_before": {
+    "model": "forest",
+    "setting": {
+     "max_features": 1.0,
+     "min_samples_leaf": 5
+    },
+    "feature_set": "B",
+    "val_mae": 0.22737463187084236
+   },
+   "widened": [
+    "leaf_low"
+   ],
+   "notes": [
+    "max_features=1.0 is the upper bound of the parameter (all features); cannot widen"
+   ],
+   "chosen_after": {
+    "model": "forest",
+    "setting": {
+     "max_features": 1.0,
+     "min_samples_leaf": 2
+    },
+    "feature_set": "B",
+    "val_mae": 0.22730044593653856
+   }
+  },
+  "boosting": {
+   "chosen_before": {
+    "model": "boosting",
+    "setting": {
+     "l2_regularization": 1.0,
+     "learning_rate": 0.05,
+     "max_iter": 400,
+     "max_leaf_nodes": 15,
+     "min_samples_leaf": 40,
+     "v1_setting": true
+    },
+    "feature_set": "B",
+    "val_mae": 0.23278318207332097
+   },
+   "widened": [],
+   "notes": []
+  }
+ },
+ "chosen_at": "2026-12-01 15:05:27"
+}

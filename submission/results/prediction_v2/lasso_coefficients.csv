@@ -1,0 +1,60 @@
+feature,coef_std,nonzero,note
+depth,0.10703230968426677,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+list_price,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+pre_level,-0.046395934267815214,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+age_years,-0.049753574299039635,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+cum_score_prev,0.050757080705638724,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+overlaps_sale,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+starts_in_sale,-0.09999630102517133,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_Action,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_Adventure,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_Casual,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_Indie,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_Other,0.004608418184056533,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_RPG,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_Simulation,-0.002845189648551753,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+genre_Strategy,-0.003837597246877072,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_Action,0.01701604313268082,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_Adventure,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_Casual,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_Indie,-0.0030221078529147597,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_Other,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_RPG,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_Simulation,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tagnest_Strategy,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Singleplayer,0.022090319000145544,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Action,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Adventure,0.014463997202864072,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Indie,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Multiplayer,0.008719363009142915,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Strategy,0.003966736575613772,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Great Soundtrack,0.008082742684742739,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Atmospheric,0.0037369182210194598,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Open World,0.007221976412959655,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Simulation,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_RPG,0.0020605632286434298,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Co-op,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Casual,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Story Rich,0.006390574433911805,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Sandbox,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_First-Person,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Funny,0.014125078571158403,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Sci-fi,0.002825052725755836,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Third Person,0.001690278175473504,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Shooter,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Difficult,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Fantasy,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_2D,0.012855711921752893,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Survival,0.008585766296093087,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_FPS,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Classic,-0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Early Access,0.01703899320666239,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Comedy,0.0016029896267104574,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Gore,0.003315193899962058,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+tag_Horror,0.01452130301676909,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+hist_n_prev,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+hist_prev_lift,0.0,False,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+hist_mean_lift,0.0855040904028302,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+hist_days_since_prev,0.028968734819800758,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+hist_prev_depth,-0.06221244759367342,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect
+hist_none,0.03886994549956343,True,association used for forecasting; not the effect of changing this input (Models 1-4 answer that); a zero coefficient is not proof of no effect

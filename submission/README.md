@@ -97,6 +97,17 @@ uv run python -I 15_saturation.py --out output/saturation_v2 --extra-specs   # d
 uv run python -I 07_build_report_v2.py                        # full report PDF (next free report/final_report_vN.pdf)
 ```
 
+**After Class 22 (1 Dec 2026): Model 8 v2 and the sales check**
+
+```bash
+uv run python -I 06b_predict_lift_v2.py --audit --panels output/panels_v2 --out output/prediction_v2   # input-availability audit
+uv run python -I 06b_predict_lift_v2.py --v2 --panels output/panels_v2 --out output/prediction_v2      # Model 8 v2 (test block scored once)
+uv run python -I 26_sales_validation.py --raw $DATA            # developer-reported sales vs our review lift (needs output/sales_validation/cases.csv)
+uv run python -I 26_sales_validation.py --raw $DATA --cases output/sales_validation/cases_secondary.csv --out output/sales_validation/secondary
+```
+
+The shipped case lists are in `results/sales_validation/cases.csv` and `cases_secondary.csv`; copy them to `output/sales_validation/` before rerunning. Plans and logs: `docs/process/PREDICTION_RUNBOOK.md`, `SALES_VALIDATION_RUNBOOK.md` and `docs/DECISIONS.md` (sections P and V).
+
 `pilot_analysis.py` and `api_feasibility_check.py` are the pilot scripts from the proposal stage and are not part of the pipeline.
 
 ## Where each headline number comes from
@@ -112,6 +123,8 @@ uv run python -I 07_build_report_v2.py                        # full report PDF 
 | Nested logit λ = −0.03 [−0.10, 0.04] | `nested_logit/n3/results.csv`; N1/N2 in `nested_logit/n1/`, `n2/`; counterfactuals in `nested_logit/summary_v2/` |
 | Iteration 1: players +58.7% / +22.9% | `event_study/summary.json`; robustness in `event_study_v2/` |
 | ITAD vs Mendeley agreement 98.9% | `itad/validation/validation.json` |
+| Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.23; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
+| Sales check: reviews rose in all 7 developer-reported cases; too few cases for inference | `sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json` |
 
 `nested_logit/summary/` and `itad/event_studies/depth_counterfactuals.csv` are kept but superseded. A first version priced the whole month at the sale price; use `nested_logit/summary_v2/` (see `docs/DECISIONS.md`, S5.0).
 

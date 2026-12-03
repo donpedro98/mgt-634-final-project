@@ -1,0 +1,66 @@
+searcher,game_name,steam_appid,discount_start,source_url,searcher_guess,searcher_fails_rule,decision,reason
+a,The Matriarch,1773180,2024-04-22,https://howtomarketagame.com/2024/04/29/how-to-get-special-daily-deal-featuring-on-the-steam-front-page/,True,,include_main,
+a,Abandon Ship,551860,2020-11-12,https://www.gamedeveloper.com/business/the-anatomy-of-a-steam-sale-2,True,,include_main,
+a,Abandon Ship,551860,2020-09-17,https://www.gamedeveloper.com/game-platforms/switch-steam-discount-strategies-here-s-some-good-ones,True,,include_main,
+a,Abandon Ship,551860,2021-12-02,https://www.gamedeveloper.com/game-platforms/running-a-steam-sales-promotion-real-numbers-data,False,3,exclude,rule 3 (searcher)
+a,West of Loathing,597220,2020-08,https://www.gamedeveloper.com/business/do-you-want-100x-your-regular-hourly-game-sales-more-,False,1,include_secondary_descriptive,"rule 1 relaxed (depth not stated); decided at screening, before proxy results"
+a,Eastshade,715560,2019-06,https://kotaku.com/this-years-steam-summer-sale-was-a-mess-game-developer-1836215859,False,1,include_secondary_descriptive,"rule 1 relaxed (depth not stated); decided at screening, before proxy results"
+a,Aragami,280160,2019-10,https://newsletter.gamediscover.co/p/case-study-steams-deal-of-the-day,False,3,exclude,3: baseline is launch week
+a,unnamed 'moderately popular Steam game',,2019,https://newsletter.gamediscover.co/p/case-study-steams-deal-of-the-day,False,3,exclude,rule 3 (searcher)
+a,Gibbous - A Cthulhu Adventure,914020,2020-12,https://newsletter.gamediscover.co/p/discount-strategy-your-key-post-launch,False,3,exclude,rule 3 (searcher)
+a,Nova Drift,858210,2020-12-22,https://newsletter.gamediscover.co/p/nova-drift-the-making-of-a-steam,True,,include_main,
+a,Project Zomboid,108600,2021-12,https://newsletter.gamediscover.co/p/how-project-zomboid-made-23x-its,False,1,include_secondary_descriptive,"rule 1 relaxed (depth not stated); decided at screening, before proxy results"
+a,We Who Are About To Die,973230,2023-02,https://howtomarketagame.com/2024/05/06/how-weekend-deals-work/,False,3,exclude,rule 3 (searcher)
+a,Minami Lane,2678990,2024,https://howtomarketagame.com/2025/02/25/every-daily-deal-of-2024/,False,3,exclude,rule 3 (searcher)
+a,Gnomes (tower defense),,2025-08-05,https://howtomarketagame.com/2025/08/13/gnomes-tower-defense-with-10-month-dev-time-hits-367484/,False,3,exclude,rule 3 (searcher)
+a,Gnomes (tower defense),,2025-06-10,https://howtomarketagame.com/2025/08/13/gnomes-tower-defense-with-10-month-dev-time-hits-367484/,False,3,exclude,rule 3 (searcher)
+a,unnamed 'mystery game',,,https://howtomarketagame.com/2025/12/15/leftover-research-from-2025/,False,1,exclude,rule 1 (searcher)
+a,Cantata,690370,2022-11,https://howtomarketagame.com/2023/01/30/lighting-the-zero-sievert-fuse-what-a-steam-strategist-actually-does/,False,5,exclude,rule 5 (searcher)
+a,Tower Factory,2707490,2024-12,https://howtomarketagame.com/2025/12/15/leftover-research-from-2025/,False,3,exclude,rule 3 (searcher)
+a,"Kitfox Games catalog (incl. Boyfriend Dungeon, Dwarf Fortress)",,2023-05-04,https://kitfoxgames.medium.com/the-anatomy-of-a-steam-weekend-deal-publisher-sale-a8f3f3ab8f3c,False,3,exclude,rule 3 (searcher)
+a,STONKS-9800: Stock Market Simulator,1539140,2025-08,https://dev.ua/en/news/stonks-50-000-1755843290,False,3,exclude,rule 3 (searcher)
+a,unnamed (anonymous developer),,2019-06,https://kotaku.com/this-years-steam-summer-sale-was-a-mess-game-developer-1836215859,False,3,exclude,rule 3 (searcher)
+a,A Little to the Left,1629520,2022-12,https://newsletter.gamediscover.co/p/a-little-to-the-left-how-tidying,False,4,exclude,rule 4 (searcher)
+a,ZERO Sievert,1782120,2022-11,https://howtomarketagame.com/2023/01/30/lighting-the-zero-sievert-fuse-what-a-steam-strategist-actually-does/,False,4,exclude,rule 4 (searcher)
+a,Cthulhu Saves the World / Breath of Death VII,107310,2012-04-06,https://www.gamedeveloper.com/business/the-effect-of-short-term-sales-on-quantity-sold---a-case-study-on-zeboyd-s-deal-of-the-day,False,4,exclude,rule 4 (searcher)
+a,FEZ,224760,2013-07,https://gamedeveloper.com/business/what-can-steam-summer-discounts-do-for-your-sales-,False,4,exclude,rule 4 (searcher)
+a,The Binding of Isaac,113200,,https://gamedeveloper.com/business/steam-sales-how-deep-discounts-i-really-i-affect-your-games,False,4,exclude,rule 4 (searcher)
+a,Torchlight,41500,,https://gamedeveloper.com/business/steam-sales-how-deep-discounts-i-really-i-affect-your-games,False,4,exclude,rule 4 (searcher)
+b,The Matriarch,1773180,2024-04-22,https://www.reddit.com/r/gamedev/comments/1cdp9v1/,True,,exclude,duplicate of V01 (search-snippet version)
+b,Final Profit: A Shop RPG,1705140,2024-10,https://www.reddit.com/r/gamedev/comments/1fwk2uh/i_got_a_steam_daily_deal_heres_how_it_went/,False,3,exclude,3: baseline is the previous best day
+b,Roguebreaker,731420,2018-09-11,https://forums.tigsource.com/index.php?topic=65138.0,True,,exclude,3: baseline is cumulative since launch incl. launch week; search snippet only
+b,Roguebreaker,731420,2018-12,https://forums.tigsource.com/index.php?topic=65138.0,False,3,exclude,rule 3 (searcher)
+b,MASOCHISIA,396310,2016-02,https://forums.tigsource.com/index.php?topic=45372.200,False,4,exclude,rule 4 (searcher)
+b,MASOCHISIA,396310,2015-12,https://forums.tigsource.com/index.php?topic=45372.200,False,4,exclude,rule 4 (searcher)
+b,MASOCHISIA,396310,2015-11,https://forums.tigsource.com/index.php?topic=45372.200,False,4,exclude,rule 4 (searcher)
+b,Cogmind,722730,2017-12-21,https://forums.tigsource.com/index.php?topic=36249.1060,False,3,exclude,rule 3 (searcher)
+b,Crest,,,https://forums.tigsource.com/index.php?topic=40732.600,False,3,exclude,rule 3 (searcher)
+b,,,,https://forums.rpgmakerweb.com/index.php?threads/the-magic-number-for-discount-25-50-75.113297/,False,1,exclude,rule 1 (searcher)
+c,West of Loathing,597220,2020-08,https://www.gamedeveloper.com/business/do-you-want-100x-your-regular-hourly-game-sales-more-,False,1,exclude,duplicate of S01
+c,Aragami,280160,2019-10,https://newsletter.gamediscover.co/p/case-study-steams-deal-of-the-day,True,,exclude,3: baseline is launch week (duplicate of a)
+c,Aragami: Nightfall (DLC),771720,2019-10,https://newsletter.gamediscover.co/p/case-study-steams-deal-of-the-day,False,3,exclude,rule 3 (searcher)
+c,Extortion,1299430,2023-10,https://bsky.app/profile/elanis.eu/post/3kbij2g6vyh2f,False,1,exclude,rule 1 (searcher)
+c,Extortion,1299430,2025-10-13,https://bsky.app/profile/elanis.eu/post/3m4d37moy5c2g,True,,include_main,
+c,Alchemistry,1730540,2024-08,https://bsky.app/profile/elanis.eu/post/3l2hi56gacb2j,False,1,exclude,rule 1 (searcher)
+c,City Game Studio: Your Game Dev Adventure Begins,726840,2025-09,https://bsky.app/profile/binogure-studio.com/post/3lz3wwb442s2v,False,3,exclude,rule 3 (searcher)
+c,Death and Taxes,1166290,2025-01,https://bsky.app/profile/placeholder.games/post/3lgxrs44ors2k,False,3,exclude,rule 3 (searcher)
+c,Owlboy,115800,2026-11-02,https://bsky.app/profile/dpad.studio/post/3n252i6js2k2k,False,3,exclude,rule 3 (searcher)
+c,CleanFall,2769780,2026-03,https://bsky.app/profile/humanyoyo.bsky.social/post/3mgxglprwrk23,False,3,exclude,rule 3 (searcher)
+c,Sol Cesto,2738490,2026-04,https://bsky.app/profile/docgeraud.bsky.social/post/3mjait7yup22j,False,4,exclude,rule 4 (searcher)
+c,Ten Bells,3044030,2025-05,https://www.youtube.com/watch?v=u0gMzDw6mw4,False,3,exclude,rule 3 (searcher)
+c,Rise to Ruins,328080,2019-05,https://www.gamingonlinux.com/2019/05/after-a-recent-big-update-rise-to-ruins-breaks-its-own-single-day-sales-record/,False,3,exclude,rule 3 (searcher)
+c,DUSK,519860,2018-12,https://www.gamedeveloper.com/business/-i-dusk-i-sells-69-420-copies-a-month-after-launch,False,4,exclude,rule 4 (searcher)
+c,"Fellow Traveller portfolio (Hacknet, Orwell, Neo Cab, In Other Waters etc.)",,2020-04-24,https://www.gamedeveloper.com/business/ludonarracon-a-data-filled-followup-q-a,False,1,exclude,rule 1 (searcher)
+c,"Tangle Tower (SFB Games, game not named in quote)",359510,2020-04-24,https://www.gamedeveloper.com/business/ludonarracon-a-data-filled-followup-q-a,False,3,exclude,rule 3 (searcher)
+c,Eyes That Hypnotise,3156370,2025-05-23,https://bsky.app/profile/possumriot.com/post/3lqk52barn22t,False,3,exclude,3: monthly totals; discount on 9 of 31 days; not a during-vs-before window
+c,Eyes That Hypnotise,3156370,2025-06,https://bsky.app/profile/possumriot.com/post/3lvigkrbzy22p,False,1,exclude,rule 1 (searcher)
+c,Bravest Chicken,2359270,,https://bsky.app/profile/frajdagames.bsky.social/post/3muwbv2n6wx2y,False,1,exclude,rule 1 (searcher)
+c,Positron,374780,2026-03,https://bsky.app/profile/martincaine.com/post/3mi4tjhhrps2i,False,3,exclude,rule 3 (searcher)
+c,Waves of Steel,1482750,2024-06-27,https://bsky.app/profile/byobattleship.bsky.social/post/3kx4cwuackf26,False,3,exclude,rule 3 (searcher)
+c,Halver,1358440,2024-12,https://bsky.app/profile/gologames.bsky.social/post/3leuxqfmzms23,False,3,exclude,rule 3 (searcher)
+c,Slime Clicker,2874340,2025-12,https://bsky.app/profile/cola-lime.bsky.social/post/3m7prkn7sls2g,False,3,exclude,rule 3 (searcher)
+c,The Girl Who Kicked a Rabbit,2427130,2025-12,https://bsky.app/profile/sketchwhale.bsky.social/post/3mav2mk2em223,False,3,exclude,rule 3 (searcher)
+c,Planet Centauri,385380,2025-11-12,https://www.pcgamer.com/games/valve-accidentally-steps-on-the-make-up-deal-it-offered-to-the-indie-game-whose-2024-release-was-ruined-by-a-steam-bug-i-really-get-the-feeling-that-planet-centauri-is-cursed/,False,3,exclude,rule 3 (searcher)
+c,Detroit: Become Human,1222140,2025-12-18,https://www.notebookcheck.net/Detroit-Become-Human-sold-nearly-1-million-copies-on-Steam-during-the-Winter-Sale-pushing-total-sales-past-7-million-on-the-platform.1198629.0.html,False,2,exclude,rule 2 (searcher)
+c,Graveyard Keeper,599140,,https://www.gamesradar.com/games/simulation/a-100-percent-discount-on-steam-is-way-better-than-a-regular-giveaway-indie-boss-says-after-graveyard-keeper-ploy-pays-off-its-why-the-original-game-spiked-so-fast-and-so-hard/,False,5,exclude,rule 5 (searcher)
+c,FEZ,224760,2013-07,https://www.gamespot.com/news/fez-sold-105k-in-48-hours-through-steam-sale-6411445,False,4,exclude,rule 4 (searcher)

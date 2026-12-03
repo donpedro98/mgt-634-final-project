@@ -96,7 +96,7 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 
 | Folder | Contents |
 |---|---|
-| `slides/` | Draft deck (`.pptx` to edit, `.pdf` to view) |
+| `slides/` | Draft deck (`.pptx` to edit, `.pdf` to view) and `SLIDE_DESIGN.md`, the rules every slide follows: read it before you touch the deck |
 | `reports/` | Study guide, full report v8, original proposal |
 | `submission/` | The code and data folder we submit: `README.md` (how to run), `pyproject.toml` and `uv.lock` (the environment), `src/` (every script), `results/` (all result tables and figures), `docs/` (decision logs, runbooks, ITAD permission) |
 | `submission/style/` | The chart style every exhibit uses (McKinsey look from the course; see `CLAUDE.md`, "Charts") |
@@ -107,10 +107,12 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 ## Before 10 Dec: open items for the team
 
 - **Review the decisions.** Everything decided after Checkpoint G is provisional (logged in `submission/docs/DECISIONS.md`); record any change as a new dated entry.
-- **Literature slide:** Kevin asked for related papers using Steam or similar data. Not done yet.
+- **Literature slide:** Kevin asked for related papers using Steam or similar data. The search is done: `reports/steam_discounts_related_literature.pdf` (20 papers, with a suggested three-line related-work text for the slide; table version in `reports/LITERATURE.md`). Still to do: a Google Scholar check of the citations, reading the two "found, not yet read" papers, and writing the slide.
 - **Edit the deck together** and assign presenters. Every member must be ready to answer questions on any model.
 - **Poisson (PPML) robustness:** not run yet. `uv sync --group ppml` installs `pyfixest`, which it needs. It's optional.
 - **The full report** still says "[team names]" on its title line.
+- **Checkpoints K and M (team decisions):** Model 8 v2 (`submission/results/prediction_v2/`) needs a slide 13 headline and the forecasts for its table. The sales check (`submission/results/sales_validation/`) needs a yes or no on one line for the credibility slide and the case table in the appendix. The proposals are in `submission/docs/DECISIONS.md`, P4 and V4.
+- **Model 8b is not run yet.** Model 8 v2 covers 2019–20 only (first-week player lift, Mendeley data). Model 8b, a top-100 lift prediction for 2019–2026, is pre-registered in `submission/docs/DECISIONS.md` (P-spec 3.2) but has not been run (step P5 of `submission/docs/process/PREDICTION_RUNBOOK.md`).
 
 ## Rules for the data
 
