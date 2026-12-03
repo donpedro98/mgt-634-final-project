@@ -316,7 +316,7 @@ Each of these was found and corrected on an earlier deck in this style:
 
 ## 11. This deck
 
-- **Length:** about 10 slides for the talk, plus backup slides in an appendix for Q&A. The proposed slide-by-slide content is in `docs/analysis_plan.md`; change it there through a pull request.
+- **Length:** about 10 slides for the talk, plus backup slides in an appendix for Q&A. The slot is 20 minutes, including 5 of Q&A (the syllabus), so the talk itself runs about 15 minutes: about 90 seconds a slide. The proposed slide-by-slide content is in `docs/analysis_plan.md`; change it there through a pull request.
 - **Audience and goal:** the instructor and the class, in a group presentation where every member presents. The deck must stand on its own when read after the talk.
 - **Speaker notes** (an addition for this team; the earlier decks had none): each slide's notes name its presenter, give the talking points, and list the results file behind every number on the slide.
 - **No logo.** Do not invent one for the team.
