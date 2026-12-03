@@ -97,6 +97,7 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 | `slides/` | Draft deck (`.pptx` to edit, `.pdf` to view) |
 | `reports/` | Study guide, full report v8, original proposal |
 | `submission/` | The code and data folder we submit: `README.md` (how to run), `pyproject.toml` and `uv.lock` (the environment), `src/` (every script), `results/` (all result tables and figures), `docs/` (decision logs, runbooks, ITAD permission) |
+| `docs/` | Team planning documents, starting with `analysis_plan.md` (what we run before 10 Dec) |
 | `CLAUDE.md` | Rules and reference for AI coding assistants (see "Using an AI assistant") |
 | `.github/` | Pull request template, the PR checklist check, and the branch protection script |
 
