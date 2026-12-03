@@ -17,7 +17,7 @@ Comparison: Spearman rho (bootstrap 95% CI, 2,000 resamples, seed 634), share of
 Output: output/sales_validation/ {comparison.csv, summary.json, fig_check_real_vs_review.csv, figures/...}
 
 Example:
-  sbatch --job-name=v3_sales --mem=8G --time=00:30:00 run_py.sbatch 26_sales_validation.py
+  uv run python -I 26_sales_validation.py --raw ../data
 """
 import argparse
 import json
@@ -140,7 +140,7 @@ def stats(d, label):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cases", default="output/sales_validation/cases.csv")
-    ap.add_argument("--raw", default="/gpfs/scratch60/%s/steam_data" % os.environ.get("USER", "ddn23"))
+    ap.add_argument("--raw", default="../data")
     ap.add_argument("--topsellers", default="output/itad/topsellers_2019_2026.parquet")
     ap.add_argument("--out", default="output/sales_validation")
     ap.add_argument("--sleep", type=float, default=1.5)

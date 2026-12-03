@@ -945,3 +945,6 @@ Plan: `SALES_VALIDATION_RUNBOOK.md` (steps V0–V4, CHECKPOINT M). Approved by D
 - **Proposed use:** one line on the Credibility slide ("In the few public developer reports we found, Steam reviews rose whenever sales jumped, but too little and too noisily to size a discount; we could not validate further with public data"), plus the case table in the README/appendix with sources.
 
 **CHECKPOINT M reached** (1 Dec 2026 ~16:25). Waiting for the team.
+
+### V5 Script tidy after the run (2 Dec 2026, Danny; PR #7 review)
+- `src/26_sales_validation.py`: only two lines changed after the V3 runs. The `--raw` default is now `../data` (it was the cluster scratch path with a personal NetID as the fallback), and the usage example in the docstring is now `uv run python -I 26_sales_validation.py --raw ../data` (it was a Slurm command). No analysis code changed. The V3 results came from the earlier version, run on the cluster with the default raw-data folder there.
