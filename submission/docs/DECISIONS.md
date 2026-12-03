@@ -6,7 +6,7 @@ Every judgment call in the project: what was chosen, the alternatives, and why. 
 
 ## Phase 1: Scrape (18 Nov 2026)
 
-**Run:** Slurm job 4286793 (`sbatch 01_download.sbatch`, node c020), 01:22–02:37 EST, state COMPLETED, exit 0:0. Log: `steam_download_4286793.log`. Data: `/gpfs/scratch60/ddn23/steam_data` (7.1 GB).
+**Run:** Slurm job 4286793 (`sbatch 01_download.sbatch`, node c020), 01:22–02:37 EST, state COMPLETED, exit 0:0. Log: `steam_download_4286793.log`. Data: `/gpfs/scratch60/<netid>/steam_data` (7.1 GB).
 
 **Checks:**
 
@@ -331,7 +331,7 @@ Kept separate from `DECISIONS.md` under rule E5 while another session runs `IMPR
 
 ## Step X0: preflight (20 Nov 2026)
 
-**Session start:** integrity check `sha256sum -c iterations/iter1_live_files.sha256 --quiet` → only `DECISIONS.md` fails (appended by the other session; allowed). `squeue` showed one `claude-ddn23` job (4372111), so E5 applies: this session does not touch `DECISIONS.md`, `ITERATIONS.md`, scripts 10–17 or the other session's `_v2` scripts.
+**Session start:** integrity check `sha256sum -c iterations/iter1_live_files.sha256 --quiet` → only `DECISIONS.md` fails (appended by the other session; allowed). `squeue` showed one `claude-<netid>` job (4372111), so E5 applies: this session does not touch `DECISIONS.md`, `ITERATIONS.md`, scripts 10–17 or the other session's `_v2` scripts.
 
 **Run:** Slurm job 4372139 (`sbatch --job-name=itad_pre run_py.sbatch 18_itad_preflight.py --data /gpfs/scratch60/$USER/steam_data`), node c021, 10:17:40–10:17:45 EST, 4 requests. Log: `logs/itad_pre_4372139.log`. Output: `output/itad/preflight.json`. Raw test history: scratch `itad/preflight/history_620.json`.
 
@@ -504,7 +504,7 @@ Threshold 0.30 (median daily share 0.106; the rule binds at 0.30 as in Iteration
 
 ## Step X6 / X7 setup (20 Nov 2026, new session from `ITAD_HANDOFF.md`)
 
-**Session start:** integrity check passes (only `DECISIONS.md`); one `claude-ddn23` job (this session); the other session has added no scripts since 19 Nov (I2/I4/I5 outputs do not exist yet, so `compare_iterations.csv` has Iteration 1 counterparts only).
+**Session start:** integrity check passes (only `DECISIONS.md`); one `claude-<netid>` job (this session); the other session has added no scripts since 19 Nov (I2/I4/I5 outputs do not exist yet, so `compare_iterations.csv` has Iteration 1 counterparts only).
 
 ### X6.0 Review histograms for the top-seller-only games
 - `22a_download_review_histograms.py` (numbered 22a to stay inside the 18–24 range, E4): same Steam endpoint and success check as `01_download.py`, 2,166 appids, into the **new** folder `steam_data/steam/review_histograms_2026-11-20/` (the 18 Nov folder is untouched). 1 request/s, resumable. Job 4373198.
