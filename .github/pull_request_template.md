@@ -25,7 +25,7 @@
 ## Reviewer checklist
 
 <!-- For the reviewer: tick each box by editing this description once you have checked it.
-     The "PR checklist" check stays red until every box is ticked. New commits untick this section. -->
+     The "PR checklist" status stays pending (yellow) until every box is ticked. New commits untick this section. -->
 
 - [ ] I read the whole change and it does what "What this changes" says.
 - [ ] I pulled the branch, ran `uv sync`, and ran the commands in "How to check it"; they worked and gave the results described.
