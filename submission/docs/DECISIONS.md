@@ -948,3 +948,68 @@ Plan: `SALES_VALIDATION_RUNBOOK.md` (steps V0–V4, CHECKPOINT M). Approved by D
 
 ### V5 Script tidy after the run (2 Dec 2026, Danny; PR #7 review)
 - `src/26_sales_validation.py`: only two lines changed after the V3 runs. The `--raw` default is now `../data` (it was the cluster scratch path with a personal NetID as the fallback), and the usage example in the docstring is now `uv run python -I 26_sales_validation.py --raw ../data` (it was a Slurm command). No analysis code changed. The V3 results came from the earlier version, run on the cluster with the default raw-data folder there.
+
+---
+
+## Step U1: weekly revenue ranks to estimated units (2 Dec 2026, Don-Pedro; branch `don-pedro/rank-to-units`)
+
+**Why.** Kevin's feedback (2 Dec): use downloads rather than reviews or players. Valve publishes no unit sales, so we estimate them from Steam's weekly US top-100 revenue chart, as Chevalier and Goolsbee (2003) did with Amazon ranks and Garg and Telang (2013) with app-store ranks. Plan: `docs/analysis_plan.md`. Pre-registered here before any estimate.
+
+### U1.1 Design (calibration of the rank-to-revenue slope, 2019–20)
+- **Model.** Weekly US revenue of the item at rank r: R = A_t · r^(−b). Only b is needed for percentage effects and elasticities; the level A_t only for statements in dollars or copies (not set in this step).
+- **Calibration with public data only.** Within a game, monthly reviews are proportional to units (the reviews-per-sale ratio is a game constant, absorbed by game fixed effects; its drift over time is absorbed by month fixed effects), so ln(q_reviews × price_avg) tracks ln(monthly revenue) up to game and month constants. Reviews are global and the chart is US only; the US share is treated as a game constant.
+- **Data.** Iteration 1's `game_month.parquet` (Mendeley prices and Steam review histograms, 2019-05 to 2020-07) and the weekly chart (`19_build_topsellers_long.py`; weeks run Tuesday to Monday).
+- **Sample.** Game-months in which the game is on the chart in every week that overlaps the month (each day of the month gets its week's rank), `q_reviews` > 0 and prices observed on at least 20 days.
+- **Rank measure.** The day-weighted mean of ln(rank) over the month.
+- **Main specification.** ln(q_reviews × price_avg) = c_i + τ_m + β · mean ln(rank) + e, with b̂ = −β̂; standard errors clustered by game.
+- **Checks, reported whatever they show.**
+  1. Curvature: add the square of centred ln(rank). Liebowitz and Zentner (2024) find the log-log rank relation concave; a quadratic in log rank is our simple version of their point.
+  2. Discount share: add `share_days_disc`, in case buyers in sale months review at a different rate.
+  3. Aggregation: estimate b by grid search (0.10 to 3.00, step 0.01) in ln(q_reviews × price_avg) = c_i + τ_m + ln(mean over days of rank^(−b)) + e, which sums revenue across weeks before taking logs.
+  4. Price test: ln q_reviews = c_i + τ_m + β · mean ln(rank) + δ · ln(price_avg). If the chart measures revenue, units fall one for one with price at a given rank, so δ ≈ −1.
+- **Prior (not a constraint).** Garg and Telang's app figure (rank 1 sells 150 times rank 200) implies b ≈ ln 150 / ln 200 ≈ 0.95 for apps; we have no Steam-specific prior.
+- **Use.** Estimated weekly ln units = ln A_t − b̂ · ln(rank) − ln(price paid), defined only for charted weeks. Applying it to 2019–2026 and rerunning Models 1 and 3 is step U2, which needs the ITAD panels.
+- **Script and output.** `src/25_rank_to_units.py` → `output/rank_units/` (`results.json` and binned points; no game-level files).
+
+### U1.2 Amendment after a simulation check, before any real estimate (2 Dec 2026)
+- **Check.** `src/25b_rank_to_units_simcheck.py` simulates a chart in which revenue is exactly A_t · rank^(−0.9), with persistent game popularity, a game-specific reviews-per-sale ratio, review noise and 20% of days at half price, then runs `25_rank_to_units.py` on it.
+- **Result.** Main specification b̂ = 0.934 (SE 0.014); grid (aggregation) specification 0.89; curvature term −0.022; price test δ = −1.61.
+- **Changes.**
+  1. **Headline b = the grid specification**, which sums revenue over the month's days before taking logs, as the model implies. The main specification averages log ranks and overstated b by about 4% in the simulation. It stays as a reported check. The grid estimate gets a game-clustered bootstrap (200 draws, seed 634) for its standard error.
+  2. **The price test is dropped as a test.** With prices that vary within the month, δ differs from −1 even when the model is exactly right (−1.61 in the simulation), so it cannot reject anything. It is still reported, as a description only.
+
+### U1.3 Added check: Steam's review prompt (2 Dec 2026, before any real estimate)
+- **Why.** Danny's literature review (PR #2) flags that Steam began prompting players to review at the end of October 2019, and industry surveys report sales per review falling from 57 (2019 launches) to 41 (2020 launches). The prompt raised reviews more for older games still being played, so the reviews-per-sale ratio may shift differently by game in the middle of our 2019-05 to 2020-07 calibration window, which month fixed effects do not absorb.
+- **Check.** Re-estimate the headline (grid) b separately on months before November 2019 and from November 2019 on, without the bootstrap. Similar values support pooling; a large gap is reported and the post-prompt estimate is preferred for applying b to 2019–2026.
+
+### U1.4 Panel for the calibration without player counts (2 Dec 2026)
+- **Why.** Mendeley served its player-count files (about 1.6 GB) at about 50 KB/s, hours of download, and `02_build_panels.py` cannot run without them. The calibration needs only prices and monthly reviews.
+- **What.** `src/25a_game_month_lean.py` imports `02_build_panels.py` and uses its own price, metadata and review loaders, its sample rule and its game-month aggregation, skipping only the player counts. It writes `output/panels_lean/game_month.parquet` and compares sample games, game-month rows, the discounted share of game-days, games with reviews and zero-review game-months with the shipped `results/panels_v2/build_report.json`. Any mismatch is reported before the calibration is run.
+
+### U1.5 Results, 2019–20 calibration (2 Dec 2026; `output/rank_units_u15/results.json`, copied to `results/rank_units/`)
+- **Inputs reproduce the team's data.** `25a_game_month_lean.py` matches the shipped `panels_v2/build_report.json` on all five compared counts (1,507 games, 22,006 game-months, 15.9% of game-days discounted, 1,507 games with review histograms, 1,924 zero-review game-months) after also dropping the one game the team's build excluded using a store-page release date (appid 272230; the store pages were not downloaded). `19_build_topsellers_long.py` matches all 19 fields of the shipped `itad/topsellers_2019_2026_checks.json`.
+- **Sample:** 1,156 game-months have a charted day; 403 are charted on every day of the month; 401 (47 games, 15 months) also have reviews and at least 20 price days. Only the steadiest top sellers qualify.
+- **Headline (grid, U1.2):** b = 0.39 (game-clustered bootstrap SE 0.043; 2.5th to 97.5th percentile 0.31 to 0.48). Implied: rank 1 earns 6.0 times rank 100; rank 10 earns 1.9 times rank 50.
+- **Pre-registered checks:** main specification 0.43 (SE 0.056; within R² 0.026); curvature term −0.099 (SE 0.034), concave as Liebowitz and Zentner (2024) find; with the discount-day share, the rank term is −0.51 (SE 0.048) and the share term −0.57 (SE 0.14), so discount months carry fewer reviews per dollar of chart revenue; price term (descriptive only) −0.13; before / after the review prompt 0.30 (165 game-months, 37 games) / 0.39 (236, 39).
+- **Post-hoc check, ADDED AFTER SEEING RESULTS:** if reviews lag purchases, next month's reviews should track this month's rank better. They do not: on the 375 game-months with next month's reviews, b is 0.39 with this month's reviews, 0.12 with next month's and 0.24 with both summed. Review lag does not explain the flat slope.
+- **Reading (judgment):** b ≈ 0.4 is much flatter than the app-store benchmark (b ≈ 0.95 from Garg and Telang's 150-fold gap between ranks 1 and 200). Candidate explanations, none tested: reviews from existing owners that do not move with current sales, which flattens any review-based calibration; global reviews against a US-only chart; or a genuinely flatter revenue curve within a game than across games. Because the calibration uses reviews, the outcome it is meant to replace, it cannot settle this on its own.
+- **For step U2 (team decision, not made here):** report unit-based results as a range over b, from this calibration (0.39) to the app-store benchmark (0.95), or anchor b with developer-reported unit sales for charted games (for example the cases in Danny's sales check, PR #7). Percentage effects scale one for one with b.
+
+### U1.6 Changes after Danny's review of PR #9 (2 Dec 2026, Don-Pedro; `output/rank_units_u16/results.json`, copied to `results/rank_units/` in place of the U1.5 run, which was never on `main`)
+- **No estimate changed.** The rerun on the same inputs (`--panels output/panels_lean_v2`) reproduces every U1.5 estimate and `binned.csv` exactly. Only the reporting fields below changed, and one post-hoc check was added.
+- **Folder name.** `output/panels_lean_v2` is the second build of the lean panel. The first (`output/panels_lean`) kept appid 272230 and had 1,508 games; v2 drops it (U1.4) and is the build shipped in `results/panels_lean/`. The current `25a_game_month_lean.py` produces v2 whatever `--out` is called. The PR's commands now name `output/panels_lean_v2`, so they match `results.json`.
+- **Fit measure.** U1.5's "within R² 0.026" was linearmodels' `rsquared_within`, which is not the fit of a model with both game and month effects (it went negative, −0.06, in the discount-share check). `results.json` now reports `r2_two_way` (`rsquared`, the R² after removing game and month effects): 0.29 in the main specification. A Frisch–Waugh check gives the same 0.29.
+- **Implied ratios kept in-sample.** U1.5's "rank 1 earns 6.0 times rank 100" and "rank 10 earns 1.9 times rank 50" reach beyond most of the data, and the curvature check rejects a straight line. Replaced by the ratio between the 10th and 90th percentiles of a game-month's geometric mean rank: rank 11 earns 2.0 times rank 69 (`implied`). The chart's callout uses it.
+- **Post-hoc check, ADDED AFTER REVIEW: discount share in the headline estimator.** U1.5's −0.51 adds the share to the main specification (0.43 without it). In the grid estimator, adding the share moves b from 0.39 to 0.46 (`check_discount_share_grid_posthoc`), inside the headline's bootstrap range (0.31 to 0.48). No bootstrap was run for it.
+- **Simulation, ADDED AFTER REVIEW: reviews from earlier owners.** `25b_rank_to_units_simcheck.py --floor-share F` adds a constant number of reviews per game and month equal to a share F of the game's average monthly reviews. With true b = 0.9 (seed 634):
+
+  | Floor share | Headline b | Main specification | Price term |
+  |---|---|---|---|
+  | 0 | 0.89 | 0.93 | −1.61 |
+  | 0.25 | 0.67 | 0.68 | −1.19 |
+  | 0.5 | 0.45 | 0.45 | −0.80 |
+  | 0.75 | 0.22 | 0.22 | −0.44 |
+
+  The floor flattens b roughly in proportion: estimated b ≈ (1 − F) × true b. So a floor can produce b = 0.39 from a steeper true slope, which turns the "existing owners" explanation from untested into possible. It cannot be the whole story, though (inference): a floor large enough to bring 0.9 down to 0.39 (F about 0.55 to 0.6) gives a price term of about −0.7 in the simulation, while the data give −0.13 (SE 0.19). The data's price term is 4.6 standard errors from −1 (the value under constant within-month prices) and 7.8 from the simulation's −1.61. Reviews barely respond to price at a given rank. One candidate, untested: buyers at a discount review less often than full-price buyers.
+- **Sample caveat for U2.** The calibration rests on 47 games that stayed on the chart for whole months. Applying b to every charted game in 2019–2026 assumes the same slope for games that enter the chart briefly, which this sample cannot check.
+- **For U2 (still a team decision).** Anchoring b with the sales cases in PR #7 is not possible: none of its five main cases was ever in the top 100 (`n_with_top100_lift` = 0), and the one secondary case that was (Project Zomboid, Winter Sale 2021) coincided with a multiplayer release. That leaves the range option. Candidate low ends: 0.39 (headline), 0.46 (with the discount share) or 0.51 (main specification with the share). The high end is the app-store benchmark of 0.95.
