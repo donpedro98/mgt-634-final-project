@@ -1059,3 +1059,32 @@ New scripts; `23_` is imported for its stacking and data functions, not copied o
 - **Reporting:** the pre-registered sample (`output/poisson`) and the rule's sample (`output/poisson_age6`) are both run in full and reported side by side; the slides say which is which and that the rule came after seeing results.
 - **Smoke run under the rule (2 bootstrap draws, `output/poisson_age6_smoke3`):** NP vs month −1, R_upper: log-OLS +1.61, PPML on the same units +0.97, PPML on all units +0.97; R_lower −0.84 for all three. Elasticity, log spec, D₊₀: 2SLS −2.84, Poisson IV −2.26 (positive months) and −2.25 (all months). D₊₁ still has no stable Poisson IV root (−24 not converged on positive months, −18.7 on all months).
 - **Possible reason D₊₁ fails (inference, untested):** reviews lag purchases, so month +1 reviews partly reflect discount-month sales. Then month +1 affects reviews other than through its own price, which breaks the exclusion restriction for D₊₁, not for D₊₀.
+
+### Q4 Results (3 Dec 2026; `output/poisson` = pre-registered sample, `output/poisson_age6` = Q3 rule; copied to `results/poisson/` and `results/poisson_age6/`)
+Both runs: 500 bootstrap draws for the payoff and 200 for the elasticity, seed 634, no failed payoff draws. Logs `src/logs/q_full_all.log` and `q_full_age6.log`, no traceback. The stacks match the shipped `payoff_events_by_month.csv` and `alpha_events_by_month_all_event_months.csv` exactly before the age rule.
+
+**Payoff, net payoff in months of normal revenue (PPML on all units; 95% bootstrap CI)**
+
+| | vs month −1, R_upper | vs month −1, R_lower | vs pre-dip, R_upper | vs pre-dip, R_lower |
+|---|---|---|---|---|
+| Shipped log-OLS (all games, units positive all 7 months) | +1.45 [1.24, 1.65] | −0.70 [−0.85, −0.55] | +0.76 [0.54, 1.01] | −1.12 [−1.28, −0.97] |
+| PPML, all games (pre-registered) | −2.08 [−2.47, −1.03] | −2.62 [−2.91, −1.90] | −2.24 [−2.63, −1.49] | −2.76 [−3.05, −2.27] |
+| PPML, games ≥ 6 months old (Q3) | +0.97 [0.34, 1.70] | −0.84 [−1.20, −0.40] | +1.22 [0.74, 1.91] | −0.68 [−1.06, −0.22] |
+
+Under the Q3 rule, log-OLS on units positive in all months gives +1.61 / −0.84, PPML on those same units +0.97 / −0.83, and PPML on all units the same as on the positive units. Once launch-period games are out, keeping the zero months changes almost nothing, and the gap between log-OLS and PPML in the upper bound (1.61 vs 0.97) is the estimator, not the sample. The Q3 rule drops 1,738 payoff stack-units (291 treated).
+
+**Elasticity, log spec, instrument D₊₀ (just identified)**
+
+| | 2SLS on log q, positive months (SE by game) | Poisson IV, positive months | Poisson IV, all months (95% bootstrap CI) |
+|---|---|---|---|
+| All games (pre-registered) | −3.21 (0.19) | −2.57 | −0.20 [−2.06, 0.15] |
+| Games ≥ 6 months old (Q3) | −2.84 (0.17) | −2.26 | −2.25 [−3.67, −1.55] |
+
+Dollar spec, D₊₀, Q3 sample: −0.124 (2SLS) and −0.061 [−0.080, −0.051] (Poisson IV) per $. The shipped headline, 2SLS with both instruments on all games, is −3.65 (alpha 0.152).
+
+**D₊₁ is not usable for Poisson IV.** Pre-registered sample: +7.18 on all months, with 37 of 200 bootstrap draws failing; Q3 sample: −18.7 [−72.3, −6.7], 46 failed draws, and no converged root on positive months. 2SLS with D₊₁ alone gives −5.98 and −6.42, far from D₊₀. Per Q1, the slides would have shown both instruments if they disagreed; since D₊₁ has no stable Poisson IV estimate, the slide reports D₊₀ and says that D₊₁ fails (with Q3's untested reading that reviews lag purchases).
+
+**Reading (judgment, for the team):**
+- On games past their launch months, a publisher's discount still pays for itself under the upper bound (+0.97 months of revenue over four months, CI 0.34 to 1.70) and loses under the lower bound (−0.84, CI −1.20 to −0.40). That is the same bracket as the shipped result (+1.45 / −0.70), a little narrower at the top. The answer to "do discounts pay off?" still depends on how many buyers would have paid full price.
+- The Poisson IV elasticity on the same games, −2.25 (CI −3.67 to −1.55), is less elastic than the shipped −3.65 and than 2SLS with the same instrument (−2.84). The gap runs the opposite way from the simulation, where 2SLS on positive months understated the elasticity's size (−2.55 for a true −3), so the simulation's mechanism does not explain it. The CI is wide and overlaps −2.84.
+- Before the Q3 rule, every level-based estimate is dominated by a few new hits whose reviews fall after launch. That is a finding worth one line on the robustness slide: results weighted by volume are driven by launch timing, so the study's answers are about games past launch.

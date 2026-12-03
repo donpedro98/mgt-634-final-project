@@ -1,0 +1,21 @@
+{
+ "true_beta": -3.0,
+ "reps": 20,
+ "seed": 634,
+ "tolerance": 0.05,
+ "share_zero_months": 0.44942272727272725,
+ "all_converged": true,
+ "D+0": {
+  "poisson_iv_mean": -3.0201419041594266,
+  "poisson_iv_sd": 0.1171237573933918,
+  "tsls_positive_months_mean": -2.5457966828845513,
+  "tsls_positive_months_sd": 0.10958788947753306
+ },
+ "D+1": {
+  "poisson_iv_mean": -3.025727616965271,
+  "poisson_iv_sd": 0.09848345753593726,
+  "tsls_positive_months_mean": -2.5564407237817846,
+  "tsls_positive_months_sd": 0.08951157850804065
+ },
+ "pass": true
+}
