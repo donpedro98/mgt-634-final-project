@@ -1,58 +1,78 @@
 name: PR checklist
 
-# Fails until every box in the pull request description is ticked. When new commits are pushed,
-# it unticks the reviewer checklist so the reviewer checks the new code too.
+# Posts a commit status named "PR checklist" on the pull request: pending (yellow) until every box in the
+# description is ticked, then success (green). Branch protection requires that status, so nothing merges
+# with unticked boxes. The job itself succeeds whenever it runs normally, so an unticked checklist does
+# not trigger GitHub's "run failed" emails. When new commits are pushed, the reviewer checklist is
+# unticked so the reviewer checks the new code too.
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
 
 permissions:
   pull-requests: write
+  statuses: write
   contents: read
 
 jobs:
   checklist:
-    name: PR checklist
+    name: Update checklist status
     runs-on: ubuntu-latest
     steps:
-      - name: Untick the reviewer checklist after new commits
-        if: github.event.action == 'synchronize'
+      - name: Check the boxes and set the status
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BODY: ${{ github.event.pull_request.body }}
+          ACTION: ${{ github.event.action }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python3 - <<'PY'
-          import os, re, json, subprocess
-          body = os.environ.get("BODY") or ""
-          i = body.find("## Reviewer checklist")
-          if i >= 0:
-              head, tail = body[:i], body[i:]
-              j = tail.find("\n## ", 1)
-              section, rest = (tail, "") if j < 0 else (tail[:j], tail[j:])
-              new = head + re.sub(r"^(\s*[-*] )\[[xX]\]", r"\1[ ]", section, flags=re.M) + rest
-              if new != body:
-                  subprocess.run(["gh", "api", "-X", "PATCH", "repos/%s/pulls/%s" % (os.environ["REPO"], os.environ["PR"]),
-                                  "--input", "-"], input=json.dumps({"body": new}), text=True, check=True)
-                  print("New commits: the reviewer checklist was unticked for a fresh review.")
-                  raise SystemExit("::error::New commits were pushed, so the reviewer needs to recheck and tick the reviewer checklist again.")
-          PY
-      - name: Every box in the description is ticked
-        env:
-          BODY: ${{ github.event.pull_request.body }}
-        run: |
-          python3 - <<'PY'
-          import os, re
-          body = os.environ.get("BODY") or ""
+          import json, os, re, subprocess
+
+          env = os.environ
+          dry = bool(env.get("DRY_RUN"))
+
+          def api(method, path, payload):
+              if dry:
+                  print("DRY_RUN %s %s %s" % (method, path, json.dumps(payload)[:200]))
+                  return
+              subprocess.run(["gh", "api", "-X", method, path, "--input", "-"], input=json.dumps(payload),
+                             text=True, check=True, stdout=subprocess.DEVNULL)
+
+          def set_status(state, description):
+              api("POST", "repos/%s/statuses/%s" % (env["REPO"], env["SHA"]),
+                  {"state": state, "context": "PR checklist", "description": description[:140],
+                   "target_url": env.get("RUN_URL", "")})
+              print("PR checklist -> %s: %s" % (state, description))
+
+          body = env.get("BODY") or ""
+
+          # New commits: untick the reviewer checklist so the reviewer looks again.
+          if env.get("ACTION") == "synchronize":
+              i = body.find("## Reviewer checklist")
+              if i >= 0:
+                  head, tail = body[:i], body[i:]
+                  j = tail.find("\n## ", 1)
+                  section, rest = (tail, "") if j < 0 else (tail[:j], tail[j:])
+                  new = head + re.sub(r"^(\s*[-*] )\[[xX]\]", r"\1[ ]", section, flags=re.M) + rest
+                  if new != body:
+                      api("PATCH", "repos/%s/pulls/%s" % (env["REPO"], env["PR"]), {"body": new})
+                      print("New commits: the reviewer checklist was unticked for a fresh review.")
+                      body = new
+
           missing = [s for s in ("## Author checklist", "## Reviewer checklist") if s not in body]
           if missing:
-              raise SystemExit("::error::The description is missing %s. Copy it from .github/pull_request_template.md." % " and ".join(missing))
-          body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-          open_boxes = re.findall(r"^\s*[-*] \[ \] (.+)$", body, flags=re.M)
-          for item in open_boxes:
-              print("::error::Not ticked: " + item.strip())
-          if open_boxes:
-              raise SystemExit("%d box(es) still to tick." % len(open_boxes))
-          print("All boxes ticked.")
+              set_status("failure", "The description is missing %s. Copy it from the PR template." % " and ".join(missing))
+          else:
+              visible = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+              open_boxes = [b.strip() for b in re.findall(r"^\s*[-*] \[ \] (.+)$", visible, flags=re.M)]
+              for b in open_boxes:
+                  print("Not ticked: " + b)
+              if open_boxes:
+                  set_status("pending", "%d box(es) still to tick before this can merge." % len(open_boxes))
+              else:
+                  set_status("success", "All boxes ticked.")
           PY
