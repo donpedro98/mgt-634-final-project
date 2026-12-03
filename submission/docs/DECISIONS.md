@@ -703,3 +703,32 @@ Danny accepted Claude's recommendations. Teammates: record any change as a new d
 - `07_build_report_v2.py` also accepts `--draft PATH` (writes the PDF elsewhere, e.g. for checking); without it, it writes the next free `report/final_report_vN.pdf`.
 
 **CHECKPOINT J reached** (20 Nov ~19:50). Integrity: only `DECISIONS.md` fails (allowed).
+
+---
+
+## Step U1: weekly revenue ranks to estimated units (2 Dec 2026, Don-Pedro; branch `don-pedro/rank-to-units`)
+
+**Why.** Kevin's feedback (2 Dec): use downloads rather than reviews or players. Valve publishes no unit sales, so we estimate them from Steam's weekly US top-100 revenue chart, as Chevalier and Goolsbee (2003) did with Amazon ranks and Garg and Telang (2013) with app-store ranks. Plan: `docs/analysis_plan.md`. Pre-registered here before any estimate.
+
+### U1.1 Design (calibration of the rank-to-revenue slope, 2019–20)
+- **Model.** Weekly US revenue of the item at rank r: R = A_t · r^(−b). Only b is needed for percentage effects and elasticities; the level A_t only for statements in dollars or copies (not set in this step).
+- **Calibration with public data only.** Within a game, monthly reviews are proportional to units (the reviews-per-sale ratio is a game constant, absorbed by game fixed effects; its drift over time is absorbed by month fixed effects), so ln(q_reviews × price_avg) tracks ln(monthly revenue) up to game and month constants. Reviews are global and the chart is US only; the US share is treated as a game constant.
+- **Data.** Iteration 1's `game_month.parquet` (Mendeley prices and Steam review histograms, 2019-05 to 2020-07) and the weekly chart (`19_build_topsellers_long.py`; weeks run Tuesday to Monday).
+- **Sample.** Game-months in which the game is on the chart in every week that overlaps the month (each day of the month gets its week's rank), `q_reviews` > 0 and prices observed on at least 20 days.
+- **Rank measure.** The day-weighted mean of ln(rank) over the month.
+- **Main specification.** ln(q_reviews × price_avg) = c_i + τ_m + β · mean ln(rank) + e, with b̂ = −β̂; standard errors clustered by game.
+- **Checks, reported whatever they show.**
+  1. Curvature: add the square of centred ln(rank). Liebowitz and Zentner (2024) find the log-log rank relation concave; a quadratic in log rank is our simple version of their point.
+  2. Discount share: add `share_days_disc`, in case buyers in sale months review at a different rate.
+  3. Aggregation: estimate b by grid search (0.10 to 3.00, step 0.01) in ln(q_reviews × price_avg) = c_i + τ_m + ln(mean over days of rank^(−b)) + e, which sums revenue across weeks before taking logs.
+  4. Price test: ln q_reviews = c_i + τ_m + β · mean ln(rank) + δ · ln(price_avg). If the chart measures revenue, units fall one for one with price at a given rank, so δ ≈ −1.
+- **Prior (not a constraint).** Garg and Telang's app figure (rank 1 sells 150 times rank 200) implies b ≈ ln 150 / ln 200 ≈ 0.95 for apps; we have no Steam-specific prior.
+- **Use.** Estimated weekly ln units = ln A_t − b̂ · ln(rank) − ln(price paid), defined only for charted weeks. Applying it to 2019–2026 and rerunning Models 1 and 3 is step U2, which needs the ITAD panels.
+- **Script and output.** `src/25_rank_to_units.py` → `output/rank_units/` (`results.json` and binned points; no game-level files).
+
+### U1.2 Amendment after a simulation check, before any real estimate (2 Dec 2026)
+- **Check.** `src/25b_rank_to_units_simcheck.py` simulates a chart in which revenue is exactly A_t · rank^(−0.9), with persistent game popularity, a game-specific reviews-per-sale ratio, review noise and 20% of days at half price, then runs `25_rank_to_units.py` on it.
+- **Result.** Main specification b̂ = 0.934 (SE 0.014); grid (aggregation) specification 0.89; curvature term −0.022; price test δ = −1.61.
+- **Changes.**
+  1. **Headline b = the grid specification**, which sums revenue over the month's days before taking logs, as the model implies. The main specification averages log ranks and overstated b by about 4% in the simulation. It stays as a reported check. The grid estimate gets a game-clustered bootstrap (200 draws, seed 634) for its standard error.
+  2. **The price test is dropped as a test.** With prices that vary within the month, δ differs from −1 even when the model is exactly right (−1.61 in the simulation), so it cannot reject anything. It is still reported, as a description only.

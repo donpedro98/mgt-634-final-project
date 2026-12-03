@@ -1,0 +1,192 @@
+"""Step U1 (DECISIONS.md): calibrate how weekly revenue falls with Steam's top-seller rank.
+
+Steam's weekly US chart ranks items by revenue. Under a power law, the revenue of the item at rank r is
+R = A_t * r^(-b). Valve publishes no unit sales, so b is calibrated with public data only: within a
+game, monthly reviews are proportional to units, so ln(reviews x average price) tracks ln(monthly
+revenue) up to a game constant (game fixed effects) and a month constant (month fixed effects).
+
+Inputs (read-only):
+  <panels>/game_month.parquet               Iteration 1 game-month panel (02_build_panels.py)
+  <topsellers>                              weekly chart, one row per week x rank (19_build_topsellers_long.py)
+Outputs (refuses to overwrite):
+  <out>/results.json   every estimate, sample counts and settings
+  <out>/binned.csv     binned means of the residualised outcome by rank (aggregates only, for a chart)
+
+Usage:
+  uv run python -I 25_rank_to_units.py
+  uv run python -I 25_rank_to_units.py --panels output/panels_v2 \
+      --topsellers output/itad/topsellers_2019_2026.parquet --out output/rank_units
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import datetime
+
+import numpy as np
+import pandas as pd
+from linearmodels.panel import PanelOLS
+
+MIN_PRICE_DAYS = 20
+GRID = np.round(np.arange(0.10, 3.0001, 0.01), 2)
+GARG_TELANG_B = float(np.log(150) / np.log(200))   # rank 1 sells 150x rank 200 (apps), as a prior only
+
+
+def daily_ranks(ts, appids):
+    """One row per (appid, date) with the rank of the chart week that contains the date."""
+    t = ts[ts.appid.isin(appids)][["week_start", "appid", "rank"]].copy()
+    t["week_start"] = pd.to_datetime(t.week_start)
+    days = pd.DataFrame({"offset": range(7)})
+    d = t.merge(days, how="cross")
+    d["date"] = d.week_start + pd.to_timedelta(d.offset, unit="D")
+    return d[["appid", "date", "rank"]]
+
+
+def build_sample(gm, ts, R):
+    gm = gm.copy()
+    gm["month"] = gm.month.astype(str)
+    months = sorted(gm.month.unique())
+    R["panel_game_months"] = int(len(gm))
+    R["panel_months"] = [months[0], months[-1]]
+
+    dr = daily_ranks(ts, set(gm.appid))
+    dr["month"] = dr.date.dt.strftime("%Y-%m")
+    dr = dr[dr.month.isin(months)]
+    dr["ln_rank"] = np.log(dr["rank"])
+    agg = dr.groupby(["appid", "month"]).agg(charted_days=("rank", "size"), mean_ln_rank=("ln_rank", "mean"),
+                                             min_rank=("rank", "min"), max_rank=("rank", "max")).reset_index()
+    days_in_month = {m: pd.Period(m).days_in_month for m in months}
+    agg["days_in_month"] = agg.month.map(days_in_month)
+    R["game_months_with_any_charted_day"] = int(len(agg))
+    full = agg[agg.charted_days == agg.days_in_month]
+    R["game_months_fully_charted"] = int(len(full))
+
+    s = gm.merge(full, on=["appid", "month"], how="inner")
+    R["fully_charted_with_panel_row"] = int(len(s))
+    s = s[(s.q_reviews > 0) & (s.n_price_days >= MIN_PRICE_DAYS) & (s.price_avg > 0)].copy()
+    R["sample_game_months"] = int(len(s))
+    R["sample_games"] = int(s.appid.nunique())
+    R["sample_months"] = int(s.month.nunique())
+    R["sample_rank_range"] = [int(s.min_rank.min()), int(s.max_rank.max())]
+
+    # the day-level ranks of the sample, for the aggregated (grid) specification
+    keep = s[["appid", "month"]]
+    dr_s = dr.merge(keep, on=["appid", "month"], how="inner")
+
+    s["y_rev"] = np.log(s.q_reviews * s.price_avg)
+    s["ln_q"] = np.log(s.q_reviews)
+    s["ln_p"] = np.log(s.price_avg)
+    c = s.mean_ln_rank.mean()
+    s["ln_rank_c2"] = (s.mean_ln_rank - c) ** 2
+    R["ln_rank_centre"] = float(c)
+    return s, dr_s
+
+
+def fe_fit(s, y, xs):
+    d = s.set_index(["appid", pd.to_datetime(s.month)])
+    r = PanelOLS(d[y], d[xs], entity_effects=True, time_effects=True).fit(cov_type="clustered", cluster_entity=True)
+    return {"coef": {x: float(r.params[x]) for x in xs}, "se": {x: float(r.std_errors[x]) for x in xs},
+            "nobs": int(r.nobs), "r2_within": float(r.rsquared_within)}
+
+
+def grid_ln_x(s, dr_s):
+    """Matrix (game-months x grid) of ln(mean over the month's days of rank^-b), rows in the order of s."""
+    key = ["appid", "month"]
+    lr = np.log(dr_s["rank"].to_numpy(float))
+    cols = []
+    for b in GRID:
+        x = dr_s.assign(w=np.exp(-b * lr)).groupby(key).w.mean().rename("x").reset_index()
+        cols.append(np.log(s[key].merge(x, on=key, how="left").x.to_numpy(float)))
+    return np.column_stack(cols)
+
+
+def grid_fit(y, game, month, lnx):
+    """b minimising the SSR of y - ln X_b after removing game and month fixed effects."""
+    g = pd.get_dummies(pd.Series(game)).to_numpy(float)
+    m = pd.get_dummies(pd.Series(month), drop_first=True).to_numpy(float)
+    Q, _ = np.linalg.qr(np.hstack([g, m]))
+    V = y[:, None] - lnx
+    ssr = ((V - Q @ (Q.T @ V)) ** 2).sum(axis=0)
+    i = int(ssr.argmin())
+    return float(GRID[i]), bool(i in (0, len(GRID) - 1)), float(ssr[i])
+
+
+def grid_b(s, dr_s, n_boot=200, seed=634):
+    """Headline b (U1.2), with a game-clustered bootstrap: resample games, each draw of a game its own effect."""
+    s = s.reset_index(drop=True)
+    lnx = grid_ln_x(s, dr_s)
+    y, game, month = s.y_rev.to_numpy(float), s.appid.astype(str).to_numpy(), s.month.to_numpy()
+    b, edge, ssr = grid_fit(y, game, month, lnx)
+    rng = np.random.default_rng(seed)
+    games = np.unique(game)
+    idx = {a: np.flatnonzero(game == a) for a in games}
+    draws = []
+    for _ in range(n_boot):
+        pick = rng.choice(games, size=len(games), replace=True)
+        rows = np.concatenate([idx[a] for a in pick])
+        label = np.concatenate([np.full(len(idx[a]), k) for k, a in enumerate(pick)])
+        draws.append(grid_fit(y[rows], label, month[rows], lnx[rows])[0])
+    draws = np.array(draws)
+    return {"b_hat": b, "at_grid_edge": edge, "ssr_min": ssr, "grid": [float(GRID[0]), float(GRID[-1]), 0.01],
+            "bootstrap": {"draws": n_boot, "seed": seed, "cluster": "game", "se": float(draws.std(ddof=1)),
+                          "p2_5": float(np.percentile(draws, 2.5)), "p97_5": float(np.percentile(draws, 97.5)),
+                          "share_at_grid_edge": float(np.mean((draws <= GRID[0]) | (draws >= GRID[-1])))}}
+
+
+def binned(s, n_bins=10):
+    """Outcome and ln rank after removing game and month means, binned by rank decile (aggregates only)."""
+    t = s.copy()
+    for v in ("y_rev", "mean_ln_rank"):
+        t[v + "_dm"] = t[v] - t.groupby("appid")[v].transform("mean") - t.groupby("month")[v].transform("mean") \
+            + t[v].mean()
+    t["bin"] = pd.qcut(t.mean_ln_rank, n_bins, labels=False, duplicates="drop")
+    return t.groupby("bin").agg(n=("y_rev", "size"), mean_ln_rank=("mean_ln_rank", "mean"),
+                                rank_geo_mean=("mean_ln_rank", lambda z: float(np.exp(z.mean()))),
+                                y_rev_resid=("y_rev_dm", "mean")).reset_index()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--panels", default="output/panels_v2")
+    ap.add_argument("--topsellers", default="output/itad/topsellers_2019_2026.parquet")
+    ap.add_argument("--out", default="output/rank_units")
+    a = ap.parse_args()
+    targets = [os.path.join(a.out, f) for f in ("results.json", "binned.csv")]
+    if any(os.path.exists(p) for p in targets):
+        sys.exit("refusing to overwrite %s; pass a new --out" % a.out)
+
+    R = {"run_started": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "settings": {
+        "panels": a.panels, "topsellers": a.topsellers, "min_price_days": MIN_PRICE_DAYS,
+        "outcome": "ln(q_reviews * price_avg)", "rank_measure": "day-weighted mean ln(rank) over the month",
+        "fixed_effects": "game and month", "se": "clustered by game"}}
+    gm = pd.read_parquet(os.path.join(a.panels, "game_month.parquet"))
+    ts = pd.read_parquet(a.topsellers)
+    s, dr_s = build_sample(gm, ts, R)
+    if len(s) < 50:
+        sys.exit("only %d game-months in the sample; stopping" % len(s))
+
+    main_fit = fe_fit(s, "y_rev", ["mean_ln_rank"])
+    R["main"] = dict(main_fit, b_hat=-main_fit["coef"]["mean_ln_rank"], b_se=main_fit["se"]["mean_ln_rank"])
+    R["check_curvature"] = fe_fit(s, "y_rev", ["mean_ln_rank", "ln_rank_c2"])
+    R["check_discount_share"] = fe_fit(s, "y_rev", ["mean_ln_rank", "share_days_disc"])
+    R["check_aggregation_grid"] = grid_b(s, dr_s)
+    R["check_price"] = fe_fit(s, "ln_q", ["mean_ln_rank", "ln_p"])
+    R["prior_garg_telang_b"] = GARG_TELANG_B
+
+    R["headline"] = {"spec": "check_aggregation_grid (DECISIONS.md U1.2)", "b": R["check_aggregation_grid"]["b_hat"],
+                     "b_se_bootstrap": R["check_aggregation_grid"]["bootstrap"]["se"]}
+    R["check_price"]["note"] = "descriptive only (U1.2): delta differs from -1 under within-month price variation"
+    b = R["headline"]["b"]
+    R["implied"] = {"revenue_rank1_over_rank100": float(100 ** b), "revenue_rank10_over_rank50": float(5 ** b),
+                    "pct_revenue_change_per_1pct_better_rank": float(b)}
+
+    os.makedirs(a.out, exist_ok=True)
+    binned(s).to_csv(targets[1], index=False)
+    with open(targets[0], "w") as f:
+        json.dump(R, f, indent=1)
+    print(json.dumps({k: R[k] for k in ("sample_game_months", "sample_games", "headline", "main", "check_aggregation_grid")},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()
