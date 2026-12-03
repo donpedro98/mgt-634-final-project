@@ -6,16 +6,16 @@
  "share_zero_months": 0.44942272727272725,
  "all_converged": true,
  "D+0": {
-  "poisson_iv_mean": -3.0201419041594266,
-  "poisson_iv_sd": 0.1171237573933918,
-  "tsls_positive_months_mean": -2.5457966828845513,
-  "tsls_positive_months_sd": 0.10958788947753306
+  "poisson_iv_mean": -3.0201419041594244,
+  "poisson_iv_sd": 0.11712375739339144,
+  "tsls_balanced_positive_mean": -2.956138887660255,
+  "tsls_balanced_positive_sd": 0.09616428815686304
  },
  "D+1": {
-  "poisson_iv_mean": -3.025727616965271,
-  "poisson_iv_sd": 0.09848345753593726,
-  "tsls_positive_months_mean": -2.5564407237817846,
-  "tsls_positive_months_sd": 0.08951157850804065
+  "poisson_iv_mean": -3.0257276169652707,
+  "poisson_iv_sd": 0.09848345753593582,
+  "tsls_balanced_positive_mean": -2.952859560019379,
+  "tsls_balanced_positive_sd": 0.11205762674178926
  },
  "pass": true
 }
