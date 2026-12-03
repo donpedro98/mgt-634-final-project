@@ -111,6 +111,7 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 - **Edit the deck together** and assign presenters. Every member must be ready to answer questions on any model.
 - **Poisson (PPML) robustness:** not run yet. `uv sync --group ppml` installs `pyfixest`, which it needs. It's optional.
 - **The full report** still says "[team names]" on its title line.
+- **Checkpoints K and M (team decisions):** Model 8 v2 (`submission/results/prediction_v2/`) needs a slide 13 headline and the forecasts for its table. The sales check (`submission/results/sales_validation/`) needs a yes or no on one line for the credibility slide and the case table in the appendix. The proposals are in `submission/docs/DECISIONS.md`, P4 and V4.
 
 ## Rules for the data
 

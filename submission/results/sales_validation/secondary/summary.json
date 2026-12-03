@@ -1,0 +1,31 @@
+{
+ "n_cases": 3,
+ "n_with_review_lift": 3,
+ "n_with_top100_lift": 1,
+ "histogram_failures": [],
+ "rollup_types": {
+  "month": 3
+ },
+ "all": {
+  "group": "all",
+  "n": 3,
+  "spearman": 1.0,
+  "spearman_ci95": [
+   1.0,
+   1.0
+  ],
+  "both_positive_share": 1.0,
+  "real_positive_share": 1.0,
+  "review_positive_share": 1.0,
+  "ols_slope": 1.78659507052979,
+  "ols_intercept": -3.1756923687425838,
+  "ols_slope_ci95": [
+   1.7802818265125733,
+   1.8251739243170126
+  ],
+  "mean_real_lift": 2.3684999999999996,
+  "mean_review_lift": 1.0558580558072237
+ },
+ "by_sale_group": {},
+ "note": "validation check on self-selected, mostly small games; not a sales dataset"
+}

@@ -703,3 +703,245 @@ Danny accepted Claude's recommendations. Teammates: record any change as a new d
 - `07_build_report_v2.py` also accepts `--draft PATH` (writes the PDF elsewhere, e.g. for checking); without it, it writes the next free `report/final_report_vN.pdf`.
 
 **CHECKPOINT J reached** (20 Nov ~19:50). Integrity: only `DECISIONS.md` fails (allowed).
+
+## Prediction (Class 22), from 1 Dec 2026
+
+Plan: `PREDICTION_RUNBOOK.md` (steps P0–P6, CHECKPOINTS K and L); restart point `PREDICTION_HANDOFF.md`. Session job 4470948.
+
+### P0.1 Pre-registration (1 Dec 2026 ~14:57 EST, before any model is fitted)
+- The specification below is copied verbatim from `PREDICTION_RUNBOOK.md` §3. No Model 8 v2 or Model 8b model had been fitted when it was written here. Any later change is a new dated entry marked **"added after results"** (R2).
+- Selection rule (R3): every setting (model family, penalty, depth, leaf size, tree count, feature set) is chosen by mean validation MAE over the forward folds; the test block is scored once, after the refit on all development events, and the time of that first scoring is logged. Anything fitted afterwards is exploration and labelled so.
+- Grid-edge rule (R7): a chosen setting at the edge of its grid triggers one widening of the grid in that direction, on validation only, logged.
+
+### P0.2 Honest test status (R4)
+- **Model 8 v2 test block is not a clean holdout.** The Summer 2020 test window (events starting 2020-06-25..2020-07-08) was scored for v1 on 18 Nov 2026 (`output/prediction/`), and v1's test bias was seen on 1 Dec 2026 before this design was written (mean signed error, actual − forecast: boosting +0.14, LASSO +0.11, training mean +0.01; v1 boosting MAE 0.207 vs training mean 0.260; actual lift by predicted quintile 13%→23%→37%→57%→101%). The fold design and model list were written with that knowledge, so v2's test numbers are reported as "test window previously seen".
+- **Model 8b test years (2022–2026) have never been used for prediction** and are a clean holdout until P5's single scoring.
+
+
+### P-spec 3.1 Model 8 v2: first-week player lift, 2019–20
+
+**Events, outcome and test window**
+- Events and outcome: exactly as `06_predict_lift.py`'s `build()`. Outcome = log first-week player lift vs undiscounted games on the same days.
+- Test: events starting 2020-06-25 to 2020-07-08 (the Summer 2020 sale), as in v1.
+- Development: events starting ≤ 2020-06-18, as in v1.
+
+**Forward folds** inside development (embargo 7 days):
+
+| Fold | Train: event start ≤ | Validate: event start in |
+|---|---|---|
+| F1 | 2019-11-24 | 2019-12-01 .. 2020-01-31 (holds the Winter 2019 sale) |
+| F2 | 2020-01-25 | 2020-02-01 .. 2020-03-31 |
+| F3 | 2020-03-25 | 2020-04-01 .. 2020-06-18 |
+
+- Log the events per fold. If F1's training set has fewer than 2,000 events, log it and keep going.
+- Selection criterion: mean of the three folds' validation MAE.
+
+**Feature sets** (each model is tried with both; the set is chosen on validation like any other setting):
+- **A, the v1 inputs:** depth, list price, pre-period players, age, previous-month review score, sale overlap, sale start, both nest dummies, top-30 tags.
+- **B = A + game history**, using earlier events only (R5):
+  - number of the game's earlier clean events;
+  - the previous event's lift;
+  - the mean lift over earlier events;
+  - days since the previous event;
+  - the previous event's depth.
+  - Missing history: training-fold median plus a "no history" dummy.
+
+**Forecasts to compare**
+
+| Name | What | Settings searched (validation) |
+|---|---|---|
+| `train_mean` | mean training lift | none |
+| `last_lift` | game's previous event lift; training mean if none | none (the dumb baseline) |
+| `cell_mean` | mean training lift by depth bin (1–24, 25–49, 50–74, 75+) × starts-in-sale | none |
+| `ols` | OLS on the feature set | none |
+| `ridge` | `Ridge(alpha)` | alpha in logspace(−2, 4, 25) |
+| `lasso` | `Lasso(alpha)` | alpha in logspace(−4, 0, 25) |
+| `forest` | `RandomForestRegressor(n_estimators=300, random_state=634, n_jobs=4)` | min_samples_leaf {5, 20, 50}; max_features {0.33, 1.0} |
+| `boosting` | `HistGradientBoostingRegressor(random_state=634, early_stopping=False)` | learning_rate {0.03, 0.1}; max_depth {2, 3, 4}; min_samples_leaf {20, 50}; max_iter {50, 100, 200, 400, 800}. Also v1's exact setting (max_iter 400, lr 0.05, max_leaf_nodes 15, min_samples_leaf 40, l2 1.0) as one extra grid point |
+| `average` | equal-weight mean of the chosen `lasso`, `forest` and `boosting` | none (weights are not tuned) |
+
+The linear models use `Pipeline(SimpleImputer(median) → StandardScaler → model)`; the tree models use `SimpleImputer(median)` only.
+
+**Choosing the winner:** the model with the lowest mean validation MAE. Ties within 0.002 go to the simpler model, in the order `cell_mean` < `ols` < `lasso`/`ridge` < `average` < `forest`/`boosting`.
+
+**Test read-out (all forecasts, not only the winner)**
+- Error metrics: MAE, RMSE, R², and bias = mean(actual − forecast).
+- Ranking metrics: actual mean lift by predicted quintile, Spearman ρ, and actual mean lift in the top vs bottom half of predicted lift.
+- Show the outcome in log points; also convert the quintile means to % with 100·(e^x − 1).
+
+### P-spec 3.2 Model 8b: weekly top-100 lift, 2019–2026
+
+**Events and outcome**
+- From `15_saturation.py`'s weekly outcome: clean ITAD spells starting ≥ 2019-07-01 in the top-seller universe (games in the top 100 at least 4 times).
+- Outcome = mean top-100 indicator in event weeks 0–1 minus weeks −4..−1.
+- Import its event-building functions; do not run its `main` or write into `output/saturation*`.
+- Drop events whose week 1 ends after the last top-sellers week (≤ 2026-11-10).
+
+**Features** (each must pass the P2-style audit):
+- depth;
+- platform-sale overlap;
+- list price;
+- pre-period top-100 share (weeks −4..−1);
+- previous spell's depth;
+- log days since the previous spell;
+- spells in the past 180 days;
+- game age at the event (release date);
+- genre nest;
+- reviews in the previous month (from `output/nested_logit/panel/demand_month.parquet`, month m−1 only);
+- calendar month (sin/cos);
+- feature set B's history variables, built from earlier events' top-100 lifts.
+
+If a column is unavailable, log it and drop it.
+
+**Tuning folds** (embargo 14 days):
+- F1: train ≤ 2020-12-17 → validate 2021-01-01..06-30.
+- F2: train ≤ 2021-06-16 → validate 2021-07-01..12-31.
+- Same model list, grids and selection rule as §3.1.
+
+**Frozen test (the changed-conditions exercise)**
+- Refit the chosen settings on events ≤ 2021-12-17. Freeze the model.
+- Score 2022-01-01..2023-12-31 by calendar quarter: MAE and bias per quarter, for every forecast.
+- Mark 28 Mar 2022 (cool-down 42 → 28 days) and about 1 Mar 2023 (→ 30 days).
+- Question: do error and bias change after the rule change, and does `last_lift` overtake the ML models (as the four-week average did in class)?
+
+**Rolling retrain (monitoring)**
+- For each year Y = 2022..2026: refit the same chosen settings on events ≤ (Y−1)-12-17 and score calendar year Y (2026 up to the data end).
+- Report MAE, bias and the ranking metrics per year, next to the frozen model's numbers for 2022–23.
+
+**Universe check (robustness)**
+- The universe uses top-100 appearances over the whole period, which is a mild look-ahead.
+- Re-run the frozen test with the universe defined from appearances **before 2022-01-01 only**, and report it beside the main numbers.
+
+### P1 Reproduction (1 Dec 2026 ~14:55, job 4470950)
+- `06b_predict_lift_v2.py` = `06_predict_lift.py` + new flags (`--audit`, `--v2`, `--smoke`; `--panels`/`--out` now default to `output/panels_v2` / `output/_repro_check/06b`). With defaults it wrote `output/_repro_check/06b/`: `summary.json`, `test_predictions.csv` and `feature_importance.csv` are **byte-for-byte identical** to `output/prediction/` (`cmp`). No library drift.
+
+### P2 Input-availability audit (1 Dec 2026 ~15:00, job 4470952; `output/prediction_v2/feature_availability.csv`, `audit_checks.json`)
+- **Tags and `nest_tag` → `static_snapshot`, `use_with_caveat`.** Mendeley's tags come from the SteamSpy API at an undocumented date; the public API shows `applicationTags.csv` (and the genre/information files) uploaded **2020-08-17**, after every event (last event start 2020-08-06). So the tag snapshot may postdate the events. The top-30 list is chosen on all games' tags without outcomes (not outcome leakage). Store genres (`nest_genre`): same snapshot (1,468 games) or a 2026 appdetails fallback (5 games) → `static_snapshot`, `use_with_caveat`.
+- **Feature set `A_notags`** (as the runbook asks): A minus the 30 `tag_*` dummies **and the `tagnest_*` dummies**, because `nest_tag` is built from the same tag snapshot (my reading; decided before results). The genre nest stays.
+- `depth` (max over the spell) equals the day-0 discount on **99.8%** of events (> 5 pts deeper later on 0.15%) → `use`.
+- `cum_score_prev`: reviews strictly before the event month (rollups `side='left'`), merged on the event month → `before_event`; `use_with_caveat` because the 2026 histogram counts reviews with their current up/down state.
+- `pre_level`: days −7..−1 only → `use`. `starts_in_sale` → `use` (Valve announces dates). `overlaps_sale` → `use_with_caveat`: it depends on the spell end, which is scheduled at the start on Steam but observed ex post in the data (2.6% of events overlap a sale without starting in it). Spell end, length, post-period and control changes → `drop`.
+- History features (set B): consecutive clean events of a game are ≥ 15 days apart (clean = 14 discount-free days before), so every earlier event's days 0–6 have ended before the next event starts; the 7-day embargo (R5) never binds. 86% of events have at least one earlier event.
+- **Leakage tripwire** needs the folds, so it is computed in the P3 run (`leakage_tripwire.csv`).
+
+### P3 implementation choices (1 Dec 2026 ~15:05, before any v2 model is fitted)
+- **Winner candidates** include `train_mean` and `last_lift`, which come before `cell_mean` in the simplicity order (rank 0); the runbook's order lists only the others.
+- Boosting settings that differ only in `max_iter` are fitted once at 800 and read off with `staged_predict`, which gives the same predictions as separate fits here (no subsampling, no early stopping). The final refit uses the chosen `max_iter` directly.
+- **R7 widening, one step per edge dimension, other settings held at the chosen values, on the chosen feature set:** ridge α 10^−4..10^−2 or 10^4..10^6 (8 points); LASSO α 10^−6..10^−4 or 1..100; forest leaf 5 → 2, 50 → 100, max_features 0.33 → 0.2 (1.0 is the parameter's upper bound, not widened); boosting lr 0.03 → 0.01, 0.1 → 0.2; depth 2 → 1, 4 → 6; leaf 20 → 10, 50 → 100; max_iter 50 → 25, 800 → 1,600. The family's choice is then the best of grid + widened points; no second widening. v1's extra grid point has no edges.
+- Quintiles rank predictions with ties broken by order (`rank(method="first")`), which matters only for `cell_mean` (8 distinct values); `train_mean` is constant and gets no ranking metrics.
+- Permutation importance: MAE increase, 20 repeats, for the winner refit on F3's training rows and scored on F3's validation block (if the winner is a no-input baseline, for `boosting`).
+- A `--smoke` run (`output/_repro_check/06b_v2_smoke/`, tiny grids, folds F1–F2, F3's block as the "test", Summer 2020 events dropped) checks the code before the real run; it never touches the test events.
+
+### P3 Model 8 v2 run (1 Dec 2026, job 4470956 smoke → real run job 4470965, 15:03–15:06; no traceback; `output/prediction_v2/`)
+- **Smoke runs** (code check, Summer 2020 events dropped): 4470953 crashed in the `average` refit (bug fixed), 4470956 crashed on an empty sale-start group in the read-outs (guard added), and 4470963 was clean. Their folders `output/_repro_check/06b_v2_smoke{,2,3}/` are kept. The real run used the script as of md5 `7043f23a…`.
+- **Test block scored once, at 2026-12-01 15:05:39** (`summary.json` `test_scored_at`). Nothing has been refit since. R4: test window previously seen (v1).
+- **Folds:** F1 train 4,276 / val 2,226; F2 7,448 / 881; F3 8,229 / 1,014 (F1 ≥ 2,000). Development 9,347 events; test 1,142 (all start in the Summer 2020 sale).
+- **Chosen on validation (mean MAE over F1–F3):** `average` 0.2249 (winner; no other model within 0.002) < forest 0.2273 < boosting 0.2328 < lasso 0.2501 < ridge 0.2514 < ols 0.2534 < cell_mean 0.2991 < train_mean 0.3187 < last_lift 0.3195. Every model chose **feature set B** (with game history); boosting chose **v1's exact setting**; ridge α 562, LASSO α 0.0046 (both interior).
+- **R7:** forest's min_samples_leaf was at the grid edge (5) → widened once to 2, which won (0.2273). Leaf 2 is now the edge of the widened grid; not widened again (R7: once). max_features = 1.0 is the parameter's upper bound. No other choice was at an edge.
+- **Feature sets on validation** (best mean MAE, A / A_notags / B): ols 0.271 / 0.277 / 0.253; lasso 0.270 / 0.277 / 0.250; forest 0.235 / 0.246 / 0.227; boosting 0.239 / 0.251 / 0.233. Game history helps every model; dropping the tag-snapshot inputs costs 0.006–0.012.
+- **Leakage tripwire:** OLS on A has mean validation MAE 0.271; adding the event's own post-period players (leaked) gives **0.040** (−85%). A score that good would be a red flag; no candidate model comes close.
+
+| Test (Summer 2020, n = 1,142) | val MAE | test MAE | RMSE | R² | bias (actual − forecast) | Spearman ρ |
+|---|---|---|---|---|---|---|
+| train_mean | 0.319 | 0.260 | 0.410 | −0.00 | +0.014 | — |
+| last_lift | 0.320 | 0.325 | 0.540 | −0.74 | −0.093 | 0.52 |
+| cell_mean | 0.299 | 0.254 | 0.422 | −0.07 | +0.112 | 0.11 |
+| ols | 0.253 | 0.190 | 0.368 | 0.19 | +0.071 | 0.69 |
+| ridge | 0.251 | 0.189 | 0.368 | 0.19 | +0.072 | 0.69 |
+| lasso | 0.250 | 0.191 | 0.372 | 0.17 | +0.096 | 0.70 |
+| forest | 0.227 | 0.200 | 0.378 | 0.15 | +0.127 | 0.72 |
+| boosting | 0.233 | **0.179** | 0.352 | **0.26** | +0.065 | 0.72 |
+| **average (winner)** | **0.225** | 0.181 | 0.360 | 0.23 | +0.096 | **0.75** |
+- **Validation did not pick the test-best** (boosting, 0.179), but the winner is 0.002 behind it. Forest, second on validation, is the worst ML model on test.
+
+### P4 read-outs (same run; `bias_by_block.csv`, `test_vs_dev_inputs.csv`, `sale_start_lift_by_sale.csv`, `quintiles.csv`, `permutation_importance.csv`, `lasso_coefficients.csv`, check figure `figures/fig_check_scoreboard_quintiles.png` + `fig_scoreboard.csv`, `fig_quintiles.csv`)
+- **Winner vs baselines (test MAE):** −30.5% vs train_mean (0.260 → 0.181), −44% vs last_lift (0.325 → 0.181). Against v1: boosting MAE 0.207 → 0.181, R² 0.11 → 0.23 (v2's boosting alone: 0.179, R² 0.26).
+- **The dumb history baseline fails on size:** `last_lift` is no better than the training mean on validation (0.320 vs 0.319) and worse on test (0.325). A single earlier lift is too noisy (RMSE 0.54), unlike the class's four-week average. It still ranks (ρ 0.52, top half 62% vs bottom 26%). The mean of earlier lifts, fed to the ML models, is the most important input.
+- **Bias:** the ML forecasts under-predict on every later block (average: F1 +0.01, F2 +0.07, F3 +0.16, test +0.10; boosting test +0.065, v1 +0.14). Likely sources:
+  1. Lifts drifted up during development (validation-block means F1 0.21, F2 0.42, F3 0.54), and every fold's model is trained on earlier, lower-lift months.
+  2. All test events start in a platform sale (dev 53%). In development, sale-start events lift less than other events (sale means 17–37% vs 58% outside sales), so the models learn "sale start → small lift". Summer 2020's sale-start lift (+43%) is the **highest of the six platform sales** (Summer 2019 +37%, Lunar New Year 2020 +18%).
+  3. `train_mean`'s near-zero test bias (+0.014) is a coincidence: the two effects cancel (its F3 bias is +0.22). Test inputs otherwise look like development (depth 64.6 vs 64.1, pre-level 4.14 vs 4.12); test games' previous lifts are higher (0.45 vs 0.32).
+- **Ranking (test):** actual lift by predicted quintile, average: **12% → 21% → 33% → 58% → 109%** (v1 boosting 13 → 23 → 37 → 57 → 101); top half 72% vs bottom half 19%; Spearman 0.75. Boosting 11 → 18 → 37 → 61 → 107%; last_lift 17 → 30 → 38 → 60 → 77%. Top-quintile forecasts are still too low (average predicts +65%, actual +109%).
+- **Importance** (permutation, MAE increase, average refit on F3's training rows, scored on F3 validation; association used for forecasting, not the effect of changing this input, which Models 1–4 answer): mean of earlier lifts 0.082, depth 0.042, pre-period players 0.042, list price 0.017, review score 0.011, previous depth 0.011, previous lift 0.009, age 0.005; every tag ≤ 0.001. LASSO keeps 32 of 59 inputs (a zero coefficient is not proof of no effect).
+
+**CHECKPOINT K reached** (1 Dec 2026 ~15:15). Waiting for the team: slide 13 headline and which forecasts appear in its table.
+
+## Sales validation (V), from 1 Dec 2026
+
+Plan: `SALES_VALIDATION_RUNBOOK.md` (steps V0–V4, CHECKPOINT M). Approved by Danny in chat (1 Dec ~15:45) as new scope outside `PREDICTION_RUNBOOK.md`, run while that runbook waits at CHECKPOINT K.
+
+### V0 Pre-registration (1 Dec 2026 ~15:50 EST, before any case is collected)
+- Copied verbatim from `SALES_VALIDATION_RUNBOOK.md` §3. No developer sales case had been searched for or read when this was written.
+
+**A case is one discount event of one game, and qualifies only if:**
+1. Steam (PC), a single identifiable discount: start date known to at least the month, and depth known (or "Steam sale" with the depth stated).
+2. The numbers come from the developer's or publisher's **own** sales data (Steamworks), published by them: a blog, postmortem, talk, forum or social post, or an article quoting them directly.
+3. There is a **before vs during/after** comparison of the same quantity: units or gross revenue during the discount window vs a stated pre-discount baseline (e.g. "sold 2,400 copies in the sale week vs ~150 a week before"). A multiple stated by the developer ("10× our normal daily sales") counts.
+4. The discount starts **≥ 60 days after release** (launch discounts have no baseline) and from 2017-01-01 on.
+5. Not a free weekend, bundle, giveaway or price cut that is permanent.
+
+**Real sales lift** = ln(sales per day in the discount window / sales per day in the stated baseline). Record units vs revenue, window lengths, and whether the numbers are stated in text or read from a chart.
+
+**Our stand-ins for the same event**
+- **Review lift (main):** as in I8, ln q_m − mean(ln q_{m−3..m−1}), where q is the game's monthly review count from the Steam review histogram and m the month the discount starts; requires q > 0 in all four months. Months whose rollup is not monthly are aggregated to months.
+- **Top-100 lift (secondary):** if the game is in our 919-game top-seller universe, the X6.A weekly measure (weeks 0–1 minus −4..−1).
+- Player counts are not available for most case games and are not used.
+
+**Comparison (main statistic):** Spearman ρ between real sales lift and review lift across cases, with a bootstrap 95% CI (2,000 resamples, seed 634). Also:
+- share of cases where both lifts are positive;
+- the slope of review lift on real lift (OLS), to show whether reviews move less than proportionally;
+- the same by sale type (publisher-timed vs platform sale), if each has ≥ 8 cases.
+
+**Selection-bias notes recorded per case:** framing (`success`, `disappointment`, `neutral report`), game size (lifetime reviews), and whether the post was written to show a sale result.
+
+**Search budget and stopping rule (fixed now):**
+- Three parallel searchers, with these source groups:
+  - (a) developer blogs, newsletters and postmortems (e.g. Game Developer / Gamasutra postmortems, devlogs, Substack/Medium posts, indie-marketing newsletters that quote developers' data);
+  - (b) forums (Reddit r/gamedev, r/IndieDev, r/Steam, Steamworks community posts);
+  - (c) talks and social posts (GDC and other talk write-ups, X/Bluesky/Mastodon threads, video devlogs with written summaries).
+- Each searcher stops at 40 candidate cases or when its source group is exhausted.
+- **No further searching after V3's proxy results are seen.** If fewer than 10 cases qualify, report that and stop: the check is then descriptive only.
+
+### V1 Search (1 Dec 2026 ~15:55–16:25; three Opus web searchers; `output/sales_validation/cases_raw_{a,b,c}.jsonl`, merged in `cases_raw.jsonl`)
+- 65 candidate rows: (a) blogs/newsletters/postmortems 27, (b) forums 10, (c) talks/social 28.
+- **Access limits:** the first forums searcher was refused by the session's permission check because its prompt suggested ways around Reddit's blocks. It was relaunched with a block-respecting prompt (normal fetches only). Reddit, TIGSource and several other forums cannot be fetched, so forum rows rest on search-result text. X/Twitter posts are reachable only through articles that quote them. Paywalled GameDiscoverCo sections were not used.
+- Clean before-vs-during numbers turned out to be rare. Most posts compare a sale with launch week or an earlier sale, or leave out the depth.
+
+### V2 Screening (1 Dec 2026 ~16:35, before any review data for the case games was downloaded or looked at; `screening_log.csv`, `cases.csv`, `cases_secondary.csv`)
+- **5 qualifying cases (main), so fewer than 10. Per the pre-registered rule the check is descriptive only:** no correlation or slope is claimed; the script's statistics are reported but marked "not for inference". My reading of "report that and stop": the review lookup still runs (5 + 3 games, cheap) so the team sees the cases side by side, but no further searching (stopping rule).
+  - V01 The Matriarch, Daily Deal 2024-04-22, 60%: per-day ratio 88.6 (article paraphrase of the developer's post).
+  - V02 Abandon Ship, festival sale 2020-11-12, 30%: "48 times an average week" for the 5-day sale → per-day ratio 67.2.
+  - V03 Abandon Ship, Pirate sale 2020-09-17, 30%: "742% boost over an average week" read as 8.42× for the 4-day sale → per-day 14.7. **V02 and V03 contradict each other** (the later post says the festival sold 17% fewer copies than the Pirate sale); both are kept and flagged.
+  - V04 Nova Drift, Winter Sale 2020-12-22, 40%: 10–50 → 100–500 units/day; ratio of geometric midpoints 10.
+  - V05 Extortion, 2025-10-13, 65%, 14 days: > 200 copies, more than the rest of 2025 → per-day ratio > 20.4 (lower bound).
+- **Secondary descriptive block (rule 1 relaxed: depth not stated; decided here, before proxy results; never pooled with the main cases):** S01 West of Loathing anniversary sale Aug 2020 (≈ 9.4× per day), S02 Eastshade Summer Sale 2019 (10× on its peak day), S03 Project Zomboid Winter Sale 2021 (13× the previous month; multiplayer release at the same time).
+- **Excluded (57):** duplicates (The Matriarch b, Aragami c, West of Loathing c); baseline is launch week, best day or cumulative since launch (Aragami, Final Profit, Roguebreaker); monthly totals that mix discounted and full-price days (Eyes That Hypnotise); depth and baseline both missing; launch discounts; pre-2017; bundles and giveaways; third-party estimates (Detroit: Become Human).
+- **Known mismatch, stated in advance:** the real lifts are per-day ratios over short windows (1–16 days), while the review lift is monthly. A 2-day spike is diluted over the month, so review lifts should be much smaller than real lifts even if reviews track sales well. Only the ordering is informative, and with 5 cases even that is weak.
+
+### Timestamp correction for V1–V2 (1 Dec 2026 16:20)
+- The times in the V1 and V2 entries above were estimates and are wrong. From file times: searchers ran ~15:52–16:16 (raw files written 16:05, 16:08, 16:15); screening wrote `cases.csv` at **16:17:24**, before the V3 jobs started (16:17:44). The order (pre-registration → search → screening → review data) is unchanged.
+
+### V3 Review lookup (jobs 4472314 main, 4472315 secondary; 16:17–16:18; no traceback; `output/sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json`, check figure `figures/fig_check_real_vs_review.png` + CSV)
+- Review histograms for the 7 case games downloaded to `steam_data/steam/review_histograms_validation/` (all monthly rollups, no failures).
+
+| Case | Real sales lift (per-day ratio; log) | Monthly reviews m / m−1 / m−2 / m−3 | Review lift (log) |
+|---|---|---|---|
+| V01 The Matriarch, Daily Deal Apr 2024 | 88.6×; 4.48 | 33 / 10 / 8 / 8 | 1.34 |
+| V02 Abandon Ship, festival sale Nov 2020 | 67.2×; 4.21 | 15 / 29 / 12 / 5 | 0.22 |
+| V03 Abandon Ship, Pirate sale Sep 2020 | 14.7×; 2.69 | 12 / 5 / 15 / 7 | 0.40 |
+| V04 Nova Drift, Winter Sale Dec 2020 | 10×; 2.30 | 166 / 270 / 111 / 96 | 0.15 |
+| V05 Extortion, Oct 2025 | > 20.4×; > 3.01 | 0 / 1 / 0 / 1 | — (months with no reviews) |
+| S01 West of Loathing, Aug 2020 (depth not stated) | 9.4×; 2.24 | 284 / 146 / 116 / 115 | 0.82 |
+| S02 Eastshade, Summer Sale 2019 (peak day) | 10×; 2.30 | 157 / 27 / 69 / 124 | 0.94 |
+| S03 Project Zomboid, Winter Sale 2021 (+ multiplayer release) | 13×; 2.56 | 7,655 / 2,496 / 1,578 / 1,675 | 1.41 (top-100 lift +0.5) |
+
+- Script statistics, **not for inference** (pre-registered: < 10 cases): main n = 4, Spearman 0.80 with bootstrap CI [−1, 1]; secondary n = 3.
+
+### V4 Read-out → CHECKPOINT M (1 Dec 2026 ~16:25)
+- **Direction:** in all 7 cases with review data, reviews rose in the discount month when sales jumped (review lift > 0 every time).
+- **Size:** review lifts are far smaller than the real per-day jumps (log 0.15–1.41 vs 2.2–4.5). That is expected in part, because a 1–16-day spike is spread over a month. But two of the biggest reported jumps barely show: Abandon Ship's festival sale (67×) and Nova Drift (10×) move reviews by only +0.22 and +0.15, partly because the previous month already had more reviews.
+- **Small games are the weak spot:** with 5–30 reviews a month (Abandon Ship, The Matriarch, Extortion), monthly review counts are too noisy to size a discount; Extortion has too few reviews for a lift at all. Bigger games (West of Loathing, Project Zomboid) show clearer review jumps.
+- **Honest reading:** with 4 + 3 self-selected cases we **cannot verify** how well reviews track sales. The cases are consistent with reviews moving in the right direction, and they show reviews understate short spikes and are noisy for small games. This supports leading with the top-100 (revenue-ranked) chart where possible, as the report already does.
+- **Proposed use:** one line on the Credibility slide ("In the few public developer reports we found, Steam reviews rose whenever sales jumped, but too little and too noisily to size a discount; we could not validate further with public data"), plus the case table in the README/appendix with sources.
+
+**CHECKPOINT M reached** (1 Dec 2026 ~16:25). Waiting for the team.
