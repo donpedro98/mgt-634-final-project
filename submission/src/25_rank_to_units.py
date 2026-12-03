@@ -134,16 +134,25 @@ def grid_b(s, dr_s, n_boot=200, seed=634):
                           "share_at_grid_edge": float(np.mean((draws <= GRID[0]) | (draws >= GRID[-1])))}}
 
 
+def two_way_resid(s, cols):
+    """Residuals of each column after least squares on game and month dummies (Frisch-Waugh)."""
+    g = pd.get_dummies(s.appid.astype(str)).to_numpy(float)
+    m = pd.get_dummies(s.month, drop_first=True).to_numpy(float)
+    Q, _ = np.linalg.qr(np.hstack([g, m]))
+    V = s[cols].to_numpy(float)
+    return V - Q @ (Q.T @ V)
+
+
 def binned(s, n_bins=10):
-    """Outcome and ln rank after removing game and month means, binned by rank decile (aggregates only)."""
-    t = s.copy()
-    for v in ("y_rev", "mean_ln_rank"):
-        t[v + "_dm"] = t[v] - t.groupby("appid")[v].transform("mean") - t.groupby("month")[v].transform("mean") \
-            + t[v].mean()
-    t["bin"] = pd.qcut(t.mean_ln_rank, n_bins, labels=False, duplicates="drop")
-    return t.groupby("bin").agg(n=("y_rev", "size"), mean_ln_rank=("mean_ln_rank", "mean"),
-                                rank_geo_mean=("mean_ln_rank", lambda z: float(np.exp(z.mean()))),
-                                y_rev_resid=("y_rev_dm", "mean")).reset_index()
+    """Binned scatter (aggregates only): outcome and ln rank both net of game and month effects, binned by the
+    residual ln rank; the mean ln rank is added back so the x axis still reads in ranks."""
+    t = s.reset_index(drop=True).copy()
+    e = two_way_resid(t, ["y_rev", "mean_ln_rank"])
+    t["y_res"], t["x_res"] = e[:, 0], e[:, 1] + t.mean_ln_rank.mean()
+    t["bin"] = pd.qcut(t.x_res, n_bins, labels=False, duplicates="drop")
+    return t.groupby("bin").agg(n=("y_res", "size"), mean_ln_rank=("x_res", "mean"),
+                                rank_geo_mean=("x_res", lambda z: float(np.exp(z.mean()))),
+                                y_rev_resid=("y_res", "mean")).reset_index()
 
 
 def main():
