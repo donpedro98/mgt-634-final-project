@@ -15,6 +15,7 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 | `submission/` | What we submit: `pyproject.toml` and `uv.lock`, `src/` (every script), `results/` (shipped reference results), `docs/` (decision logs, runbooks, ITAD permission) |
 | `submission/README.md` | Data sources, the pipeline in order, and which file holds each headline number |
 | `.github/` | Pull request template, the checklist check, and the branch protection script |
+| `submission/style/`, `.claude/skills/mckinsey-plot-style/` | Chart style module, fonts and the skill that describes it |
 
 ## Rules
 
@@ -42,12 +43,19 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 - When an estimate does not match the reference, check the inputs first (download dates, sample sizes, folder names). Report the gap and its likely cause; never edit estimation code to force a match. If code must change, copy the script to `<name>_fix.py`, log why, and keep the original.
 - Run long steps in the background with output to a log file (for example `src/logs/<step>.log`), then grep it for `Traceback` before moving on. If a step runs out of memory, stop and tell the user rather than changing the code.
 
+### Charts
+
+- Every chart and table exhibit uses the McKinsey style from the course (session 8): read `.claude/skills/mckinsey-plot-style/SKILL.md` before writing plotting code, and use the module in `submission/style/` (`import mck_style as mck`, `mck.apply()`, `mck.save(fig, name)`).
+- Scripts in `submission/src/` reach it with `sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "style"))`.
+- `mck.save` writes a vector PDF (the deliverable), an SVG and a 600 dpi PNG. Check the PDF, not only the PNG.
+- The fonts it bundles (Liberation Sans, Literata Callout) are under open licences, with their licence files in `submission/style/fonts/`. McKinsey's own reference images are not in this repository and must not be added.
+
 ### Git, branches and pull requests
 
 - **Never commit to `main` directly.** Start every piece of work from an up-to-date `main` on a new branch: `git switch main && git pull && git switch -c <name>/<topic>` (for example `megan/literature-slide`).
 - Make small commits with clear messages. Commit and push only when the user asks.
 - Open a pull request into `main` with `gh pr create`. The description must use the template in `.github/pull_request_template.md`: fill in the summary, how to check the change, and the author checklist.
-- **At least one other team member must review and approve** the pull request before it is merged, and **every box in the description must be ticked**. The `PR checklist` check fails until they are. When new commits are pushed, the reviewer checklist is unticked automatically and the approval is dismissed, so the reviewer looks again.
+- **At least one other team member must review and approve** the pull request before it is merged, and **every box in the description must be ticked**. The `PR checklist` status stays pending until they are (a workflow sets it; the workflow run itself succeeds, so nobody gets failure emails). When new commits are pushed, the reviewer checklist is unticked automatically and the approval is dismissed, so the reviewer looks again.
 - Never approve your own pull request, never merge someone else's without their go-ahead, and never force-push to `main`.
 - Commits list only the person who made them as author. Do not add Claude co-author lines or "Generated with Claude Code" footers.
 

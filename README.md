@@ -54,9 +54,11 @@ To add a package, run `uv add <package>` inside `submission/` and commit the cha
    gh pr create                  # or use the "Compare & pull request" button on GitHub
    ```
    The description opens with our template. Fill in what changed, how to check it and any judgment calls, then tick the author checklist.
-4. **Ask a teammate to review.** At least one other member must look at the change and either **approve** it or **request changes**. The reviewer pulls the branch (`git fetch && git switch <branch>`), runs the commands under "How to check it", and ticks each box in the reviewer checklist by editing the description.
-5. **Merge** once it is approved and the **PR checklist** check is green. That check fails until every box in the description is ticked. If new commits are pushed during review, it unticks the reviewer checklist and GitHub dismisses the approval, so the reviewer checks the new code too.
+4. **Review.** GitHub automatically asks every other member to review (`.github/CODEOWNERS`), so they get an email. At least one other member must look at the change and either **approve** it or **request changes**. The reviewer pulls the branch (`git fetch && git switch <branch>`), runs the commands under "How to check it", and ticks each box in the reviewer checklist by editing the description.
+5. **Merge** once it is approved and the **PR checklist** status is green. It stays pending (yellow) until every box in the description is ticked; it only turns red if the description is missing the checklists. If new commits are pushed during review, it unticks the reviewer checklist and GitHub dismisses the approval, so the reviewer checks the new code too.
 6. After merging, delete the branch, then `git switch main && git pull` before starting the next piece of work.
+
+**Getting emails.** You are emailed about a pull request when you are asked to review it (every new one, through `CODEOWNERS`) and then about every comment and review on it. To also hear about everything else in the repository, click **Watch → All Activity** at the top of the repository page. If emails still don't arrive, check that **Email** is ticked for "Participating, @mentions and custom" under GitHub Settings → Notifications.
 
 Rules to keep in mind:
 
@@ -97,6 +99,7 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 | `slides/` | Draft deck (`.pptx` to edit, `.pdf` to view) |
 | `reports/` | Study guide, full report v8, original proposal |
 | `submission/` | The code and data folder we submit: `README.md` (how to run), `pyproject.toml` and `uv.lock` (the environment), `src/` (every script), `results/` (all result tables and figures), `docs/` (decision logs, runbooks, ITAD permission) |
+| `submission/style/` | The chart style every exhibit uses (McKinsey look from the course; see `CLAUDE.md`, "Charts") |
 | `CLAUDE.md` | Rules and reference for AI coding assistants (see "Using an AI assistant") |
 | `.github/` | Pull request template, the PR checklist check, and the branch protection script |
 
