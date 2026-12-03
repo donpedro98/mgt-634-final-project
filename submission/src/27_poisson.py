@@ -12,11 +12,14 @@ the zeros and estimates in levels:
   Q1.3  Elasticity: multiplicative-error Poisson IV (Mullahy 1997, as in Session 17) with the stack-unit and
         stack x month effects removed (poisson_iv below; the differenced form of Q1.5). Just identified, one instrument at a time
         (D+0, D+1), dollar and log price; 2SLS on log q with the same instrument alongside. 200-draw
-        game-clustered bootstrap.
+        game-clustered bootstrap. The point estimate is the root reached from the 2SLS start; four other starts
+        report any further roots (diagnostic only). A failed point estimate is reported as missing, with no
+        interval (Q5.4).
 
 --min-age-months N (Q3, post-hoc, chosen after Q2's diagnostics): drop every stack-unit, treated or control,
-whose game was released less than N months before the event month (release dates from the Steam appdetails files;
-games without a parseable date stay in and are counted). 0 = the pre-registered sample.
+whose game was released less than N months before the event month (release dates from the Steam appdetails files,
+read as UTF-8 on every platform; games that Steam lists without a date, blank or delisted, stay in and are counted,
+and any file that cannot be read stops the script, Q5.1). 0 = the pre-registered sample.
 
 Samples are X6.B's and X6.C's (all_event_months) stacks, built with 23_itad_event_studies.py's functions
 (imported; 23 is not edited). Before estimating, the script checks that its stacks have the same events by month
@@ -27,10 +30,12 @@ Inputs (read-only): <itad>/panels/{game_month_itad.parquet, spells_itad.parquet,
 Outputs (refuses to overwrite): <out>/results.json, payoff_ppml.csv, coefs_payoff_ppml.csv, elasticity_poisson_iv.csv,
   bootstrap_draws_payoff.csv, bootstrap_draws_iv.csv
 
-Usage (needs `uv sync --group ppml` in submission/):
-  uv run python -I 27_poisson.py --data ../data
-  uv run python -I 27_poisson.py --data ../data --min-age-months 6 --out output/poisson_age6
-  uv run python -I 27_poisson.py --data ../data --boot-payoff 20 --boot-iv 10 --out output/poisson_smoke
+Usage (needs `uv sync --group ppml` in submission/). Afterwards, run a plain `uv sync` before any baseline script:
+23_itad_event_studies.py switches its payoff to PPML whenever pyfixest can be imported, and `uv run` without the
+group does not remove it (Q5.5).
+  uv run --group ppml python -I 27_poisson.py --data ../data
+  uv run --group ppml python -I 27_poisson.py --data ../data --min-age-months 6 --out output/poisson_age6
+  uv run --group ppml python -I 27_poisson.py --data ../data --boot-payoff 20 --boot-iv 10 --out output/poisson_smoke
 """
 import argparse
 import glob
@@ -114,25 +119,51 @@ def load_data(data, itad):
     return gm, sp, months, sale_months
 
 
+APPDETAILS = ("appdetails", "appdetails_nl_2026-11-20")
+
+
 def release_dates(data):
-    """appid -> release date from the Steam appdetails files (first folder that has the game)."""
-    rel = {}
-    for d in ("appdetails", "appdetails_nl_2026-11-20"):
-        for p in glob.glob(os.path.join(os.path.expanduser(data), "steam", d, "*.json")):
-            stem = os.path.basename(p).split(".")[0]
-            if not stem.isdigit():          # e.g. _failed_last_run.json
-                continue
-            a = int(stem)
+    """appid -> release date from the Steam appdetails files (first folder that has the game).
+
+    Files are read as UTF-8 on every platform (Q5.1: Windows' default CP1252 cannot decode 1,153 of them, and
+    the old catch-all turned those games into "no release date", which the age rule keeps). A game is undated only
+    when Steam says so: success false (store page gone) or a blank date. Anything else that cannot be read stops
+    the script with the file name. Returns the dates and the counts (dated, blank, unavailable)."""
+    rel, counts = {}, {"dated": 0, "blank": 0, "unavailable": 0}
+    for d in APPDETAILS:
+        folder = os.path.join(os.path.expanduser(data), "steam", d)
+        files = [p for p in glob.glob(os.path.join(folder, "*.json"))
+                 if os.path.basename(p).split(".")[0].isdigit()]        # skips e.g. _failed_last_run.json
+        if not files:
+            raise ValueError("no Steam appdetails files in %s" % folder)
+        for p in sorted(files):
+            a = int(os.path.basename(p).split(".")[0])
             if a in rel:
                 continue
             try:
-                j = json.load(open(p))
-                v = list(j.values())[0] if isinstance(j, dict) and len(j) == 1 else j
-                dt = v.get("data", {}).get("release_date", {}).get("date")
-            except Exception:
-                dt = None
-            rel[a] = pd.to_datetime(dt, errors="coerce") if dt else pd.NaT
-    return rel
+                with open(p, encoding="utf-8") as fh:
+                    j = json.load(fh)
+                v = j.get(str(a), j) if isinstance(j, dict) else None
+                if not isinstance(v, dict) or "success" not in v:
+                    raise ValueError("not a Steam appdetails record")
+                if v["success"] is False:
+                    rel[a] = pd.NaT
+                    counts["unavailable"] += 1
+                    continue
+                if v["success"] is not True or not isinstance(v.get("data"), dict):
+                    raise ValueError("success is true but there is no data object")
+                dt = (v["data"].get("release_date") or {}).get("date")
+                if not dt:
+                    rel[a] = pd.NaT
+                    counts["blank"] += 1
+                    continue
+                rel[a] = pd.to_datetime(dt, errors="coerce")
+                if pd.isna(rel[a]):
+                    raise ValueError("release date %r is not a date" % dt)
+                counts["dated"] += 1
+            except (OSError, ValueError, AttributeError, TypeError) as e:   # JSON and Unicode errors are ValueErrors
+                raise ValueError("cannot read the release date in %s: %s" % (p, e)) from e
+    return rel, counts
 
 
 def age_filter(f, rel, min_age, R, name):
@@ -198,6 +229,26 @@ def logols_fit(fb, y):
     return b, V
 
 
+def concentration(f):
+    """Share of treated reviews held by the largest treated stack-units (Q2's diagnostic, both definitions; Q5.3).
+
+    month_m1: units ranked by month -1 reviews, share of treated month -1 reviews.
+    pre_mean: units ranked by mean reviews over months -3..-1, share of the sum of those means (what Q2 computed).
+    The top 1% / 10% is round(share x number of treated units)."""
+    unit = ["stack", "appid"]
+    tr = f[f.treated == 1]
+    by = {"month_m1": tr[tr.k == -1].set_index(unit).q_reviews,
+          "pre_mean": tr[tr.k.isin([-3, -2, -1])].groupby(unit).q_reviews.mean()}
+    out = {"treated_units": int(len(by["month_m1"]))}
+    for name, v in by.items():
+        v = v.sort_values(ascending=False)
+        for share in (0.01, 0.10):
+            n = int(round(share * len(v)))
+            out["%s_top%d_units" % (name, round(share * 100))] = n
+            out["%s_top%d_share" % (name, round(share * 100))] = float(v.head(n).sum() / v.sum())
+    return out
+
+
 def payoff(f_all, n_boot, rng, R):
     f_all = f_all.copy()
     f_all["R_upper"] = f_all.price_avg * f_all.q_reviews
@@ -224,6 +275,7 @@ def payoff(f_all, n_boot, rng, R):
         log("payoff %s: %s" % (y, ", ".join("%s NP %.3f" % (r["column"], r["np_vs_month_m1"]) for r in rows[-3:])))
     R["payoff_units"] = {"stack_units": int(f_all.groupby(["stack", "appid"]).ngroups),
                          "units_zero_in_some_month_q": int((~(f_all.groupby(["stack", "appid"]).q_reviews.min() > 0)).sum())}
+    R["concentration"] = concentration(f_all)
 
     # bootstrap the headline (PPML on all units) for the two revenue bounds, as 23 does for log-OLS
     games = np.unique(f_all.appid)
@@ -270,8 +322,12 @@ def iv_arrays(f, spec, inst):
 
 
 def tsls_single(f, spec, inst):
-    """2SLS of ln q on price with one instrument (positive months only), as 23's alpha_fit but one instrument."""
-    f = f[f.q_reviews > 0].copy()
+    """2SLS of ln q on price with one instrument, as 23's alpha_fit but one instrument. f must hold only units with
+    reviews in every month (need_q_pos=True): demean_stack is exact only for balanced stacks (Q5.2)."""
+    per_unit = f.groupby(["stack", "appid"]).q_reviews.agg(["size", "min"])
+    if (per_unit["min"] <= 0).any() or (per_unit["size"] != len(es.KM_ALPHA)).any():
+        raise ValueError("tsls_single needs units with reviews in all %d months" % len(es.KM_ALPHA))
+    f = f.copy()
     f["ly"] = np.log(f.q_reviews)
     f["lp"] = np.log(f.price_avg)
     cols = es.event_dummies(f, es.KM_ALPHA, -1)
@@ -282,6 +338,17 @@ def tsls_single(f, spec, inst):
     cl = pd.Series(pd.factorize(f.appid)[0])
     r = IV2SLS(dm.ly, dm[["D-3", "D-2"]], dm[[xcol]], dm[inst]).fit(cov_type="clustered", clusters=cl)
     return float(r.params[xcol]), float(r.std_errors[xcol]), float(r.first_stage.diagnostics.loc[xcol, "f.stat"]), int(r.nobs)
+
+
+def other_roots(q, X, W, u, t, b2sls):
+    """Distinct converged roots of the Poisson IV moment from five starts: 2SLS, 0, half, twice and minus 2SLS.
+    A diagnostic for Q5.4 (Conor's review found three roots for the 6-month log D+1 model)."""
+    found = []
+    for s in (b2sls, 0.0, 0.5 * b2sls, 2 * b2sls, -b2sls):
+        th, ok, _ = poisson_iv(q, X, W, u, t, start=[s, 0, 0])
+        if ok and not any(abs(th[0] - r) <= 1e-4 * max(1.0, abs(r)) for r in found):
+            found.append(float(th[0]))
+    return sorted(found)
 
 
 def drop_allzero(f):
@@ -305,11 +372,19 @@ def elasticity(f_all, f_pos, n_boot, rng, R):
             for sample, f in (("positive_months", f_pos), ("all_months", f_all)):
                 q, X, W, u, t = iv_arrays(f, spec, inst)
                 th, ok, nrm = poisson_iv(q, X, W, u, t, start=[coef_2sls, 0, 0])
-                res.update({"piv_%s_coef" % sample: float(th[0]), "piv_%s_converged" % sample: ok,
-                            "piv_%s_moment_norm" % sample: nrm, "piv_%s_n_obs" % sample: int(len(q))})
-            # bootstrap: the headline Poisson IV (all months), frequency weights by game
+                # Q5.4: the point estimate is the root reached from the 2SLS start (one start, as the code always
+                # did). Other starts only check whether the moment has more than one root; they choose nothing.
+                roots = other_roots(q, X, W, u, t, coef_2sls)
+                res.update({"piv_%s_coef" % sample: float(th[0]) if ok else np.nan,
+                            "piv_%s_converged" % sample: ok, "piv_%s_last_iterate" % sample: float(th[0]),
+                            "piv_%s_moment_norm" % sample: nrm, "piv_%s_n_obs" % sample: int(len(q)),
+                            "piv_%s_roots" % sample: " ".join("%.4g" % r for r in roots),
+                            "piv_%s_several_roots" % sample: len(roots) > 1})
+            # bootstrap: the headline Poisson IV (all months), frequency weights by game. It runs even when the
+            # point estimate failed, so the random draws of the other rows do not change, but then no interval is
+            # reported (Q5.4).
             q, X, W, u, t = iv_arrays(f_all, spec, inst)
-            start = [res["piv_all_months_coef"], 0, 0]
+            start = [res["piv_all_months_last_iterate"], 0, 0]
             bs = []
             for i in range(n_boot):
                 cnt = np.bincount(rng.integers(0, len(games), len(games)), minlength=len(games)).astype(float)
@@ -320,15 +395,17 @@ def elasticity(f_all, f_pos, n_boot, rng, R):
                 bs.append(th[0] if ok else np.nan)
                 draws.append({"spec": spec, "instrument": inst, "draw": i, "coef": th[0], "converged": ok})
             bs = np.array(bs)
-            okb = bs[np.isfinite(bs)]
+            okb = bs[np.isfinite(bs)] if res["piv_all_months_converged"] else np.array([])
             res.update({"piv_all_months_boot_se": float(okb.std(ddof=1)) if len(okb) > 1 else np.nan,
                         "piv_all_months_ci_lo": float(np.percentile(okb, 2.5)) if len(okb) else np.nan,
                         "piv_all_months_ci_hi": float(np.percentile(okb, 97.5)) if len(okb) else np.nan,
-                        "boot_draws": n_boot, "boot_draws_failed": int(n_boot - len(okb))})
+                        "boot_draws": n_boot, "boot_draws_failed": int(n_boot - np.isfinite(bs).sum())})
             rows.append(res)               # dollar spec: the coefficient is -alpha (alpha per $ in the shipped table)
-            log("elasticity %s %s: 2SLS %.3f | Poisson IV positive %.3f, all %.3f (ok %s/%s), boot SE %.3f" % (
-                spec, inst, coef_2sls, res["piv_positive_months_coef"], res["piv_all_months_coef"],
-                res["piv_positive_months_converged"], res["piv_all_months_converged"], res["piv_all_months_boot_se"]))
+            log("elasticity %s %s: 2SLS %.3f | Poisson IV positive %.3f, all %.3f (ok %s/%s), boot SE %.3f; "
+                "roots positive [%s], all [%s]" % (
+                    spec, inst, coef_2sls, res["piv_positive_months_coef"], res["piv_all_months_coef"],
+                    res["piv_positive_months_converged"], res["piv_all_months_converged"],
+                    res["piv_all_months_boot_se"], res["piv_positive_months_roots"], res["piv_all_months_roots"]))
     return pd.DataFrame(rows), pd.DataFrame(draws)
 
 
@@ -354,7 +431,13 @@ def main():
     rng = np.random.default_rng(634)
     gm, sp, months, sale_months = load_data(a.data, a.itad)
     log("data: %d game-months" % len(gm))
-    rel = release_dates(a.data) if a.min_age_months else {}
+    rel = {}
+    if a.min_age_months:
+        try:
+            rel, R["release_files"] = release_dates(a.data)
+        except ValueError as e:
+            sys.exit(str(e))
+        log("release dates: %s" % R["release_files"])
 
     if "payoff" in a.parts:
         f_pay, info = es.monthly_stacks(gm, sp, months, es.KM_PAY, ctrl_k_hi=3, need_q_pos=False)

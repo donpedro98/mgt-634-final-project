@@ -7,12 +7,14 @@ Reviews are Poisson counts with mean exp(beta ln p + mu + lambda + xi), E[exp(xi
 
 For each replication it estimates, with one instrument at a time (D+0, D+1):
   - Poisson IV (27_poisson.poisson_iv) on all months, zeros included;
-  - 2SLS of ln q on ln p on positive months (the shipped estimator), for comparison.
+  - 2SLS of ln q on ln p on units with reviews in every month (the shipped estimator's sample), for comparison.
+    Q5.2: until 3 Dec this dropped single zero months instead, which leaves unbalanced stacks that 23's
+    demean_stack cannot handle, so its 2SLS benchmark was wrong (Conor Flanigan's review, PR #19).
 Passes if each Poisson IV's mean over replications is within TOL of beta. Exits non-zero otherwise.
 
 Usage:
-  uv run python -I 27a_poisson_iv_simcheck.py                     # writes output/poisson_simcheck/check.json
-  uv run python -I 27a_poisson_iv_simcheck.py --beta -2 --out output/poisson_simcheck_b2
+  uv run --group ppml python -I 27a_poisson_iv_simcheck.py                     # writes output/poisson_simcheck/check.json
+  uv run --group ppml python -I 27a_poisson_iv_simcheck.py --beta -2 --out output/poisson_simcheck_b2
 """
 import argparse
 import importlib.util
@@ -65,20 +67,20 @@ def main():
     for r in range(a.reps):
         f = simulate(rng, a.beta)
         f_all, _ = p27.drop_allzero(f)
-        f_pos = f[f.q_reviews > 0]
+        f_pos = f[f.groupby(["stack", "appid"]).q_reviews.transform("min") > 0]      # as need_q_pos=True in 23
         for inst in ("D+0", "D+1"):
             q, X, W, u, t = p27.iv_arrays(f_all, "log", inst)
             tsls = p27.tsls_single(f_pos, "log", inst)[0]
             th, ok, nrm = p27.poisson_iv(q, X, W, u, t, start=[tsls, 0, 0])
             rec.append({"rep": r, "instrument": inst, "poisson_iv": float(th[0]), "converged": ok, "moment_norm": nrm,
-                        "tsls_positive_months": tsls, "share_zero_months": float((f.q_reviews == 0).mean())})
+                        "tsls_balanced_positive": tsls, "share_zero_months": float((f.q_reviews == 0).mean())})
     d = pd.DataFrame(rec)
     check = {"true_beta": a.beta, "reps": a.reps, "seed": a.seed, "tolerance": TOL,
              "share_zero_months": float(d.share_zero_months.mean()), "all_converged": bool(d.converged.all())}
     for inst, g in d.groupby("instrument"):
         check[inst] = {"poisson_iv_mean": float(g.poisson_iv.mean()), "poisson_iv_sd": float(g.poisson_iv.std(ddof=1)),
-                       "tsls_positive_months_mean": float(g.tsls_positive_months.mean()),
-                       "tsls_positive_months_sd": float(g.tsls_positive_months.std(ddof=1))}
+                       "tsls_balanced_positive_mean": float(g.tsls_balanced_positive.mean()),
+                       "tsls_balanced_positive_sd": float(g.tsls_balanced_positive.std(ddof=1))}
     check["pass"] = bool(check["all_converged"] and all(abs(check[i]["poisson_iv_mean"] - a.beta) <= TOL
                                                         for i in ("D+0", "D+1")))
     os.makedirs(a.out, exist_ok=True)
