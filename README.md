@@ -55,7 +55,7 @@ To add a package, run `uv add <package>` inside `submission/` and commit the cha
    ```
    The description opens with our template. Fill in what changed, how to check it and any judgment calls, then tick the author checklist.
 4. **Ask a teammate to review.** At least one other member must look at the change and either **approve** it or **request changes**. The reviewer pulls the branch (`git fetch && git switch <branch>`), runs the commands under "How to check it", and ticks each box in the reviewer checklist by editing the description.
-5. **Merge** once it is approved and the **PR checklist** check is green. That check fails until every box in the description is ticked. If new commits are pushed during review, it unticks the reviewer checklist and GitHub dismisses the approval, so the reviewer checks the new code too.
+5. **Merge** once it is approved and the **PR checklist** status is green. It stays pending (yellow) until every box in the description is ticked; it only turns red if the description is missing the checklists. If new commits are pushed during review, it unticks the reviewer checklist and GitHub dismisses the approval, so the reviewer checks the new code too.
 6. After merging, delete the branch, then `git switch main && git pull` before starting the next piece of work.
 
 Rules to keep in mind:
