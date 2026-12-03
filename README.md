@@ -35,28 +35,34 @@ To add a package, run `uv add <package>` inside `submission/` and commit the cha
 
 `main` holds the reviewed version of the project. Nobody commits to it directly: every change goes through a branch and a pull request that a teammate reviews.
 
-1. **Start from the latest `main`** and make a branch named after you and the topic:
+1. **Pick a task on the [project board](https://github.com/users/donpedro98/projects/1)** ("Tasks and owners" lists every task, its owner, status and due date; "By status" shows the same tasks as columns). Most tasks start as drafts. When you start one:
+   - open the card, click **⋯ → Convert to issue** and choose this repository, so it gets an issue number;
+   - assign it to yourself and set its status to **In progress**.
+
+   If your work isn't on the board yet, add it there first.
+2. **Start from the latest `main`** and make a branch named after you and the topic:
    ```bash
    git switch main
    git pull
    git switch -c megan/literature-slide
    cd submission && uv sync      # in case the environment changed
    ```
-2. **Do the work** (analysis, slides, write-ups) and commit as you go:
+3. **Do the work** (analysis, slides, write-ups) and commit as you go:
    ```bash
    git status                    # check that no data files are listed
    git add <files>
    git commit -m "Add literature slide with five Steam pricing papers"
    ```
-3. **Push the branch and open a pull request** into `main`:
+4. **Push the branch and open a pull request** into `main`:
    ```bash
    git push -u origin megan/literature-slide
    gh pr create                  # or use the "Compare & pull request" button on GitHub
    ```
    The description opens with our template. Fill in what changed, how to check it and any judgment calls, then tick the author checklist.
-4. **Review.** GitHub automatically asks every other member to review (`.github/CODEOWNERS`), so they get an email. At least one other member must look at the change and either **approve** it or **request changes**. The reviewer pulls the branch (`git fetch && git switch <branch>`), runs the commands under "How to check it", and ticks each box in the reviewer checklist by editing the description.
-5. **Merge** once it is approved and the **PR checklist** status is green. It stays pending (yellow) until every box in the description is ticked; it only turns red if the description is missing the checklists. If new commits are pushed during review, it unticks the reviewer checklist and GitHub dismisses the approval, so the reviewer checks the new code too.
-6. After merging, delete the branch, then `git switch main && git pull` before starting the next piece of work.
+   If the pull request finishes a task on the board, write `Closes #<issue number>` in "What this changes" (for example `Closes #14`). The task then moves to **In review** when the pull request opens, and to **Done** when it merges; GitHub closes the issue for you.
+5. **Review.** GitHub automatically asks every other member to review (`.github/CODEOWNERS`), so they get an email. At least one other member must look at the change and either **approve** it or **request changes**. The reviewer pulls the branch (`git fetch && git switch <branch>`), runs the commands under "How to check it", and ticks each box in the reviewer checklist by editing the description.
+6. **Merge** once it is approved and the **PR checklist** status is green. It stays pending (yellow) until every box in the description is ticked; it only turns red if the description is missing the checklists. If new commits are pushed during review, it unticks the reviewer checklist and GitHub dismisses the approval, so the reviewer checks the new code too.
+7. After merging, delete the branch, then `git switch main && git pull` before starting the next piece of work.
 
 **Getting emails.** You are emailed about a pull request when you are asked to review it (every new one, through `CODEOWNERS`) and then about every comment and review on it. To also hear about everything else in the repository, click **Watch → All Activity** at the top of the repository page. If emails still don't arrive, check that **Email** is ticked for "Participating, @mentions and custom" under GitHub Settings → Notifications.
 

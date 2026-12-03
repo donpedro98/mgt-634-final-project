@@ -1,6 +1,7 @@
 ## What this changes
 
-<!-- One or two sentences: what you changed and why. Link the slide, model or open item it relates to. -->
+<!-- One or two sentences: what you changed and why. Link the slide, model or open item it relates to.
+     If this finishes a task on the project board, add a line: Closes #<issue number> -->
 
 ## How to check it
 
