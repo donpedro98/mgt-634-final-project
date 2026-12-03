@@ -11,7 +11,7 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 | Path | What it is |
 |---|---|
 | `README.md` | Setup and the GitHub workflow, for people |
-| `slides/`, `reports/` | Draft deck, study guide, full report v8, proposal |
+| `slides/`, `reports/` | Draft deck and the slide design guide (`slides/SLIDE_DESIGN.md`); study guide, full report v8, proposal |
 | `submission/` | What we submit: `pyproject.toml` and `uv.lock`, `src/` (every script), `results/` (shipped reference results), `docs/` (decision logs, runbooks, ITAD permission) |
 | `submission/README.md` | Data sources, the pipeline in order, and which file holds each headline number |
 | `.github/` | Pull request template, the checklist check, and the branch protection script |
@@ -49,6 +49,11 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 - Scripts in `submission/src/` reach it with `sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "style"))`.
 - `mck.save` writes a vector PDF (the deliverable), an SVG and a 600 dpi PNG. Check the PDF, not only the PNG.
 - The fonts it bundles (Liberation Sans, Literata Callout) are under open licences, with their licence files in `submission/style/fonts/`. McKinsey's own reference images are not in this repository and must not be added.
+
+### Slides
+
+- Read `slides/SLIDE_DESIGN.md` before you make or change any slide. It sets the page, type, colors, layouts, chart placement, how the team shares the deck, and the checks to run before a deck is shared.
+- Only one person edits the `.pptx` at a time (it is binary and cannot be merged); commit it with its exported PDF so reviewers can see the change.
 
 ### Git, branches and pull requests
 

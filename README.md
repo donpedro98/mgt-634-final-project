@@ -96,7 +96,7 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 
 | Folder | Contents |
 |---|---|
-| `slides/` | Draft deck (`.pptx` to edit, `.pdf` to view) |
+| `slides/` | Draft deck (`.pptx` to edit, `.pdf` to view) and `SLIDE_DESIGN.md`, the rules every slide follows: read it before you touch the deck |
 | `reports/` | Study guide, full report v8, original proposal |
 | `submission/` | The code and data folder we submit: `README.md` (how to run), `pyproject.toml` and `uv.lock` (the environment), `src/` (every script), `results/` (all result tables and figures), `docs/` (decision logs, runbooks, ITAD permission) |
 | `submission/style/` | The chart style every exhibit uses (McKinsey look from the course; see `CLAUDE.md`, "Charts") |
