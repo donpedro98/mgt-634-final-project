@@ -1,0 +1,286 @@
+{
+ "started": "2026-12-01 15:03:03",
+ "method": "PREDICTION_RUNBOOK.md 3.1 (pre-registered in DECISIONS.md 1 Dec 2026)",
+ "r4_note": "Test window previously seen: the Summer 2020 test events were scored for v1 on 18 Nov 2026 and v1's test bias was seen on 1 Dec 2026 before this design was written, so the v2 test block is not a clean holdout (R4).",
+ "n_events": 10668,
+ "n_dev": 9347,
+ "n_test": 1142,
+ "feature_sets": {
+  "A": 53,
+  "A_notags": 15,
+  "B": 59
+ },
+ "history_min_gap_days": 15,
+ "folds": [
+  {
+   "fold": "F1",
+   "train_end": "2019-11-24",
+   "val": [
+    "2019-12-01",
+    "2020-01-31"
+   ],
+   "n_train": 4276,
+   "n_val": 2226,
+   "val_mean_lift": 0.21103371027837545,
+   "f1_train_below_2000": false
+  },
+  {
+   "fold": "F2",
+   "train_end": "2020-01-25",
+   "val": [
+    "2020-02-01",
+    "2020-03-31"
+   ],
+   "n_train": 7448,
+   "n_val": 881,
+   "val_mean_lift": 0.421671671870743,
+   "f1_train_below_2000": false
+  },
+  {
+   "fold": "F3",
+   "train_end": "2020-03-25",
+   "val": [
+    "2020-04-01",
+    "2020-06-18"
+   ],
+   "n_train": 8229,
+   "n_val": 1014,
+   "val_mean_lift": 0.5398470396661331,
+   "f1_train_below_2000": false
+  }
+ ],
+ "test_scored_at": "2026-12-01 15:05:39",
+ "winner": "average",
+ "chosen": {
+  "train_mean": {
+   "feature_set": "-",
+   "setting": {},
+   "val_mae": 0.3186556466075858
+  },
+  "last_lift": {
+   "feature_set": "-",
+   "setting": {},
+   "val_mae": 0.3195080484572154
+  },
+  "cell_mean": {
+   "feature_set": "-",
+   "setting": {},
+   "val_mae": 0.2990684316356788
+  },
+  "ols": {
+   "feature_set": "B",
+   "setting": {},
+   "val_mae": 0.2534155473991655
+  },
+  "ridge": {
+   "feature_set": "B",
+   "setting": {
+    "alpha": 562.341325190349
+   },
+   "val_mae": 0.2514389680254938
+  },
+  "lasso": {
+   "feature_set": "B",
+   "setting": {
+    "alpha": 0.004641588833612777
+   },
+   "val_mae": 0.25007235564385616
+  },
+  "forest": {
+   "feature_set": "B",
+   "setting": {
+    "max_features": 1.0,
+    "min_samples_leaf": 2
+   },
+   "val_mae": 0.22730044593653856
+  },
+  "boosting": {
+   "feature_set": "B",
+   "setting": {
+    "l2_regularization": 1.0,
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40,
+    "v1_setting": true
+   },
+   "val_mae": 0.23278318207332097
+  },
+  "average": {
+   "feature_set": "chosen lasso+forest+boosting",
+   "setting": {},
+   "val_mae": 0.22489487378564554
+  }
+ },
+ "test": {
+  "train_mean": {
+   "mae": 0.25998672038906345,
+   "rmse": 0.4095490504937406,
+   "r2": -0.0011270473373787837,
+   "bias": 0.013741445022453539
+  },
+  "last_lift": {
+   "mae": 0.32497675865106046,
+   "rmse": 0.5399043235656917,
+   "r2": -0.7398465995504526,
+   "bias": -0.09340975248563332,
+   "spearman": 0.5157431002611557,
+   "top_half_mean_actual_pct": 62.07561148760843,
+   "bottom_half_mean_actual_pct": 26.2814902384765
+  },
+  "cell_mean": {
+   "mae": 0.2538437585368592,
+   "rmse": 0.4223717673643286,
+   "r2": -0.06479771342009877,
+   "bias": 0.11217426743396708,
+   "spearman": 0.11207466474144925,
+   "top_half_mean_actual_pct": 49.886331042964116,
+   "bottom_half_mean_actual_pct": 36.55114250612175
+  },
+  "ols": {
+   "mae": 0.18956691482260282,
+   "rmse": 0.3674703438435983,
+   "r2": 0.1940243159874282,
+   "bias": 0.07052089663996573,
+   "spearman": 0.6878241019782276,
+   "top_half_mean_actual_pct": 69.46882146310165,
+   "bottom_half_mean_actual_pct": 20.772361389341665
+  },
+  "ridge": {
+   "mae": 0.1888516148554459,
+   "rmse": 0.36760249276249973,
+   "r2": 0.19344452516443045,
+   "bias": 0.07164248826439965,
+   "spearman": 0.6935133196990476,
+   "top_half_mean_actual_pct": 69.85935508479588,
+   "bottom_half_mean_actual_pct": 20.49468655847704
+  },
+  "lasso": {
+   "mae": 0.19149867401526846,
+   "rmse": 0.3719566616221514,
+   "r2": 0.17422443004225152,
+   "bias": 0.09584224840068575,
+   "spearman": 0.7049231217569659,
+   "top_half_mean_actual_pct": 69.65429075385077,
+   "bottom_half_mean_actual_pct": 20.640330751569703
+  },
+  "forest": {
+   "mae": 0.19975077264437055,
+   "rmse": 0.3778767086190808,
+   "r2": 0.1477292261091221,
+   "bias": 0.12736243778782802,
+   "spearman": 0.7197656547162156,
+   "top_half_mean_actual_pct": 70.29252288935788,
+   "bottom_half_mean_actual_pct": 20.188187964455786
+  },
+  "boosting": {
+   "mae": 0.1788347366257044,
+   "rmse": 0.3522159143407051,
+   "r2": 0.2595507491648009,
+   "bias": 0.0646629371156373,
+   "spearman": 0.7163466774275191,
+   "top_half_mean_actual_pct": 71.73693224743394,
+   "bottom_half_mean_actual_pct": 19.177334089553977
+  },
+  "average": {
+   "mae": 0.18056924956061335,
+   "rmse": 0.3603952624544374,
+   "r2": 0.22476121048610054,
+   "bias": 0.09595587443471702,
+   "spearman": 0.7521846036476539,
+   "top_half_mean_actual_pct": 72.06587948938991,
+   "bottom_half_mean_actual_pct": 18.949496615507666
+  }
+ },
+ "quintile_mean_actual_pct": {
+  "last_lift": [
+   17.07463273992964,
+   30.492615257508817,
+   38.49449679876278,
+   59.90929805297603,
+   77.11835948071952
+  ],
+  "cell_mean": [
+   29.22651184561118,
+   38.3579227470471,
+   48.91530131353703,
+   42.348416662202126,
+   58.12440261374461
+  ],
+  "ols": [
+   16.851076220121254,
+   22.235513725356437,
+   33.370893063720075,
+   55.649206248083075,
+   101.99182737419905
+  ],
+  "ridge": [
+   16.64626341368718,
+   21.68503804645492,
+   33.56550653741146,
+   56.640858283209575,
+   101.68367809832128
+  ],
+  "lasso": [
+   15.960649406517891,
+   20.80412075264897,
+   33.527160241113485,
+   55.63748333551535,
+   105.71948348237879
+  ],
+  "forest": [
+   16.88455479091906,
+   18.987698608927282,
+   33.30308524356715,
+   51.93051979694694,
+   112.58351047595485
+  ],
+  "boosting": [
+   11.478217757235187,
+   17.775525508214862,
+   36.873512426884744,
+   60.84171659106896,
+   107.22856259700926
+  ],
+  "average": [
+   12.002125901717475,
+   21.376917850252642,
+   33.22936107906755,
+   58.252011185196515,
+   108.96637143488914
+  ]
+ },
+ "validation_picked_test_best": false,
+ "test_best": "boosting",
+ "leakage_tripwire_mean_val_mae": {
+  "ols_A": 0.27058336631215324,
+  "ols_A_plus_leaked": 0.03977336926589273
+ },
+ "permutation_importance_model": "average",
+ "permutation_importance_top": {
+  "hist_mean_lift": 0.08193520560671871,
+  "depth": 0.042198572185210795,
+  "pre_level": 0.04210772922706899,
+  "list_price": 0.016728730817060514,
+  "cum_score_prev": 0.010605913014274174,
+  "hist_prev_depth": 0.010536219799692654,
+  "hist_prev_lift": 0.008808358029992209,
+  "age_years": 0.005448668808059054,
+  "hist_days_since_prev": 0.0012485724146902798,
+  "tag_Multiplayer": 0.0010417894154262197,
+  "tag_Singleplayer": 0.0009758187615717867,
+  "tag_Gore": 0.0005740231618556662
+ },
+ "lasso_nonzero": 32,
+ "lasso_n_inputs": 59,
+ "lift_mean_dev": 0.3443765832930436,
+ "lift_mean_test": 0.3581180283154971,
+ "v1_reference": {
+  "boosting_mae": 0.20702016916404062,
+  "boosting_r2": 0.11018440778924987,
+  "train_mean_mae": 0.25998672038906345,
+  "source": "output/prediction/summary.json"
+ },
+ "finished": "2026-12-01 15:06:35",
+ "caveat": "association used for forecasting; not the effect of changing this input (Models 1-4 answer that)"
+}
