@@ -1,0 +1,49 @@
+{
+ "settings": {
+  "raw": "../data",
+  "months": [
+   "2019-05",
+   "2020-07"
+  ],
+  "note": "02_build_panels.py loaders and sample rule; no player counts"
+ },
+ "sample_games": 1507,
+ "sample_dropped": 5,
+ "dropped_from_reference_list_only": [
+  272230
+ ],
+ "game_months": 22006,
+ "share_game_days_discounted_sample": 0.159,
+ "game_months_q_reviews_gt0": 20082,
+ "reviews_games": 1507,
+ "reviews_missing_files": 0,
+ "zero_review_game_months": 1924,
+ "vs_reference": {
+  "sample_games": {
+   "lean": 1507,
+   "reference": 1507,
+   "match": true
+  },
+  "share_game_days_discounted_sample": {
+   "lean": 0.159,
+   "reference": 0.159,
+   "match": true
+  },
+  "game_months": {
+   "lean": 22006,
+   "reference": 22006,
+   "match": true
+  },
+  "reviews_games": {
+   "lean": 1507,
+   "reference": 1507,
+   "match": true
+  },
+  "zero_review_game_months": {
+   "lean": 1924,
+   "reference": 1924,
+   "match": true
+  }
+ },
+ "vs_reference_all_match": true
+}

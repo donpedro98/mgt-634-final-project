@@ -62,6 +62,10 @@ def build_sample(gm, ts, R):
     full = agg[agg.charted_days == agg.days_in_month]
     R["game_months_fully_charted"] = int(len(full))
 
+    gm = gm.sort_values(["appid", "month"])
+    nxt = gm[["appid", "month", "q_reviews"]].copy()
+    nxt["month"] = (pd.PeriodIndex(nxt.month, freq="M") - 1).astype(str)   # row for month m carries q of m+1
+    gm = gm.merge(nxt.rename(columns={"q_reviews": "q_next"}), on=["appid", "month"], how="left")
     s = gm.merge(full, on=["appid", "month"], how="inner")
     R["fully_charted_with_panel_row"] = int(len(s))
     s = s[(s.q_reviews > 0) & (s.n_price_days >= MIN_PRICE_DAYS) & (s.price_avg > 0)].copy()
@@ -192,6 +196,17 @@ def main():
                                               "games": int(sub.appid.nunique())}
         else:
             R["check_review_prompt"][name] = {"skipped": "fewer than 10 games or 2 months"}
+    # U1.5, ADDED AFTER SEEING RESULTS: do reviews lag purchases? Same grid estimator with next month's reviews,
+    # and with this and next month's reviews summed, on game-months where both exist and are positive.
+    R["check_review_lag_posthoc"] = {"note": "added after seeing the results (DECISIONS.md U1.5)"}
+    lag = s[(s.q_next > 0)].copy()
+    for name, q in (("same_sample_this_month", lag.q_reviews), ("next_month", lag.q_next),
+                    ("this_plus_next_month", lag.q_reviews + lag.q_next)):
+        sub = lag.assign(y_rev=np.log(q * lag.price_avg)).reset_index(drop=True)
+        lnx = grid_ln_x(sub, dr_s.merge(sub[["appid", "month"]], on=["appid", "month"], how="inner"))
+        b_sub, edge, _ = grid_fit(sub.y_rev.to_numpy(float), sub.appid.astype(str).to_numpy(), sub.month.to_numpy(), lnx)
+        R["check_review_lag_posthoc"][name] = {"b_hat": b_sub, "at_grid_edge": edge, "game_months": int(len(sub)),
+                                               "games": int(sub.appid.nunique())}
     R["prior_garg_telang_b"] = GARG_TELANG_B
 
     R["headline"] = {"spec": "check_aggregation_grid (DECISIONS.md U1.2)", "b": R["check_aggregation_grid"]["b_hat"],

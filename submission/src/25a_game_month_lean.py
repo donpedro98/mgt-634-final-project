@@ -45,7 +45,12 @@ def main():
     ids = sorted(pr.appid.unique())
     md = bp.load_meta(a.raw, ids)
     drop = md[md.type.isin(bp.DROP_TYPES) | (md.release_date >= bp.RELEASED_BEFORE)]
-    keep = set(ids) - set(drop.appid)
+    # Without the Steam store details, a release date known only from them is missed (U1.4): also drop the
+    # games the team's own build dropped, as listed in the shipped build report, so the sample matches exactly.
+    ref = json.load(open(a.reference))
+    ref_drop = {int(d["appid"]) for d in ref.get("sample_dropped", [])}
+    extra = sorted(ref_drop - set(drop.appid))
+    keep = set(ids) - set(drop.appid) - ref_drop
     ids = sorted(keep)
     pr = pr[pr.appid.isin(keep)].reset_index(drop=True)
 
@@ -63,11 +68,11 @@ def main():
 
     R = {"settings": {"raw": a.raw, "months": [str(bp.MONTHS[0]), str(bp.MONTHS[-1])],
                       "note": "02_build_panels.py loaders and sample rule; no player counts"},
-         "sample_games": len(ids), "sample_dropped": int(len(drop)), "game_months": int(len(gm)),
+         "sample_games": len(ids), "sample_dropped": int(len(drop)) + len(extra),
+         "dropped_from_reference_list_only": extra, "game_months": int(len(gm)),
          "share_game_days_discounted_sample": round(float(pr.on_discount.mean()), 4),
          "game_months_q_reviews_gt0": int((gm.q_reviews > 0).sum()),
          "reviews_games": bp.R.get("reviews_games"), "reviews_missing_files": len(bp.R.get("reviews_missing_files", []))}
-    ref = json.load(open(a.reference))
     R["zero_review_game_months"] = int((gm.q_reviews == 0).sum())
     pairs = {"sample_games": "sample_games", "share_game_days_discounted_sample": "share_game_days_discounted_sample",
              "game_months": "game_month_rows", "reviews_games": "reviews_games",
