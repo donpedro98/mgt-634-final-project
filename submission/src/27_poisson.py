@@ -14,6 +14,10 @@ the zeros and estimates in levels:
         (D+0, D+1), dollar and log price; 2SLS on log q with the same instrument alongside. 200-draw
         game-clustered bootstrap.
 
+--min-age-months N (Q3, post-hoc, chosen after Q2's diagnostics): drop every stack-unit, treated or control,
+whose game was released less than N months before the event month (release dates from the Steam appdetails files;
+games without a parseable date stay in and are counted). 0 = the pre-registered sample.
+
 Samples are X6.B's and X6.C's (all_event_months) stacks, built with 23_itad_event_studies.py's functions
 (imported; 23 is not edited). Before estimating, the script checks that its stacks have the same events by month
 as the shipped files in results/itad/event_studies/.
@@ -25,9 +29,11 @@ Outputs (refuses to overwrite): <out>/results.json, payoff_ppml.csv, coefs_payof
 
 Usage (needs `uv sync --group ppml` in submission/):
   uv run python -I 27_poisson.py --data ../data
+  uv run python -I 27_poisson.py --data ../data --min-age-months 6 --out output/poisson_age6
   uv run python -I 27_poisson.py --data ../data --boot-payoff 20 --boot-iv 10 --out output/poisson_smoke
 """
 import argparse
+import glob
 import importlib.util
 import json
 import os
@@ -106,6 +112,43 @@ def load_data(data, itad):
     for r in wins.itertuples():
         sale_months.update(str(p) for p in pd.date_range(r.start, r.end).to_period("M"))
     return gm, sp, months, sale_months
+
+
+def release_dates(data):
+    """appid -> release date from the Steam appdetails files (first folder that has the game)."""
+    rel = {}
+    for d in ("appdetails", "appdetails_nl_2026-11-20"):
+        for p in glob.glob(os.path.join(os.path.expanduser(data), "steam", d, "*.json")):
+            stem = os.path.basename(p).split(".")[0]
+            if not stem.isdigit():          # e.g. _failed_last_run.json
+                continue
+            a = int(stem)
+            if a in rel:
+                continue
+            try:
+                j = json.load(open(p))
+                v = list(j.values())[0] if isinstance(j, dict) and len(j) == 1 else j
+                dt = v.get("data", {}).get("release_date", {}).get("date")
+            except Exception:
+                dt = None
+            rel[a] = pd.to_datetime(dt, errors="coerce") if dt else pd.NaT
+    return rel
+
+
+def age_filter(f, rel, min_age, R, name):
+    """Drop stack-units whose game is younger than min_age months at the event month (Q3)."""
+    if not min_age:
+        return f
+    age = (pd.PeriodIndex(f.event_month, freq="M").start_time - f.appid.map(rel)).dt.days / 30.4375
+    young = age < min_age
+    unit = ["stack", "appid"]
+    R.setdefault("age_rule", {})[name] = {
+        "min_age_months": min_age,
+        "units_dropped": int(f[young].groupby(unit).ngroups),
+        "treated_units_dropped": int(f[young & (f.treated == 1)].groupby(unit).ngroups),
+        "units_kept_without_release_date": int(f[age.isna()].groupby(unit).ngroups),
+        "units_kept": int(f[~young].groupby(unit).ngroups)}
+    return f[~young].reset_index(drop=True)
 
 
 def same_as_shipped(info, name):
@@ -297,6 +340,7 @@ def main():
     ap.add_argument("--boot-payoff", type=int, default=500)
     ap.add_argument("--boot-iv", type=int, default=200)
     ap.add_argument("--parts", default="payoff,elasticity")
+    ap.add_argument("--min-age-months", type=float, default=0, help="Q3 post-hoc rule; 0 = pre-registered sample")
     a = ap.parse_args()
     if pf is None:
         sys.exit("pyfixest is not installed: run `uv sync --group ppml` in submission/")
@@ -304,17 +348,20 @@ def main():
         sys.exit("refusing to overwrite %s; pass a new --out" % a.out)
     os.makedirs(a.out, exist_ok=True)
     R = {"run_started": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "pyfixest": pf.__version__,
-         "settings": {"data": a.data, "itad": a.itad, "boot_payoff": a.boot_payoff, "boot_iv": a.boot_iv, "seed": 634},
+         "settings": {"data": a.data, "itad": a.itad, "boot_payoff": a.boot_payoff, "boot_iv": a.boot_iv, "seed": 634,
+                      "min_age_months": a.min_age_months},
          "price_source": "IsThereAnyDeal (isthereanydeal.com)"}
     rng = np.random.default_rng(634)
     gm, sp, months, sale_months = load_data(a.data, a.itad)
     log("data: %d game-months" % len(gm))
+    rel = release_dates(a.data) if a.min_age_months else {}
 
     if "payoff" in a.parts:
         f_pay, info = es.monthly_stacks(gm, sp, months, es.KM_PAY, ctrl_k_hi=3, need_q_pos=False)
         R["payoff_stacks_match_shipped"] = same_as_shipped(info, "payoff_events_by_month.csv")
         if not R["payoff_stacks_match_shipped"]:
             sys.exit("payoff stacks differ from results/itad/event_studies/payoff_events_by_month.csv; stopping")
+        f_pay = age_filter(f_pay, rel, a.min_age_months, R, "payoff")
         summ, paths, dr = payoff(f_pay, a.boot_payoff, rng, R)
         summ.to_csv(os.path.join(a.out, "payoff_ppml.csv"), index=False)
         paths.to_csv(os.path.join(a.out, "coefs_payoff_ppml.csv"), index=False)
@@ -327,6 +374,8 @@ def main():
         if not R["elasticity_stacks_match_shipped"]:
             sys.exit("elasticity stacks differ from the shipped alpha_events_by_month_all_event_months.csv; stopping")
         f_all, info_all = es.monthly_stacks(gm, sp, months, es.KM_ALPHA, ctrl_k_hi=1, need_q_pos=False)
+        f_pos = age_filter(f_pos, rel, a.min_age_months, R, "elasticity_positive_months")
+        f_all = age_filter(f_all, rel, a.min_age_months, R, "elasticity_all_months")
         R["elasticity_events_all_months"] = int(info_all.treated.sum())
         R["elasticity_events_positive_months"] = int(info.treated.sum())
         el, dr = elasticity(f_all, f_pos, a.boot_iv, rng, R)
