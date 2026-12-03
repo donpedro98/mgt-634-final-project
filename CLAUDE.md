@@ -43,6 +43,21 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 - When an estimate does not match the reference, check the inputs first (download dates, sample sizes, folder names). Report the gap and its likely cause; never edit estimation code to force a match. If code must change, copy the script to `<name>_fix.py`, log why, and keep the original.
 - Run long steps in the background with output to a log file (for example `src/logs/<step>.log`), then grep it for `Traceback` before moving on. If a step runs out of memory, stop and tell the user rather than changing the code.
 
+The course's standard for reproducible work (Session 9's guide to working with a coding agent) adds the following:
+
+- **Ask before a choice that changes the sample.** Before any rule that drops, caps or recodes rows, show the user the options and how many rows each touches, and let them choose. If something could be done two ways that give different numbers, ask which.
+- **Every sample rule gets a check in the code** that stops the script when it fails. Use whichever apply: one row per unit (game-day, game-week, game-month), row counts before and after every merge, categories limited to a known list, values in a plausible range, and no missing values where none are expected. Print the row count after every load, drop and merge.
+- **Log rules precisely.** Each `DECISIONS.md` entry for a sample rule says how many rows it changed and is exact enough that another group would get the same count ("drop exact duplicate rows, keeping one", not "drop duplicates").
+- **Test a new estimator on simulated data with a known answer** before running it on real data, as `25b_rank_to_units_simcheck.py` does.
+- **Make one change at a time:** change, run, look at the numbers, then make the next change, so you know which change moved a number.
+- **Before a number goes on a slide**, check that:
+  1. a rerun into a new `--out` folder gives the same number;
+  2. the number appears in a results file;
+  3. every sample rule behind it has a check and a `DECISIONS.md` entry;
+  4. a teammate could explain each step from the log;
+  5. someone else, or a separate agent given only the README, has reproduced it;
+  6. its sign, size and number of observations make sense.
+
 ### Charts
 
 - Every chart and table exhibit uses the McKinsey style from the course (session 8): read `.claude/skills/mckinsey-plot-style/SKILL.md` before writing plotting code, and use the module in `submission/style/` (`import mck_style as mck`, `mck.apply()`, `mck.save(fig, name)`).
