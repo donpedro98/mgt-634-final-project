@@ -2,7 +2,9 @@
 
 How every slide in the final presentation deck is designed. Read it before you make or change a slide, whether you work by hand in PowerPoint or with an AI assistant. The look is that of a McKinsey exhibit deck: a serif action title that states the finding, a thin rule, one clear exhibit, and a quiet, consistent frame. The charts already follow the same style (`.claude/skills/mckinsey-plot-style/SKILL.md`, module in `submission/style/`), so slides and charts share one palette and one pair of typefaces.
 
-Every number below (positions in inches, sizes in points, colors in hex) was measured from two finished decks built in this style and checked against real McKinsey exhibits. Use them as given; where the finished decks used a range, the range is shown. Where this guide adapts the system to this project (a five-person team, Windows and Mac machines, regression tables and equations), the section says so.
+Every number below (positions in inches, sizes in points, colors in hex) was measured from two earlier decks that a team member built in this style (their own unpublished work) and checked against McKinsey's published exhibits. Where those decks used a range, the range is shown. Where this guide adapts the system to this project (a five-person team on Windows and Mac machines, a short deadline, regression tables and equations), the section says so.
+
+**What is required and what is a target.** Section 1 and the page frame in section 2 (margins, tracker, title, title rule, source line and page number) are required on every slide. Every other measurement in this guide is a target: get close, and spend the remaining time on the titles and the numbers rather than on the last 0.05 in.
 
 **Contents:** 1 Non-negotiables · 2 The page · 3 Type · 4 Color · 5 Writing on slides · 6 Building blocks · 7 Layouts · 8 Charts on slides · 9 Tables, estimates and equations · 10 Mistakes not to repeat · 11 This deck · 12 Building and changing the deck · 13 Checks before a deck is shared
 
@@ -14,14 +16,14 @@ If you remember nothing else:
 
 1. **The title states the finding, with a number when possible.** "A publisher's own discount raises the chance of a top-100 week by 19 points", never "Event study results". Read only the titles in order: they must tell the whole story.
 2. **One message per slide.** Anything on the slide that does not support the title gets cut or moves to its own slide.
-3. **Georgia Bold for titles and big numbers; Helvetica Neue for everything else.** Never Arial or Calibri next to Georgia.
+3. **Georgia Bold for titles and big numbers; Liberation Sans for everything else.** Install Liberation Sans first (section 3). Never Arial or Calibri next to Georgia.
 4. **Navy `#051D2C`, cyan `#01A9F4` for the one thing the slide is about, greys for the rest, on white.** One accent per slide.
 5. **Fill the slide.** Large empty areas are a defect. Size charts and tables to reach the bottom of the body area.
 6. **Text is never small.** Body 13 pt, tables 12 pt, notes and sources 9.5 pt. Nothing on a slide is below 9.5 pt.
 7. **No grey cards with a colored bar down one side, no drop shadows, no gradients, no 3D, no clip art.**
 8. **Every number comes from a results file** (`CLAUDE.md`, "Results and numbers"). Never type one from memory.
 9. **The slides never mention McKinsey, this guide or the style.** The style shows in the design and is never named.
-10. **Check the rendered deck several times** (section 13). A deck is never finished after one pass.
+10. **Check the rendered deck before it is shared** (section 13). A deck is never finished after one pass.
 
 ---
 
@@ -43,11 +45,11 @@ If you remember nothing else:
 
 | Element | Position (x, y, width, height in inches) | Style |
 |---|---|---|
-| Tracker (section name) | `L`, 0.26, title width, 0.30 | Helvetica Neue 11 pt, grey `#595959`, sentence case, top left |
+| Tracker (section name) | `L`, 0.26, title width, 0.30 | Liberation Sans 11 pt, grey `#595959`, sentence case, top left |
 | Action title | `L`, 0.50, title width, 0.95; text anchored to the bottom | Georgia Bold 24 pt, black, left aligned, line spacing 0.93, at most two lines |
 | Title rule | from `L` to the end of the title width, at y = 1.52 | Black, 0.75 pt |
-| Notes and source | `L`, 6.86, title width − 0.6, 0.42; anchored to the bottom | Helvetica Neue 9.5 pt, grey `#595959`, line spacing 1.0 |
-| Page number | `R` − 0.6, 7.00, 0.6, 0.28; right aligned, anchored to the bottom | Helvetica Neue 10 pt, grey `#595959` (light grey-blue `#D9E2E8` when it sits on a navy panel) |
+| Notes and source | `L`, 6.86, title width − 0.6, 0.42; anchored to the bottom | Liberation Sans 9.5 pt, grey `#595959`, line spacing 1.0 |
+| Page number | `R` − 0.6, 7.00, 0.6, 0.28; right aligned, anchored to the bottom | Liberation Sans 10 pt, grey `#595959` (light grey-blue `#D9E2E8` when it sits on a navy panel) |
 
 - **Title width** is `W` (12.333 in), or the panel's x position minus `L` minus 0.3 to 0.45 when a navy side panel takes the right of the slide (section 6).
 - **Put the title in the slide's real title placeholder**, not a loose text box, so PowerPoint's outline, accessibility and slide sorter see it.
@@ -61,7 +63,7 @@ If you remember nothing else:
 **Two typefaces only:**
 
 - **Georgia Bold:** action titles, big headline numbers, numbered-list headers, takeaway sentences, and the cover title. Georgia is the stand-in McKinsey's own PowerPoint exhibits use for its proprietary serif. Keep Georgia's old-style figures (the 3, 4, 5, 7 and 9 drop below the line); that is how the reference exhibits look.
-- **Helvetica Neue:** everything else, including numbers inside discs and tables. It matches the charts. Regular for body text, bold for panel-header subjects and emphasis.
+- **Liberation Sans:** everything else, including numbers inside discs and tables. Regular for body text, bold for panel-header subjects and emphasis. The charts use it too (section 8), so slides and charts match. (Adaptation for this team: the earlier decks used Helvetica Neue, which exists only on macOS. Liberation Sans runs on every machine and has the same letter widths as Arial, which was drawn to match Helvetica, so the measurements here carry over closely. Still check line breaks in the render.)
 
 **Never pair Georgia with Arial or Calibri:** it looks wrong. Equations are the only place a third font (Cambria Math) appears (section 9).
 
@@ -70,31 +72,33 @@ If you remember nothing else:
 | Use | Size | Font |
 |---|---|---|
 | Cover title | 40 to 48 | Georgia Bold, white |
-| Cover subtitle | 18 to 19 | Helvetica Neue, `#D9E2E8` |
+| Cover subtitle | 18 to 19 | Liberation Sans, `#D9E2E8` |
 | Cover headline numbers | 44 to 48 | Georgia Bold, navy |
-| Cover number descriptions | 14 to 15 | Helvetica Neue |
+| Cover number descriptions | 14 to 15 | Liberation Sans |
 | Action title | 24 | Georgia Bold |
 | Statement slide sentence | 28 to 32 | Georgia Bold |
 | Big number in a slide body or navy panel | 26 to 34 (30 is the default) | Georgia Bold |
 | Numbered-column header | 16 | Georgia Bold |
 | Takeaway sentence | 15 | Georgia Bold, navy (white on a navy panel) |
-| Panel header | 14 | Helvetica Neue: bold subject, regular units |
-| Navy "ask" or conclusion bar | 14 | Helvetica Neue, white, key phrase bold |
-| Body text, bullets | 13 (12.5 to 13.5 to fit a layout) | Helvetica Neue |
-| Label rows | 12.5 | Helvetica Neue |
-| Tables, step descriptions | 12 (11.5 to 12.5 to fit a layout) | Helvetica Neue |
-| Dense tables (the appendix only) | 11 | Helvetica Neue |
-| Tracker | 11 | Helvetica Neue, grey |
-| Page number | 10 | Helvetica Neue, grey |
-| Notes, sources, references | 9.5 | Helvetica Neue, grey |
+| Panel header | 14 | Liberation Sans: bold subject, regular units |
+| Navy "ask" or conclusion bar | 14 | Liberation Sans, white, key phrase bold |
+| Body text, bullets | 13 (12.5 to 13.5 to fit a layout) | Liberation Sans |
+| Label rows | 12.5 | Liberation Sans |
+| Tables, step descriptions | 12 (11.5 to 12.5 to fit a layout) | Liberation Sans |
+| Dense tables (the appendix only) | 11 | Liberation Sans |
+| Tracker | 11 | Liberation Sans, grey |
+| Page number | 10 | Liberation Sans, grey |
+| Notes, sources, references | 9.5 | Liberation Sans, grey |
 
 **Spacing:** 6 pt after a paragraph in body text, 8 to 10 pt between bullets, line spacing 0.93 to 1.0 for serif lines. Text boxes have no inner margins (inset 0) so text aligns exactly with rules and chart edges.
 
-**Fonts on Windows (adaptation for this team).** Helvetica Neue ships only with macOS, so PowerPoint on Windows substitutes another font and line breaks move. Therefore:
+**Installing the fonts (adaptation for this team).** Every member installs the same files before touching the deck, so every machine lays it out the same way and anyone can edit the layout or export the PDF:
 
-- **The final PDF is exported on a Mac** (section 12), and the talk is given from a Mac, in PowerPoint (to keep the speaker notes in presenter view) or from that PDF.
-- **Windows editors change words, not layout.** Do not fix a line break or a wrap you see on Windows; check it on the Mac-exported PDF in the pull request.
-- **Final chart images are also drawn on a Mac.** The chart module falls back to Liberation Sans on Windows, which would not match the slides.
+- **Liberation Sans:** the four `.ttf` files in `submission/style/fonts/` (SIL Open Font License, in `LiberationSans-LICENSE.txt`). Windows: right-click each file, then Install. Mac: double-click each file, then Install Font in Font Book.
+- **Georgia** ships with Windows and macOS. **Cambria Math** (equations only) ships with Windows and with Microsoft Office for Mac.
+- **If a slide shows Arial or another font** where Liberation Sans belongs, the font is not installed on that machine. Install it before changing any layout; never fix line breaks that a substitute font caused.
+- **Embed the fonts in the `.pptx`** so it shows correctly on whatever computer we present from: in PowerPoint, File → Options → Save (Windows) or PowerPoint → Preferences → Save (Mac), tick "Embed fonts in the file" and choose to embed all characters, so the copy stays editable. Liberation Sans's licence allows embedding.
+- **The talk** is given from PowerPoint, to keep the speaker notes in presenter view, with the exported PDF at hand as the fallback.
 
 ---
 
@@ -120,7 +124,7 @@ If you remember nothing else:
 
 - **One accent per slide.** If cyan marks the headline estimate, nothing else on that slide is cyan.
 - **No red or green to mean bad or good.** Use navy against grey, or Harvey balls (section 6). Negative numbers carry a minus sign, not a color.
-- **Set the palette and fonts in the deck's theme**, so anything added by hand in PowerPoint matches: dark 1 black, light 1 white, dark 2 navy, light 2 `#F2F2F2`, accents 1 to 6 cyan, navy, blue, deep blue, turquoise, `#CCCCCC`; hyperlink and followed hyperlink both navy, so links match the deck; heading font Georgia, body font Helvetica Neue.
+- **Set the palette and fonts in the deck's theme**, so anything added by hand in PowerPoint matches: dark 1 black, light 1 white, dark 2 navy, light 2 `#F2F2F2`, accents 1 to 6 cyan, navy, blue, deep blue, turquoise, `#CCCCCC`; hyperlink and followed hyperlink both navy, so links match the deck; heading font Georgia, body font Liberation Sans.
 
 ---
 
@@ -173,24 +177,24 @@ All positions are in inches, all sizes in points. "Rule" means a straight line.
 **Navy side panel.** A full-height navy rectangle from x = 9.55 (anywhere from 8.75 to 9.6 when the panel holds more or less) to the right edge of the slide, with no margin.
 
 - Inside it, text starts 0.4 right of the panel's edge and stops 0.4 short of the slide's edge (at x = 9.95, 2.98 wide, for a panel at 9.55).
-- The panel's header ("So what", or a short label) is Helvetica Neue Bold 14 pt white, anchored to the bottom of the title area (y 0.50 to 1.45), with a 0.5 pt rule in `#D9E2E8` at y = 1.52, level with the title rule.
+- The panel's header ("So what", or a short label) is Liberation Sans Bold 14 pt white, anchored to the bottom of the title area (y 0.50 to 1.45), with a 0.5 pt rule in `#D9E2E8` at y = 1.52, level with the title rule.
 - Below it, from `TOP`: big numbers in Georgia Bold 30 pt cyan, each with a 12 pt white description 0.55 below it, spaced 1.4 apart. Then a closing Georgia Bold 15 pt white sentence.
 - On these slides the tracker, title and title rule stop 0.3 to 0.45 short of the panel, the source line is 0.6 narrower than the title, and the page number turns `#D9E2E8`.
 - Use the panel for the slide's conclusion or the context that frames the exhibit. At most one panel per slide, and not on every slide.
 
-**Navy conclusion bar ("the ask").** A full-width navy rectangle at the bottom of the body (typically y = 5.92, height 0.8, ending at `BOT`), with white Helvetica Neue 14 pt text, the key phrase in bold, 0.2 inset on the left and right, centered vertically. Use it on the executive summary and the recommendations slide only.
+**Navy conclusion bar ("the ask").** A full-width navy rectangle at the bottom of the body (typically y = 5.92, height 0.8, ending at `BOT`), with white Liberation Sans 14 pt text, the key phrase in bold, 0.2 inset on the left and right, centered vertically. Use it on the executive summary and the recommendations slide only.
 
 **Big number.** Georgia Bold, 26 to 34 pt in a slide (30 by default; 44 to 48 on the cover), navy on white or cyan on navy. A short 12 to 15 pt description sits beside it or right under it. One idea per number; three at most on a slide.
 
 **Numbered column header.**
 
-- A navy disc 0.44 across with a white Helvetica Neue Bold 15 pt number, and a Georgia Bold 16 pt header 0.16 to its right, both centered on one line 0.62 high.
+- A navy disc 0.44 across with a white Liberation Sans Bold 15 pt number, and a Georgia Bold 16 pt header 0.16 to its right, both centered on one line 0.62 high.
 - A rule-grey 0.75 pt rule sits 0.10 below the line, and the column's content starts 0.24 below the line.
 - Lift the number by 4.5% of the disc's diameter (bottom inner margin), so it sits on the disc's optical center, and check it at zoom.
 
 **Step (numbered bubble with heading and description).**
 
-- A navy disc 0.46 across with the number in white Helvetica Neue Bold 15 pt, then 0.22 to its right a heading (13 pt bold) and a description (12 pt, grey `#595959`).
+- A navy disc 0.46 across with the number in white Liberation Sans Bold 15 pt, then 0.22 to its right a heading (13 pt bold) and a description (12 pt, grey `#595959`).
 - The heading and description are one block centered on the disc: the heading's box starts 0.296 above the disc's center and is 0.34 high; the description starts 0.054 below the center.
 - Steps sit at a fixed pitch of 1.12, joined by a rule-grey 1.25 pt vertical line running between the discs. Use one active step in cyan at most.
 
@@ -205,7 +209,7 @@ All positions are in inches, all sizes in points. "Rule" means a straight line.
 - Circles 0.26 across in text, 0.28 to 0.30 in tables (0.24 in dense tables), outlined 1.0 pt navy on white, filled navy in quarters (0, ¼, ½, ¾, full), clockwise from 12 o'clock.
 - Use them for ratings (strength of a threat, likelihood, impact) and explain them in the note: "full = high, half = medium, empty = low".
 
-**Discs in tables.** Navy discs 0.42 across with white Helvetica Neue Bold 14 pt numbers rank the rows. The top-ranked row's disc may be cyan; lower-ranked rows use mid grey `#8C8C8C`.
+**Discs in tables.** Navy discs 0.42 across with white Liberation Sans Bold 14 pt numbers rank the rows. The top-ranked row's disc may be cyan; lower-ranked rows use mid grey `#8C8C8C`.
 
 **Icons.**
 
@@ -260,7 +264,7 @@ Follow the chart skill (`.claude/skills/mckinsey-plot-style/SKILL.md`) and modul
 6. **Alt text:** every chart picture gets alt text saying what it shows, with its key numbers. That keeps the numbers with the slide.
 7. **Charts come from scripts that read results files,** never retyped. A changed number means rerunning the chart script and swapping the picture in place, keeping its position and width.
 8. **Charts are pictures,** so their data cannot be edited in PowerPoint. Ask the chart's owner, or rerun the script.
-9. **Draw final charts on a Mac** (section 3).
+9. **Draw slide charts in Liberation Sans on every machine.** The chart module uses Helvetica Neue on a Mac unless told otherwise, so set the font when you run a chart script for the deck: `MCK_SANS="Liberation Sans" uv run python -I <script>.py ...` (macOS and Git Bash on Windows). Windows machines without Helvetica Neue already fall back to the bundled Liberation Sans. Check a placed chart's text against the slide's text at zoom.
 
 ---
 
@@ -272,7 +276,7 @@ This project shows regression results, so tables appear on many slides. (Adaptat
 
 - **Header row:** bold, black, anchored to the bottom of its cell, with a black 1.0 pt rule under it.
 - **Body rows:** separated by rule-grey 0.5 pt rules, with a black 0.75 pt rule under the last row. No vertical lines, no outer box, no fills except a highlight.
-- **Alignment and margins:** labels left aligned, numbers right aligned, all in Helvetica Neue 12 pt. Cell margins 0.07 in left and right, 0.03 top and bottom. Rows about 0.30 to 0.36 high.
+- **Alignment and margins:** labels left aligned, numbers right aligned, all in Liberation Sans 12 pt. Cell margins 0.07 in left and right, 0.03 top and bottom. Rows about 0.30 to 0.36 high.
 - **The headline estimate's row** may be highlighted in pale cyan `#E1F4FD` (one per table) or bolded.
 - **Standard errors** go in parentheses next to the estimate, "0.190 (0.007)", or in a separate column, never on a second line squeezed into the cell. Confidence intervals in brackets: [−0.10, 0.04].
 - **Size:** at most about eight rows and five numeric columns on a content slide. The full table goes to the appendix and its file path to the speaker notes.
@@ -282,7 +286,7 @@ This project shows regression results, so tables appear on many slides. (Adaptat
 **Equations:**
 
 - Show the model only where the slide is about the method, as one line under a panel header such as **The model**.
-- Use PowerPoint's equation editor (Cambria Math, the math font PowerPoint renders on both Mac and Windows), 16 to 18 pt, black. This is the one place a font other than Georgia and Helvetica Neue appears.
+- Use PowerPoint's equation editor (Cambria Math, the math font PowerPoint renders on both Mac and Windows), 16 to 18 pt, black. This is the one place a font other than Georgia and Liberation Sans appears.
 - Define every symbol in plain 12 pt text right under it, and state the identifying assumption in one sentence.
 - No beige or grey boxes around equations.
 - Equations are typed by hand in PowerPoint. A script cannot easily create them, so redraw them after any rebuild.
@@ -295,7 +299,7 @@ Each of these was found and corrected on an earlier deck in this style:
 
 - **Too much white space.** Size every layout to fill the slide; stretch table rows so neighboring columns end at about the same height.
 - **Text too small,** including trackers, notes and references. Keep the type scale in section 3; references slides need large text too.
-- **Georgia with Arial looked wrong.** Use Georgia with Helvetica Neue.
+- **Georgia with Arial looked wrong.** Use Georgia with Liberation Sans.
 - **Numbers in discs sat low or off-center** next to their headers. Lift them as described (section 6) and check at zoom.
 - **Abbreviated criteria names** ("Recur.", "Exog."). Write them in full.
 - **Grey cards with a colored bar down one side** read as machine-made. Use a takeaway (thin rule and serif sentence) or a navy side panel.
@@ -341,18 +345,18 @@ Reviewers look at the PDF in the pull request.
 - A grouped shape built by a script must have its extents recalculated after its last child is added. A group saved at size zero shows in LibreOffice but disappears from PowerPoint's PDF export.
 - Set the file's author property to "Team Rocket", not a person's name.
 
-**Exporting the PDF** (on a Mac):
+**Exporting the PDF** (any member, on Windows or a Mac, once the fonts in section 3 are installed):
 
-- PowerPoint for Mac's PDF export has replaced Helvetica Neue with Arial before. Export with LibreOffice instead: `soffice --headless --norestore --convert-to pdf --outdir slides slides/steam_discounts_presentation.pptx`.
-- LibreOffice substitutes fonts it cannot find. First copy Georgia and Helvetica Neue into `~/Library/Application Support/LibreOffice/4/user/fonts/`, then export.
-- Confirm the PDF embeds only Georgia, Helvetica Neue and (for equations) Cambria Math: `uv run --no-project --with pymupdf python -c "import pymupdf; d = pymupdf.open('slides/steam_discounts_presentation.pdf'); print(sorted({f[3] for p in d for f in p.get_fonts()}))"`.
-- PowerPoint is the real renderer: judge final spacing in PowerPoint on a Mac and in the exported PDF.
+- Export from PowerPoint (File → Export, or Save As → PDF) to `slides/steam_discounts_presentation.pdf`.
+- Confirm the PDF embeds only Georgia, Liberation Sans and (for equations) Cambria Math: `uv run --no-project --with pymupdf python -c "import pymupdf; d = pymupdf.open('slides/steam_discounts_presentation.pdf'); print(sorted({f[3] for p in d for f in p.get_fonts()}))"`. Names may carry a six-letter prefix such as `ABCDEF+`; that is normal.
+- If the check lists Arial or any other substitute, export with LibreOffice instead: `soffice --headless --norestore --convert-to pdf --outdir slides slides/steam_discounts_presentation.pptx` (on Windows the program is `C:\Program Files\LibreOffice\program\soffice.exe`). LibreOffice uses installed fonts; if it still substitutes on a Mac, copy the font files into `~/Library/Application Support/LibreOffice/4/user/fonts/` and export again.
+- PowerPoint is the real renderer: judge final spacing in PowerPoint and in the exported PDF.
 
 ---
 
 ## 13. Checks before a deck is shared
 
-Run these as separate passes, and run them again after every fix, because fixes break things.
+Run these as separate passes. Fixes break things, so after each round of fixes rerun the automated checks (pass 1) and look again at every slide you changed (pass 2). Run all six passes in full on the version that goes to the instructor. With the time we have, a slide that meets section 1 and the page frame and is within a few hundredths of an inch elsewhere is done; do not spend a round of checks on a measurement no reader would notice.
 
 1. **Automated checks** on the exported PDF (a script can flag these; look at each flag before dismissing it):
    - any text within 20 pt of the left or right edge, or 8 pt of the bottom;
@@ -364,7 +368,7 @@ Run these as separate passes, and run them again after every fix, because fixes 
    - a single word alone on the last line of a paragraph or title;
    - anything past the margins, and large empty areas;
    - discs and numbers misaligned, and charts not reaching `BOT`;
-   - more than one accent color, and any font other than Georgia and Helvetica Neue (Cambria Math only in equations);
+   - more than one accent color, and any font other than Georgia and Liberation Sans (Cambria Math only in equations);
    - "nan", "None" or an empty cell where a number should be (a script once printed "nan" in a table);
    - a shadow on any line or shape (new connectors pick up the theme's shadow unless their style is removed);
    - a hyperlink split across two lines, or a full stop left alone after one.

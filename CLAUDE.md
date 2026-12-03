@@ -54,6 +54,7 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 
 - Read `slides/SLIDE_DESIGN.md` before you make or change any slide. It sets the page, type, colors, layouts, chart placement, how the team shares the deck, and the checks to run before a deck is shared.
 - Only one person edits the `.pptx` at a time (it is binary and cannot be merged); commit it with its exported PDF so reviewers can see the change.
+- Slides use Georgia and Liberation Sans. Install Liberation Sans from `submission/style/fonts/` before editing the deck, and draw slide charts with `MCK_SANS="Liberation Sans"` so they match (guide, sections 3 and 8).
 
 ### Git, branches and pull requests
 
