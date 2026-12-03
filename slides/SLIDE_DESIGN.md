@@ -264,7 +264,8 @@ Follow the chart skill (`.claude/skills/mckinsey-plot-style/SKILL.md`) and modul
 6. **Alt text:** every chart picture gets alt text saying what it shows, with its key numbers. That keeps the numbers with the slide.
 7. **Charts come from scripts that read results files,** never retyped. A changed number means rerunning the chart script and swapping the picture in place, keeping its position and width.
 8. **Charts are pictures,** so their data cannot be edited in PowerPoint. Ask the chart's owner, or rerun the script.
-9. **Draw slide charts in Liberation Sans on every machine.** The chart module uses Helvetica Neue on a Mac unless told otherwise, so set the font when you run a chart script for the deck: `MCK_SANS="Liberation Sans" uv run python -I <script>.py ...` (macOS and Git Bash on Windows). Windows machines without Helvetica Neue already fall back to the bundled Liberation Sans. Check a placed chart's text against the slide's text at zoom.
+9. **Show what a fitted line means.** A chart with a fitted line or slope shows the coefficient and its standard error in units the reader understands, on the chart or in its note (the course's graphics lecture). A binned scatter hides outliers and bunching, so its note says the points are bin means and how many observations each holds.
+10. **Draw slide charts in Liberation Sans on every machine.** The chart module uses Helvetica Neue on a Mac unless told otherwise, so set the font when you run a chart script for the deck: `MCK_SANS="Liberation Sans" uv run python -I <script>.py ...` (macOS and Git Bash on Windows). Windows machines without Helvetica Neue already fall back to the bundled Liberation Sans. Check a placed chart's text against the slide's text at zoom.
 
 ---
 

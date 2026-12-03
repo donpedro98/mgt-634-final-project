@@ -53,6 +53,13 @@ Rerun the payoff (Model 2) with fixed-effects Poisson (`uv sync --group ppml` in
 
 Combine the elasticity (gain now), discount fatigue (−3 pp per 10 points of previous depth), the gain from longer gaps, and the pre-discount dip into a revenue function, and solve for depth and spacing under Steam's rules: discounts of 10% to 90%, at least 28 days between discounts (30 in our data from 2023), at most 14 days per custom discount, seasonal sales exempt. Bootstrap from the standard errors for a range. Runs from the shipped results. Precedent: Li, Huang and Sinha (2020) optimize promotion schedules for paid apps and find shorter, more frequent promotions raise lifetime revenue by about 10%.
 
+Points from the Session 21 lecture on price optimization to build in:
+
+- **The elasticity moves with the price.** Under logit demand, a deeper discount changes shares and so the elasticity. Re-evaluate it at each candidate price and iterate (price → shares → elasticity → price) until the optimum settles, rather than holding −3.65 fixed. Report the number of steps and check the curvature around the optimum.
+- **Sales a discount takes from the publisher's own other games** count against it. The nested logit finds no stealing within a genre (λ ≈ 0), which supports optimizing each game on its own. State that as an assumption on the slide, since a publisher's games could still compete across genres.
+- **Today against tomorrow.** The lecture's point is that the profit-optimal price today can cost growth later. Discount fatigue and the four-month payoff are our measures of that cost, so show the revenue given up at each step away from the short-run optimum, not only the optimum itself.
+- **For Valve, a platform-wide sale is not one game's discount.** Buyers trade between games when every price falls, so a platform elasticity overstates what one game gains (the lecture's Expedia example). Keep game-level and platform-level recommendations separate (inference for our setting).
+
 ### 4. Optional: synthetic control for the 2022 rule change (course: session 14)
 
 The DiD fails its pre-trend test. Build a synthetic version of the 154 constrained games from the 1,308 others on the pre-period path, with placebo tests, as in session 14's `sc_newhaven.py`.

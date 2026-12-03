@@ -76,6 +76,15 @@ Rules to keep in mind:
 
 The course expects us to use AI tools. `CLAUDE.md` holds the rules for any AI coding assistant working in this repository (Claude Code reads it automatically; with other tools, tell the assistant to read it first). It covers uv, the data rules, how to verify the shipped numbers, how to rerun the study from raw data, the reference numbers to compare against, and the branch and pull request rules. When the team agrees a new rule, add it to the "Team rules" section of `CLAUDE.md` through a pull request.
 
+**Working with the assistant.** These habits come from the course's Session 9 guide to reproducible analysis with an AI agent:
+
+- **Give it the question and the context:** what you are trying to answer, and which files describe the data (`submission/README.md`, `submission/docs/DECISIONS.md`). It can't infer how the data were collected from the numbers alone.
+- **Ask it to report before it fixes:** "List every problem you find and how many rows each touches; don't change anything yet." You make the judgment calls; if you don't, it makes them for you, often without saying so.
+- **One change at a time:** change, run, look at the numbers, then the next change.
+- **Ask for a plan before a large change, and read it.** Afterwards, ask what it did: "Which rows did that remove, and why?"
+- **Start a fresh session when the task changes** or the conversation gets long. The project's state lives in files, so nothing is lost.
+- **Use a separate agent for an independent check:** a review of a script against `DECISIONS.md`, or a replication that follows the README with no other information. Read its report critically; agents state mistakes as confidently as findings.
+
 To check every headline number yourself (about 30 minutes, no downloads, any laptop), open Claude Code in the repository and ask it to follow "Verifying the shipped results" in `CLAUDE.md`. A full rerun from raw data takes about 8–10 hours plus about 8 GB of disk, and the 2019–2026 part needs your own IsThereAnyDeal API key. Some estimation steps were given 32–64 GB of memory when the team first ran them, so they may not fit on a laptop.
 
 ## What to open first
