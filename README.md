@@ -103,7 +103,7 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 ## Before 10 Dec: open items for the team
 
 - **Review the decisions.** Everything decided after Checkpoint G is provisional (logged in `submission/docs/DECISIONS.md`); record any change as a new dated entry.
-- **Literature slide:** Kevin asked for related papers using Steam or similar data. Not done yet.
+- **Literature slide:** Kevin asked for related papers using Steam or similar data. The search is done: `reports/steam_discounts_related_literature.pdf` (15 papers, with a suggested three-line related-work text for the slide; table version in `reports/LITERATURE.md`). Still to do: a Google Scholar check of the citations, reading the two "found, not yet read" papers, and writing the slide.
 - **Edit the deck together** and assign presenters. Every member must be ready to answer questions on any model.
 - **Poisson (PPML) robustness:** not run yet. `uv sync --group ppml` installs `pyfixest`, which it needs. It's optional.
 - **The full report** still says "[team names]" on its title line.
