@@ -28,6 +28,7 @@ import pandas as pd
 from linearmodels.panel import PanelOLS
 
 MIN_PRICE_DAYS = 20
+PROMPT_MONTH = "2019-11"                         # Steam added its review prompt at the end of Oct 2019 (U1.3)
 GRID = np.round(np.arange(0.10, 3.0001, 0.01), 2)
 GARG_TELANG_B = float(np.log(150) / np.log(200))   # rank 1 sells 150x rank 200 (apps), as a prior only
 
@@ -171,6 +172,17 @@ def main():
     R["check_discount_share"] = fe_fit(s, "y_rev", ["mean_ln_rank", "share_days_disc"])
     R["check_aggregation_grid"] = grid_b(s, dr_s)
     R["check_price"] = fe_fit(s, "ln_q", ["mean_ln_rank", "ln_p"])
+    R["check_review_prompt"] = {}                                  # U1.3: Steam's review prompt, late Oct 2019
+    for name, keep in (("before_2019_11", s.month < PROMPT_MONTH), ("from_2019_11", s.month >= PROMPT_MONTH)):
+        sub = s[keep]
+        if sub.appid.nunique() >= 10 and sub.month.nunique() >= 2:
+            sub = sub.reset_index(drop=True)
+            lnx = grid_ln_x(sub, dr_s.merge(sub[["appid", "month"]], on=["appid", "month"], how="inner"))
+            b_sub, edge, _ = grid_fit(sub.y_rev.to_numpy(float), sub.appid.astype(str).to_numpy(), sub.month.to_numpy(), lnx)
+            R["check_review_prompt"][name] = {"b_hat": b_sub, "at_grid_edge": edge, "game_months": int(len(sub)),
+                                              "games": int(sub.appid.nunique())}
+        else:
+            R["check_review_prompt"][name] = {"skipped": "fewer than 10 games or 2 months"}
     R["prior_garg_telang_b"] = GARG_TELANG_B
 
     R["headline"] = {"spec": "check_aggregation_grid (DECISIONS.md U1.2)", "b": R["check_aggregation_grid"]["b_hat"],

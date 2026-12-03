@@ -732,3 +732,11 @@ Danny accepted Claude's recommendations. Teammates: record any change as a new d
 - **Changes.**
   1. **Headline b = the grid specification**, which sums revenue over the month's days before taking logs, as the model implies. The main specification averages log ranks and overstated b by about 4% in the simulation. It stays as a reported check. The grid estimate gets a game-clustered bootstrap (200 draws, seed 634) for its standard error.
   2. **The price test is dropped as a test.** With prices that vary within the month, δ differs from −1 even when the model is exactly right (−1.61 in the simulation), so it cannot reject anything. It is still reported, as a description only.
+
+### U1.3 Added check: Steam's review prompt (2 Dec 2026, before any real estimate)
+- **Why.** Danny's literature review (PR #2) flags that Steam began prompting players to review at the end of October 2019, and industry surveys report sales per review falling from 57 (2019 launches) to 41 (2020 launches). The prompt raised reviews more for older games still being played, so the reviews-per-sale ratio may shift differently by game in the middle of our 2019-05 to 2020-07 calibration window, which month fixed effects do not absorb.
+- **Check.** Re-estimate the headline (grid) b separately on months before November 2019 and from November 2019 on, without the bootstrap. Similar values support pooling; a large gap is reported and the post-prompt estimate is preferred for applying b to 2019–2026.
+
+### U1.4 Panel for the calibration without player counts (2 Dec 2026)
+- **Why.** Mendeley served its player-count files (about 1.6 GB) at about 50 KB/s, hours of download, and `02_build_panels.py` cannot run without them. The calibration needs only prices and monthly reviews.
+- **What.** `src/25a_game_month_lean.py` imports `02_build_panels.py` and uses its own price, metadata and review loaders, its sample rule and its game-month aggregation, skipping only the player counts. It writes `output/panels_lean/game_month.parquet` and compares sample games, game-month rows, the discounted share of game-days, games with reviews and zero-review game-months with the shipped `results/panels_v2/build_report.json`. Any mismatch is reported before the calibration is run.
