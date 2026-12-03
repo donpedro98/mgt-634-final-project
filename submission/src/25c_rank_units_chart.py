@@ -64,8 +64,10 @@ def main():
     for s in ("left", "right", "top"):
         ax.spines[s].set_visible(False)
 
+    imp = R["implied"]                               # in-sample ranks only (DECISIONS.md U1.6)
     mck.callout(ax, (np.log(4), (lo + hi) / 2), "%.2f" % b, unit="revenue elasticity of rank",
-                sub="rank 10 earns %.1f× rank 50" % (5 ** b))
+                sub="rank %d earns %.1f× rank %d" % (round(imp["rank_p10"]), imp["revenue_rank_p10_over_rank_p90"],
+                                                     round(imp["rank_p90"])))
     fig.text(0.055, 0.045,
              "1. Revenue proxy = Steam reviews in the month × average price paid, after removing game and month effects; "
              "slope b = %.2f (bootstrap SE %.2f) from revenue proportional to rank^(−b).\n"

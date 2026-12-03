@@ -1,5 +1,5 @@
 {
- "run_started": "2026-12-02 20:17:54",
+ "run_started": "2026-12-02 21:20:19",
  "settings": {
   "panels": "output/panels_lean_v2",
   "topsellers": "output/itad_lean/topsellers_2019_2026.parquet",
@@ -24,6 +24,13 @@
   1,
   100
  ],
+ "sample_game_month_rank": {
+  "p10": 11.376637710356684,
+  "p50": 34.815898787916474,
+  "p90": 68.83237824047575,
+  "min": 3.055922181004744,
+  "max": 90.10002087925338
+ },
  "ln_rank_centre": 3.402883894141871,
  "main": {
   "coef": {
@@ -33,7 +40,7 @@
    "mean_ln_rank": 0.055701562488118084
   },
   "nobs": 401,
-  "r2_within": 0.025969417519530524,
+  "r2_two_way": 0.2924519157065928,
   "b_hat": 0.4302663980750035,
   "b_se": 0.055701562488118084
  },
@@ -47,7 +54,7 @@
    "ln_rank_c2": 0.03414906241988028
   },
   "nobs": 401,
-  "r2_within": 0.033498725078291325
+  "r2_two_way": 0.3192652415170637
  },
  "check_discount_share": {
   "coef": {
@@ -59,7 +66,7 @@
    "share_days_disc": 0.14373273996969402
   },
   "nobs": 401,
-  "r2_within": -0.05957110177268499
+  "r2_two_way": 0.34896874631038033
  },
  "check_aggregation_grid": {
   "b_hat": 0.39,
@@ -90,7 +97,7 @@
    "ln_p": 0.18969157688954694
   },
   "nobs": 401,
-  "r2_within": 0.05233403208670362,
+  "r2_two_way": 0.43154693509804765,
   "note": "descriptive only (U1.2): delta differs from -1 under within-month price variation"
  },
  "check_review_prompt": {
@@ -128,6 +135,12 @@
    "games": 46
   }
  },
+ "check_discount_share_grid_posthoc": {
+  "note": "added after review (DECISIONS.md U1.6)",
+  "b_hat": 0.46,
+  "at_grid_edge": false,
+  "game_months": 401
+ },
  "prior_garg_telang_b": 0.945703125624728,
  "headline": {
   "spec": "check_aggregation_grid (DECISIONS.md U1.2)",
@@ -135,8 +148,10 @@
   "b_se_bootstrap": 0.042659808912868004
  },
  "implied": {
-  "revenue_rank1_over_rank100": 6.025595860743578,
-  "revenue_rank10_over_rank50": 1.8732610439409332,
-  "pct_revenue_change_per_1pct_better_rank": 0.39
+  "rank_p10": 11.376637710356684,
+  "rank_p90": 68.83237824047575,
+  "revenue_rank_p10_over_rank_p90": 2.0178726330070837,
+  "pct_revenue_change_per_1pct_better_rank": 0.39,
+  "note": "between the 10th and 90th percentiles of game-month geometric mean rank in the sample"
  }
 }

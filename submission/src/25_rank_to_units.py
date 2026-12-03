@@ -73,6 +73,9 @@ def build_sample(gm, ts, R):
     R["sample_games"] = int(s.appid.nunique())
     R["sample_months"] = int(s.month.nunique())
     R["sample_rank_range"] = [int(s.min_rank.min()), int(s.max_rank.max())]
+    gmr = np.exp(s.mean_ln_rank)                     # a game-month's geometric mean daily rank (U1.6)
+    R["sample_game_month_rank"] = {"p10": float(gmr.quantile(0.10)), "p50": float(gmr.quantile(0.50)),
+                                   "p90": float(gmr.quantile(0.90)), "min": float(gmr.min()), "max": float(gmr.max())}
 
     # the day-level ranks of the sample, for the aggregated (grid) specification
     keep = s[["appid", "month"]]
@@ -91,7 +94,7 @@ def fe_fit(s, y, xs):
     d = s.set_index(["appid", pd.to_datetime(s.month)])
     r = PanelOLS(d[y], d[xs], entity_effects=True, time_effects=True).fit(cov_type="clustered", cluster_entity=True)
     return {"coef": {x: float(r.params[x]) for x in xs}, "se": {x: float(r.std_errors[x]) for x in xs},
-            "nobs": int(r.nobs), "r2_within": float(r.rsquared_within)}
+            "nobs": int(r.nobs), "r2_two_way": float(r.rsquared)}   # R2 net of game and month effects (U1.6)
 
 
 def grid_ln_x(s, dr_s):
@@ -105,11 +108,11 @@ def grid_ln_x(s, dr_s):
     return np.column_stack(cols)
 
 
-def grid_fit(y, game, month, lnx):
-    """b minimising the SSR of y - ln X_b after removing game and month fixed effects."""
+def grid_fit(y, game, month, lnx, extra=None):
+    """b minimising the SSR of y - ln X_b after removing game and month fixed effects (and any extra controls)."""
     g = pd.get_dummies(pd.Series(game)).to_numpy(float)
     m = pd.get_dummies(pd.Series(month), drop_first=True).to_numpy(float)
-    Q, _ = np.linalg.qr(np.hstack([g, m]))
+    Q, _ = np.linalg.qr(np.hstack([g, m] + ([] if extra is None else [np.asarray(extra, float).reshape(len(y), -1)])))
     V = y[:, None] - lnx
     ssr = ((V - Q @ (Q.T @ V)) ** 2).sum(axis=0)
     i = int(ssr.argmin())
@@ -207,14 +210,24 @@ def main():
         b_sub, edge, _ = grid_fit(sub.y_rev.to_numpy(float), sub.appid.astype(str).to_numpy(), sub.month.to_numpy(), lnx)
         R["check_review_lag_posthoc"][name] = {"b_hat": b_sub, "at_grid_edge": edge, "game_months": int(len(sub)),
                                                "games": int(sub.appid.nunique())}
+    # U1.6, ADDED AFTER REVIEW: the discount-share control in the headline (grid) estimator, so it can be compared
+    # with the headline directly (check_discount_share above uses the main specification).
+    t = s.reset_index(drop=True)
+    b_ds, edge_ds, _ = grid_fit(t.y_rev.to_numpy(float), t.appid.astype(str).to_numpy(), t.month.to_numpy(),
+                                grid_ln_x(t, dr_s), extra=t.share_days_disc.to_numpy(float))
+    R["check_discount_share_grid_posthoc"] = {"note": "added after review (DECISIONS.md U1.6)", "b_hat": b_ds,
+                                              "at_grid_edge": edge_ds, "game_months": int(len(t))}
     R["prior_garg_telang_b"] = GARG_TELANG_B
 
     R["headline"] = {"spec": "check_aggregation_grid (DECISIONS.md U1.2)", "b": R["check_aggregation_grid"]["b_hat"],
                      "b_se_bootstrap": R["check_aggregation_grid"]["bootstrap"]["se"]}
     R["check_price"]["note"] = "descriptive only (U1.2): delta differs from -1 under within-month price variation"
     b = R["headline"]["b"]
-    R["implied"] = {"revenue_rank1_over_rank100": float(100 ** b), "revenue_rank10_over_rank50": float(5 ** b),
-                    "pct_revenue_change_per_1pct_better_rank": float(b)}
+    q = R["sample_game_month_rank"]                  # in-sample only (U1.6): the curvature check rejects a straight
+    R["implied"] = {"rank_p10": q["p10"], "rank_p90": q["p90"],   # line, so ratios beyond these ranks extrapolate
+                    "revenue_rank_p10_over_rank_p90": float((q["p90"] / q["p10"]) ** b),
+                    "pct_revenue_change_per_1pct_better_rank": float(b),
+                    "note": "between the 10th and 90th percentiles of game-month geometric mean rank in the sample"}
 
     os.makedirs(a.out, exist_ok=True)
     binned(s).to_csv(targets[1], index=False)
