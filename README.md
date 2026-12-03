@@ -4,7 +4,7 @@ MGT 634 Empirical Strategy with AI, Yale SOM, Fall 2026. Team Rocket: Megan Ball
 
 This repository is the team's shared workspace. It starts from the package of 29 Nov 2026, whose results were computed on 20 Nov 2026. Treat it as a baseline: the analysis can change if we find better approaches.
 
-Final materials are due before class on **Thu 10 Dec**. Presentations are on 10 and 15 Dec, about 15 minutes each, and every member presents.
+Final materials are due before class on **Thu 10 Dec**. Presentations are on 10 and 15 Dec: 20 minutes per group, including 5 minutes of Q&A (the syllabus), and every member presents.
 
 ## Setup (do this once, before you work on the project)
 
