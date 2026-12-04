@@ -95,6 +95,63 @@
     "R": 1.32497797873319
    }
   },
+  "fatigue_depth_scale": [
+   {
+    "tier": "pooled",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 43,
+    "L": 14,
+    "G": 34,
+    "R": 1.32497797873319
+   },
+   {
+    "tier": "pooled",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 49,
+    "L": 14,
+    "G": 43,
+    "R": 1.2965083880215538
+   },
+   {
+    "tier": "pooled",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 55,
+    "L": 14,
+    "G": 50,
+    "R": 1.2829718695795027
+   },
+   {
+    "tier": "pooled",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 58,
+    "L": 14,
+    "G": 53,
+    "R": 1.2822912040570684
+   },
+   {
+    "tier": "pooled",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 67,
+    "L": 14,
+    "G": 53,
+    "R": 1.304286812892982
+   }
+  ],
   "bootstrap": {
    "depth": {
     "p2_5": 39.0,
@@ -222,6 +279,63 @@
     "R": 1.0932475666511652
    }
   },
+  "fatigue_depth_scale": [
+   {
+    "tier": "tier_lt10",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 36,
+    "L": 14,
+    "G": 54,
+    "R": 1.0932475666511652
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 40,
+    "L": 14,
+    "G": 70,
+    "R": 1.078984455409814
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 45,
+    "L": 14,
+    "G": 88,
+    "R": 1.0689878546597107
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 47,
+    "L": 14,
+    "G": 94,
+    "R": 1.066545002334277
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 56,
+    "L": 14,
+    "G": 113,
+    "R": 1.0606663944082853
+   }
+  ],
   "bootstrap": {
    "depth": {
     "p2_5": 32.0,
@@ -349,6 +463,63 @@
     "R": 2.414136414021116
    }
   },
+  "fatigue_depth_scale": [
+   {
+    "tier": "tier_10to20",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 58,
+    "L": 14,
+    "G": 35,
+    "R": 2.414136414021116
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 65,
+    "L": 14,
+    "G": 40,
+    "R": 2.464887783447341
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 72,
+    "L": 14,
+    "G": 42,
+    "R": 2.6004593521017516
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 73,
+    "L": 14,
+    "G": 41,
+    "R": 2.6675301735971537
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 79,
+    "L": 14,
+    "G": 31,
+    "R": 3.1313556707744605
+   }
+  ],
   "bootstrap": {
    "depth": {
     "p2_5": 51.0,
@@ -476,6 +647,63 @@
     "R": 1.3562300072777658
    }
   },
+  "fatigue_depth_scale": [
+   {
+    "tier": "tier_ge20",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 43,
+    "L": 14,
+    "G": 31,
+    "R": 1.3562300072777658
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 50,
+    "L": 14,
+    "G": 43,
+    "R": 1.3270816935693788
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 56,
+    "L": 14,
+    "G": 46,
+    "R": 1.314922438070264
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 59,
+    "L": 14,
+    "G": 51,
+    "R": 1.3148415724053493
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 68,
+    "L": 14,
+    "G": 51,
+    "R": 1.343795056858179
+   }
+  ],
   "bootstrap": {
    "depth": {
     "p2_5": 39.0,

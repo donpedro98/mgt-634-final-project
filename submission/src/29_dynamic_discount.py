@@ -25,7 +25,8 @@ Constraints (Steamworks discount rules): 10 <= depth <= 90 pts, 1 <= L <= 14 day
 (depth step 1 pt, L step 1 day, G 30-365 days step 1). Bootstrap: 1,000 draws (seed 634) of every coefficient from
 independent normals with its shipped standard error (covariances are not shipped); each draw is re-optimized.
 
-Outputs (aggregates only) in --out: results.json, scenarios.csv, path_depth.csv, path_gap.csv, bootstrap_draws.csv.
+Outputs (aggregates only) in --out: results.json, scenarios.csv, path_depth.csv, path_gap.csv, bootstrap_draws.csv,
+fatigue_depth_scale.csv (optimum with the depth-fatigue coefficient scaled; added after review, D3.4).
 
 Example:
   uv run python -I 29_dynamic_discount.py --moments output/discount_moments/moments.json --out output/dynamic_discount
@@ -158,10 +159,17 @@ def main():
     if os.path.exists(A.out):
         sys.exit("refusing to overwrite %s" % A.out)
     a, sat, rk, pay, M = load_inputs(A.results, A.moments, A.fatigue_spec)
+    sat_all = pd.read_csv(os.path.join(A.results, "saturation_v2", "saturation_results.csv"))
     obs = M["observed_custom_policy_from_2022-03-28"]
     obs_L, obs_G = obs["duration_days"]["median"], obs["days_since_prev_spell_end"]["median"]
 
-    out, rows, path_d, path_g = {}, [], [], []
+    out, rows, path_d, path_g, fat_rows = {}, [], [], [], []
+    # Model 6's clean-baseline review spec as a share of its lift: d ln-lift per pt times e^m / (e^m - 1), m = mean
+    # ln-lift (a log lift of m is a level lift of e^m - 1), relative to the weekly spec's share of the lift per pt.
+    rc = sat_all.loc[sat_all.spec.str.startswith("pre3_clean")].iloc[0]
+    pub = sat.loc[A.fatigue_spec]
+    review_share = -rc.b_prev_depth * np.exp(rc.mean_outcome) / (np.exp(rc.mean_outcome) - 1)
+    review_scale = float(review_share / (-pub.b_prev_depth / M["fatigue_sample_means"][A.fatigue_spec]["mean_top100_lift"]))
     for tier in TIER_ORDER:
         p = params(a, sat, rk, pay, M, tier, A.fatigue_spec)
         best, R = optimize(p)
@@ -206,6 +214,15 @@ def main():
         sens["min_gap_28"] = optimize(p, Gs=np.arange(28, 366))[0]
         sens["max_depth_95"] = optimize(p, depths=np.arange(10, 96))[0]
         res["sensitivity"] = sens
+        # depth-fatigue term scaled, everything else as shipped (added after review of PR #24, D3.4)
+        fs = []
+        for lab, sc in [("as_shipped", 1.0), ("x0.75", 0.75), ("x0.5", 0.5),
+                        ("review_clean_spec", review_scale), ("zero", 0.0)]:
+            b = optimize(params(a, sat, rk, pay, M, tier, A.fatigue_spec, b_dep=sc * p["b_dep"]))[0]
+            fs.append(dict(tier=tier, label=lab, scale=float(sc), b_prev_depth=float(sc * p["b_dep"]),
+                           lift_share_per_pt=float(-sc * p["b_dep"] / p["lift"]), **b))
+        res["fatigue_depth_scale"] = fs
+        fat_rows += fs
         out[tier] = res
         rows.append(dict(tier=tier, scenario="main", **best))
         rows += [dict(tier=tier, scenario=n, **v) for n, v in sens.items()]
@@ -238,6 +255,9 @@ def main():
     pd.DataFrame(path_d).to_csv(os.path.join(A.out, "path_depth.csv"), index=False)
     pd.DataFrame(path_g).to_csv(os.path.join(A.out, "path_gap.csv"), index=False)
     bd.to_csv(os.path.join(A.out, "bootstrap_draws.csv"), index=False)
+    pd.DataFrame(fat_rows).to_csv(os.path.join(A.out, "fatigue_depth_scale.csv"), index=False)
+    out_fs = pd.DataFrame(fat_rows)
+    print(out_fs.to_string(index=False))
     for tier in TIER_ORDER:
         print(tier, json.dumps(out[tier]["bootstrap"]))
 

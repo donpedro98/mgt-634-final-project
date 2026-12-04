@@ -1,6 +1,6 @@
 """Analysis 3 chart (DECISIONS.md D3): revenue against discount depth, static and dynamic, team style.
 
-Reads only <in>/results.json and <in>/path_depth.csv from 29_dynamic_discount.py. For one price tier, at the optimal
+Reads only <in>/results.json, <in>/path_depth.csv and <in>/fatigue_depth_scale.csv from 29_dynamic_discount.py. For one price tier, at the optimal
 length and gap, draws
   - dynamic: R(d) with fatigue, decay within the discount and the pre-discount dip (path_depth.R_dynamic);
   - static: the same cycle with none of them, (L * r(d) + G) / (L + G), r = revenue per discount day
@@ -43,10 +43,13 @@ def main():
     x = p.depth.to_numpy()
     d_dyn, d_sta, d_obs = S["optimum"]["depth"], S["static_optimum_depth"], S["observed_policy"]["depth"]
     B = S["bootstrap"]["depth"]
+    fz = pd.read_csv(os.path.join(a.inp, "fatigue_depth_scale.csv")).set_index(["tier", "label"])
+    f_lo = int(fz.loc[(a.tier, "as_shipped"), "depth"])
+    f_hi = int(fz.loc[(a.tier, "review_clean_spec"), "depth"])
 
     mck.apply()
     fig, ax = plt.subplots(figsize=(7.28, 4.6))
-    fig.subplots_adjust(left=0.085, right=0.96, top=0.78, bottom=0.17)
+    fig.subplots_adjust(left=0.085, right=0.96, top=0.78, bottom=0.20)
     mck.title(fig, "Revenue by discount depth,", "%% above never discounting (%d days on sale, then %d days off)" % (L, G),
               footnote=1)
     mck.legend_row(fig, ["With fatigue, decay and pre-discount dip (dynamic)", "Each discount on its own (static)"],
@@ -68,16 +71,18 @@ def main():
     mck.marker(ax, d_sta, ys)
     gain = 100 * (S["optimum"]["R"] / S["R_static_depth_at_opt_L_G"] - 1)
     mck.callout(ax, (d_dyn, yd + 0.20 * (hi - lo)), "%d%%" % d_dyn, "dynamic optimum",
-                "%.0f–%.0f%% in 95%% of draws" % (B["p2_5"], B["p97_5"]))
-    mck.callout(ax, (d_sta, ys + 0.20 * (hi - lo)), "%d%%" % d_sta, "static optimum",
+                "%d–%d%% across fatigue estimates²" % (f_lo, f_hi))
+    mck.callout(ax, (d_sta - 9, ys - 0.24 * (hi - lo)), "%d%%" % d_sta, "static optimum",
                 "= observed median" if d_obs == d_sta else "observed median %d%%" % d_obs)
     mck.note(ax, ((d_dyn + d_sta) / 2, lo + 0.06 * (hi - lo)), "+%.0f%% revenue at %d%% vs %d%%" % (gain, d_dyn, d_sta),
              ha="center")
     fig.text(0.055, 0.035,
              "1. Steady cycle of custom discounts under Steam's rules (1–14 days, 30 days between discounts; seasonal sales left out). "
              "Gain now: logit with Model 3's α = %.3f per \\$ at list \\$%.2f.\n"
-             "Fatigue and gap effects: Model 6 (publisher-timed); decay: Model 1; dip: Model 2. Range: 95%% of 1,000 bootstrap draws of the "
-             "dynamic optimum. Prices from IsThereAnyDeal (isthereanydeal.com)." % (S["alpha"], S["list_price"]),
+             "Fatigue and gap effects: Model 6 (publisher-timed); decay: Model 1; dip: Model 2. 95%% of 1,000 bootstrap draws put the "
+             "dynamic optimum: %.0f–%.0f%%.\n"
+             "2. Low end: Model 6's top-100 fatigue term as estimated; high end: scaled to the clean-baseline review spec (DECISIONS D3.4). "
+             "Prices from IsThereAnyDeal (isthereanydeal.com)." % (S["alpha"], S["list_price"], B["p2_5"], B["p97_5"]),
              fontsize=6.5, color=mck.TICK_TEXT, ha="left", va="bottom")
     mck.save(fig, out)
     print("wrote %s.pdf" % out)
