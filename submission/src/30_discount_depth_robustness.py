@@ -1,4 +1,5 @@
-"""Step O (DECISIONS.md O1, issue #15): the revenue-maximizing custom-discount policy for one game under Steam's rules.
+"""Step O (DECISIONS.md O1, issue #15): robustness check for analysis 3 (D3, 29_dynamic_discount.py) on the best
+custom-discount depth for one game under Steam's rules.
 
 A policy is a depth d (10-95%), a length L (1-14 days) and a gap g from the end of one discount to the start of the
 next (30 days or more; Valve's discounts page, checked 3 Dec 2026). Steam's seasonal sales are held fixed. Revenue
@@ -30,7 +31,7 @@ sensitivity only, because it was measured on discounts at least about 115 days a
 Outputs (refuses to overwrite): <out>/results.json, scenarios.csv, iteration.csv, bootstrap.csv, depth_paths.csv
 
 Usage (from submission/src/):
-  uv run python -I 29_discount_optimization.py --data ../data --out output/discount_opt
+  uv run python -I 30_discount_depth_robustness.py --data ../data --out output/discount_opt
 """
 import argparse
 import importlib.util

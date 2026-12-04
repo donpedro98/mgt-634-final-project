@@ -1,11 +1,11 @@
-"""Step O: chart for 29_discount_optimization.py, in the team's chart style.
+"""Step O: chart for 30_discount_depth_robustness.py, in the team's chart style.
 
 Reads only <in>/depth_paths.csv and <in>/results.json. Draws the headline (logit, no fatigue, 7-day sale every
 31 days): the change in a year's revenue against never discounting, by depth, for both elasticities, with each best
 depth marked and the typical 67% shown. Writes <in>/fig_discount_depth.{pdf,svg,png}; refuses to overwrite.
 
 Usage (from submission/src/; MCK_SANS matches the slides):
-  MCK_SANS="Liberation Sans" uv run python -I 29b_discount_opt_chart.py --in output/discount_opt
+  MCK_SANS="Liberation Sans" uv run python -I 30b_discount_depth_chart.py --in output/discount_opt
 """
 import argparse
 import json

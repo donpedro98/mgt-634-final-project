@@ -1,4 +1,4 @@
-"""Step O (DECISIONS.md O1.5): known-answer checks of 29_discount_optimization.py's model and solver. No data needed.
+"""Step O (DECISIONS.md O1.5): known-answer checks of 30_discount_depth_robustness.py's model and solver. No data needed.
 
 1. Closed form. With the sale covering the whole month (L = 30) and no fatigue, the logit model's revenue is
    30 (1 - d) exp(|e| d / rbar), maximized at d* = 1 - rbar / |e|. The grid and the Session 21 iteration must find it.
@@ -9,7 +9,7 @@
 Exits non-zero if any check fails.
 
 Usage (from submission/src/):
-  uv run python -I 29a_discount_opt_check.py
+  uv run python -I 30a_discount_depth_check.py
 """
 import importlib.util
 import os
@@ -18,7 +18,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("o29", os.path.join(HERE, "29_discount_optimization.py"))
+spec = importlib.util.spec_from_file_location("o29", os.path.join(HERE, "30_discount_depth_robustness.py"))
 o29 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(o29)
 
