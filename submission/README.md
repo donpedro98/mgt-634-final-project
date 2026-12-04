@@ -108,6 +108,21 @@ uv run python -I 26_sales_validation.py --raw $DATA --cases output/sales_validat
 
 The shipped case lists are in `results/sales_validation/cases.csv` and `cases_secondary.csv`; copy them to `output/sales_validation/` before rerunning. Plans and logs: `docs/process/PREDICTION_RUNBOOK.md`, `SALES_VALIDATION_RUNBOOK.md` and `docs/DECISIONS.md` (sections P and V).
 
+**After 3 Dec 2026: Poisson estimates (Step Q) and discount depth (Step O)** (`docs/DECISIONS.md` Q0 to Q5 and O1)
+
+```bash
+uv sync --group ppml                                                          # Step Q needs pyfixest
+uv run --group ppml python -I 27a_poisson_iv_simcheck.py --out output/poisson_simcheck       # simulation check (no data)
+uv run --group ppml python -I -X utf8=0 27c_release_dates_check.py                          # release-date tests (no data)
+uv run --group ppml python -I 27_poisson.py --data "$DATA" --out output/poisson             # pre-registered sample (~17 min)
+uv run --group ppml python -I 27_poisson.py --data "$DATA" --min-age-months 6 --out output/poisson_age6
+uv run python -I 27b_poisson_charts.py --all output/poisson --age output/poisson_age6
+uv sync                                                                       # removes pyfixest again: script 23 switches to PPML while it is installed
+uv run python -I 29a_discount_opt_check.py                                    # known-answer checks (no data)
+uv run python -I 29_discount_optimization.py --data "$DATA" --out output/discount_opt      # best discount depth (~15 s)
+MCK_SANS="Liberation Sans" uv run python -I 29b_discount_opt_chart.py --in output/discount_opt
+```
+
 `pilot_analysis.py` and `api_feasibility_check.py` are the pilot scripts from the proposal stage and are not part of the pipeline.
 
 ## Where each headline number comes from
@@ -125,6 +140,8 @@ The shipped case lists are in `results/sales_validation/cases.csv` and `cases_se
 | ITAD vs Mendeley agreement 98.9% | `itad/validation/validation.json` |
 | Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.23; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
 | Sales check: reviews rose in all 7 developer-reported cases; too few cases for inference | `sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json` |
+| Poisson payoff, games 6+ months old: +0.97 / −0.84 (month −1); Poisson IV elasticity −2.25 | `poisson_age6/payoff_ppml.csv`, `elasticity_poisson_iv.csv`; pre-registered sample in `poisson/` |
+| Best depth for a 7-day discount every 38 days: 44% (elasticity −3.65), 33% (−2.25), against the typical 67% | `discount_opt/scenarios.csv`, `results.json` |
 
 `nested_logit/summary/` and `itad/event_studies/depth_counterfactuals.csv` are kept but superseded. A first version priced the whole month at the sale price; use `nested_logit/summary_v2/` (see `docs/DECISIONS.md`, S5.0).
 
