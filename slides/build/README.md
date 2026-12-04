@@ -27,11 +27,11 @@ After they merge, pass `--results results` instead. The deck reads these exact c
 
 ## Build
 
-From `submission/` (python-pptx is in `pyproject.toml`):
+From `submission/` (python-pptx is in the `deck` dependency group; `uv run --group deck` installs it, and a plain `uv sync` removes it again):
 
 ```bash
-MCK_SANS="Liberation Sans" uv run python -I ../slides/build/deck_charts.py --results $R --out ../slides/build/charts
-uv run python -I ../slides/build/build_deck.py --results $R --charts ../slides/build/charts \
+MCK_SANS="Liberation Sans" uv run --group deck python -I ../slides/build/deck_charts.py --results $R --out ../slides/build/charts
+uv run --group deck python -I ../slides/build/build_deck.py --results $R --charts ../slides/build/charts \
     --out ../slides/steam_discounts_presentation.pptx
 ```
 

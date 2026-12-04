@@ -192,6 +192,7 @@ def load(root):
         n[f"dp_{tag}_depth"] = R.get(f"dp_{tag}_depth", f, r["best_depth"])
         n[f"dp_{tag}_gain"] = R.get(f"dp_{tag}_gain", f, r["best_gain_pct"])
         n[f"dp_{tag}_gain67"] = R.get(f"dp_{tag}_gain67", f, r["gain_at_typical_depth_pct"])
+        n[f"dp_{tag}_loss67"] = R.get(f"dp_{tag}_loss67", f, r["typical_depth_loss_vs_best_pts"])
         n["dp_gap"] = R.get("dp_gap", f, r["gap"])
 
     # ---- Model 4: static counterfactual --------------------------------
@@ -223,6 +224,8 @@ def load(root):
     n["fatc_gap"] = R.get("fatc_gap", f, r["b_log_days_since_prev"])
     n["fatc_gap_se"] = R.get("fatc_gap_se", f, r["se_log_days_since_prev"])
     n["fatc_events"] = R.get("fatc_events", f, r["n_events"])
+    n["fatc_n91"] = R.get("fatc_n91", f, r["b_n_prev91_180"])
+    n["fatc_n91_se"] = R.get("fatc_n91_se", f, r["se_n_prev91_180"])
 
     # ---- Model 7: nested logit N3 ----------------------------------------
     f = "nested_logit/n3/results.csv"
@@ -269,6 +272,18 @@ def load(root):
     n["_pred"] = d
     f = "event_study/summary.json"
     n["_es1"] = R.json(f)
+    f = "event_study_v2/match_level_slope/summary.json"
+    d = R.json(f)["publisher"]
+    n["es_slope"] = R.get("es_slope", f, d["week1"]["pct"])
+    n["es_slope_lo"] = R.get("es_slope_lo", f, d["week1"]["ci_lo_pct"])
+    n["es_slope_hi"] = R.get("es_slope_hi", f, d["week1"]["ci_hi_pct"])
+    n["es_slope_pre"] = R.get("es_slope_pre", f, d["pretrend"]["p"])
+    f = "prediction_v2/test_scores.csv"
+    for m in ("train_mean", "ols", "lasso", "forest", "boosting", "average"):
+        r = R.row(f, model=m)
+        n[f"p2_{m}_mae"] = R.get(f"p2_{m}_mae", f, r["mae"])
+        n[f"p2_{m}_r2"] = R.get(f"p2_{m}_r2", f, r["r2"])
+    n["_pred2"] = R.json("prediction_v2/summary.json")
     n["_br1"] = R.json("panels_v2/build_report.json")
     return n, R
 

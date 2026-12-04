@@ -4,7 +4,7 @@ Each chart is drawn at 1/1.5 of its slot on the slide (slides/SLIDE_DESIGN.md,
 section 8) and has no title: the slide's panel header carries it.
 
 Run from submission/:
-    MCK_SANS="Liberation Sans" uv run python -I ../slides/build/deck_charts.py \
+    MCK_SANS="Liberation Sans" uv run --group deck python -I ../slides/build/deck_charts.py \
         --results results --out ../slides/build/charts
 """
 import argparse
@@ -79,8 +79,8 @@ def chart_rank_revenue(res, out, n):
     mck.style_value_axis(ax, major=0.2)
     minus_ticks(ax, "y", 1)
     ax.axhline(0, color=mck.TICK_TEXT, lw=0.6, zorder=1)
-    ax.text(10, -0.42, f"Slope {MINUS}{b:.2f} (SE {n['b_main_se']:.2f}):\n"
-            f"1% better rank, {b:.2f}% more revenue",
+    ax.text(10, -0.42, f"Line: linear fit, slope {MINUS}{b:.2f} (SE {n['b_main_se']:.2f})\n"
+            f"Headline b (grid estimator): {n['b']:.2f} (SE {n['b_se']:.2f})",
             fontsize=mck.SIZE_BODY, ha="left", va="bottom")
     mck.legend_row(fig, ["Bin mean (about 40 game-months each)", "Fitted line"],
                    [mck.NAVY, mck.CYAN], x=0.10, y=0.93)

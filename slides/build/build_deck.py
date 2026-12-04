@@ -7,7 +7,7 @@ This is the first build (SLIDE_DESIGN.md, section 12): after hand edits in
 PowerPoint, change the saved deck in place rather than rebuilding it.
 
 Run from submission/:
-    uv run python -I ../slides/build/build_deck.py --results results \
+    uv run --group deck python -I ../slides/build/build_deck.py --results results \
         --charts ../slides/build/charts --out ../slides/steam_discounts_presentation.pptx
 """
 import argparse
@@ -425,7 +425,8 @@ def build(res, charts, out):
           f"to estimated units",
           [f"Note: weeks 0–1 vs week {MINUS}1, game × stack and week × stack fixed effects, SEs "
            f"clustered by game; off-chart weeks coded as rank 101, so the units lift is a lower "
-           f"bound. Units estimates are from a pull request awaiting review. " + ITAD])
+           f"bound. Units rows drop stack-units with a free week (mostly free-to-play controls); on that sample the top-100 lift is "
+           f"{pp(n['u_top100_reduced'])} pp. Units estimates are from a pull request awaiting review. " + ITAD])
     cw = 7.3
     panel_header(s, L, TOP, cw, "Estimated units and price around a publisher discount,",
                  f"% vs week {MINUS}1")
@@ -569,10 +570,10 @@ def build(res, charts, out):
          f"(B gives {n['dp_piv_depth']:.0f}% at {num(n['piv_age6'], 2)})"),
         (f"{n['dyn_obs_depth']:.0f}%",
          "typical custom discount since March 2022, and the static logit's answer"),
-        (f"+{n['dyn_gain']:.0f}%",
-         f"revenue of A's best policy ({n['dyn_L']:.0f} days on, {n['dyn_G']:.0f} off) "
-         f"over current practice"),
-    ], f"A's spacing advice rests on fatigue: without it, A's best depth is "
+        (f"+{n['dyn_gain']:.0f}% (A)",
+         f"best policy over current practice in model A; in model B, at the same elasticity, "
+         f"+{n['dp_2sls_loss67']:.1f} points a year"),
+    ], f"A's depth rests on fatigue: without it, A's best depth is "
        f"{n['dyn_nofat']:.0f}%.", num_pitch=1.3, desc_h=0.7)
     to_front(s, pg)
     notes(s, "TBD", [
@@ -592,7 +593,9 @@ def build(res, charts, out):
         f"They disagree on why: A's answer moves to {n['dyn_nofat']:.0f}% without fatigue, B gets "
         f"{n['dp_2sls_depth']:.0f}% without it. "
         "Both PRs are open; this slide changes if either changes. Seasonal sales and "
-        "cannibalization across genres are outside both models.",
+        "effects on the publisher's other games are outside both models (lambda near 0 only "
+        "rules out extra substitution within a genre). Revenue levels are model-specific; the "
+        "depth is what both agree on.",
     ], files("dyn_depth", "dyn_gain", "dyn_nofat", "dyn_static", "dp_2sls_depth", "dp_piv_depth")
        + ["Chart: dynamic_discount/path_depth.csv; discount_opt/depth_paths.csv"])
 
@@ -611,9 +614,9 @@ def build(res, charts, out):
          f"on the next lift per 10 points of the last discount's depth (average lift "
          f"{pp(n['fat_mean'], 1, False)} pp)"),
         (f"+{gap_double:.1f} pp",
-         "when the gap since the last discount doubles, e.g. from 30 to 60 days"),
+         "on the next lift when the gap since the last discount doubles"),
         (f"λ = {num(n['lam'], 2)}",
-         f"rival games in the same genre lose no reviews to a discount (95% CI "
+         f"little evidence of extra substitution within a genre (95% CI "
          f"{num(n['lam_lo'], 2)} to {num(n['lam_hi'], 2)})"),
     ]
     y = TOP + 0.55
@@ -631,7 +634,7 @@ def build(res, charts, out):
         ["ln days since last discount", c(n["fat_gap"], n["fat_gap_se"]),
          c(n["fatp_gap"], n["fatp_gap_se"]), c(n["fatc_gap"], n["fatc_gap_se"])],
         ["Discounts in previous 180 days", c(n["fat_n180"], n["fat_n180_se"]),
-         c(n["fatp_n180"], n["fatp_n180_se"]), "Not in model"],
+         c(n["fatp_n180"], n["fatp_n180_se"]), c(n["fatc_n91"], n["fatc_n91_se"]) + "\u2020"],
         ["Discounts", count(n["fat_events"]), count(n["fatp_events"]), count(n["fatc_events"])],
     ]
     ty = table(s, rx, TOP + 0.40, [2.95, 1.55, 1.55, rw - 6.05],
@@ -647,8 +650,10 @@ def build(res, charts, out):
         f"{pp(n['fat_mean'], 2, False)} pp. Doubling the gap adds {n['fat_gap']:.3f} x ln 2 = "
         f"{gap_double:.2f} pp (computed from the coefficient).",
         f"Nested logit (N3): b1 = {n['nl_b1']:.4f} ({n['nl_b1_se']:.4f}), b2 = {n['nl_b2']:.4f} "
-        f"({n['nl_b2_se']:.4f}); lambda = -b2/b1 = {num(n['lam'], 4)}: rivals' price cuts do not "
-        f"move a game's reviews, so each game can be optimized on its own (slide 6).",
+        f"({n['nl_b2_se']:.4f}); lambda = -b2/b1 = {num(n['lam'], 4)}: rivals' price cuts "
+        f"show little extra substitution within a genre beyond ordinary logit switching. It says "
+        f"nothing about a publisher's other games.",
+        "Dagger: the clean-baseline column counts discounts 91 to 180 days earlier.",
     ], files("fat_depth", "fatp_depth", "fatc_depth", "lam"))
 
     # ===================== 8. Valve's 2022 change ===========================
@@ -682,9 +687,9 @@ def build(res, charts, out):
     ly = label_rows(s, rx, ty + 0.25, rw, [
         ("Caveat", f"Pre-trend tests reject for every outcome (p\u00a0<\u00a0{math.ceil(pre_max * 100) / 100:.2f}), "
                    "so the demand gains are weak evidence"),
-        ("Synthetic control", "Placeholder: not yet run (optional analysis 4); would rebuild the "
-                              "constrained group from the other games"),
-    ], label_w=1.75, row_h=[0.85, 1.05], size=12)
+        ("Timing", "Steam Deck launched in the same weeks, another reason to read the "
+                   "demand rows with care"),
+    ], label_w=1.75, row_h=[0.95, 0.95], size=12)
     notes(s, "TBD", [
         f"Constrained: {count(n['cd_con'])} games that kept restarting on the first day the old "
         f"42-day rule allowed; control: {count(n['cd_unc'])} other regular discounters. Modal gap "
@@ -694,8 +699,7 @@ def build(res, charts, out):
         f"to the controls: everyone discounted more often. Each later discount lifted reviews "
         f"{num(100 * n['cd_lift'], 1)}% ({100 * n['cd_lift_se']:.1f}) less for constrained games.",
         "Steam Deck launched in the same weeks: another reason to read the demand rows as weak.",
-        "Synthetic control: placeholder until analysis 4 runs (docs/analysis_plan.md); drop the "
-        "row if it does not.",
+        "Synthetic control (optional analysis 4) is not on the slide: not on track for 10 Dec.",
     ], files("did_discount_days", "cd_con", "cd_mode_2021", "cd_lift")
        + ["Chart: itad/cooldown/gap_shares_by_month.csv"])
 
@@ -764,8 +768,8 @@ def build(res, charts, out):
     PX2 = 8.95
     tw2 = PX2 - L - 0.4
     pg = frame(s, 10, "Recommendations",
-          f"Keep discounting, but shallower and spaced out: about {n['dyn_depth']:.0f}% off "
-          f"beats today's {n['dyn_obs_depth']:.0f}%",
+          f"Keep discounting, shallower: about {n['dyn_depth']:.0f}% off for "
+          f"{n['dyn_L']:.0f} days, soon after each cool-down",
           [ITAD], title_w=tw2, panel=True)
     recs = [
         [("Discount: ", True), (f"a publisher's discount adds {pp(n['m1_pub'], 0)[1:]} points to "
@@ -773,8 +777,8 @@ def build(res, charts, out):
         [("Go shallower: ", True), (f"about {n['dyn_depth']:.0f}% off, not "
                                    f"{n['dyn_obs_depth']:.0f}%; each 10 points deeper costs the "
                                    f"next discount {abs(depth10):.0f} points of lift.", False)],
-        [("Space them out: ", True), (f"doubling the gap adds about {gap_double:.0f} points to "
-                                     f"the next discount's lift.", False)],
+        [("Run the full 14 days, then go again: ", True),
+         (f"model A's best gap is {n['dyn_G']:.0f} days, just past the 30-day cool-down.", False)],
         [("Don't bank on the payoff: ", True),
          (f"over four months it runs from {num(n['np_age6_m1_R_lower'], 1)} to "
           f"{num(n['np_age6_m1_R_upper'], 1, True)} months of revenue.", False)],
@@ -797,7 +801,6 @@ def build(res, charts, out):
     valve = [
         f"The 2022 cut to {n['cd_mode_2022']:.0f} days moved when constrained publishers "
         f"discounted, not how often relative to others.",
-        f"A discount takes no reviews from rivals in the same genre (λ = {num(n['lam'], 2)}).",
         "In model A the 30-day cool-down rarely binds for a revenue-maximizing publisher, so "
         "loosening it further would change little (inference, not estimated).",
     ]
@@ -808,8 +811,9 @@ def build(res, charts, out):
     to_front(s, pg)
     notes(s, "TBD", [
         "Close on the decision, then questions.",
-        "Recommendation 2 depends on the open analysis 3 pull requests (#24, #25); recommendation "
-        "3's spacing comes from the fatigue regression (slide 7).",
+        "Recommendation 2 depends on the open analysis 3 pull requests (#24, #25). Recommendation "
+        "3 is model A's (#24): the fatigue gain from longer gaps is already priced in, and A still "
+        f"picks a {n['dyn_G']:.0f}-day gap (bootstrap {n['dyn_G_lo']:.0f}-{n['dyn_G_hi']:.0f}).",
         f"The Valve cool-down point is model A's inference (DECISIONS.md, analysis 3): the 30-day "
         f"gap binds in {100 * n['dyn_G30']:.0f}% of bootstrap draws (pooled).",
     ], files("m1_pub", "dyn_depth", "fat_depth", "fat_gap", "np_age6_m1_R_lower", "lam",
@@ -845,51 +849,57 @@ def build(res, charts, out):
                      "paper's publisher page before sharing (SLIDE_DESIGN.md, section 6)."], [])
 
     # ===================== Appendix =========================================
-    pred = n["_pred"]["models"]
+    p2 = n["_pred2"]
     es1 = n["_es1"]
     s = content()
     frame(s, 12, "Appendix",
-          f"A discount's lift is hard to predict: the best model explains "
-          f"{100 * pred['gradient_boosting']['r2_oos']:.0f}% of it out of sample",
-          [f"Note: first-week player lift of {count(n['_pred']['n_test'])} discounts in the Summer "
-           f"2020 sale, models trained on {count(n['_pred']['n_train'])} earlier discounts. Source: Mendeley Steam Games Dataset (CC BY 4.0); Steam Web "
-           "API; team analysis."])
-    panel_header(s, L, TOP, 7.0, "Out-of-sample fit,", "test set")
-    ty = table(s, L, TOP + 0.48, [4.6, 2.4], ["Model", "Out-of-sample R²"], [
-        ["Training mean", num(pred["train_mean"]["r2_oos"], 3)],
-        ["OLS on depth only", num(pred["depth_only_ols"]["r2_oos"], 3)],
-        ["LASSO", num(pred["lasso"]["r2_oos"], 3)],
-        ["Gradient boosting", num(pred["gradient_boosting"]["r2_oos"], 3)],
-    ], highlight=3, bottom=BOT)
+          f"A discount's lift is only partly predictable: the best model explains "
+          f"{100 * n['p2_average_r2']:.0f}% of it in a later sale",
+          [f"Note: first-week player lift of {count(p2['n_test'])} discounts in the Summer 2020 "
+           f"sale; models tuned on {count(p2['n_dev'])} earlier discounts. The test sale had been "
+           "scored once before this version was designed, so it is not a clean holdout. Source: "
+           "Mendeley Steam Games Dataset (CC BY 4.0); Steam Web API; team analysis."])
+    panel_header(s, L, TOP, 7.0, "Fit on the test sale,", "log lift")
+    ty = table(s, L, TOP + 0.48, [3.6, 1.7, 1.7], ["Model", "MAE", "R²"], [
+        [lab, f"{n[f'p2_{m}_mae']:.3f}", num(n[f"p2_{m}_r2"], 3)] for m, lab in (
+            ("train_mean", "Training mean"), ("ols", "OLS"), ("lasso", "LASSO"),
+            ("forest", "Random forest"), ("boosting", "Gradient boosting"),
+            ("average", "Average of LASSO, forest, boosting"))
+    ], highlight=5, bottom=BOT)
     appendix_read(s, "A publisher cannot count on any one discount producing a large lift: "
                      "most of the variation is specific to the discount.")
-    notes(s, "TBD", ["Backup for questions on prediction (Model 8)."],
-          ["prediction/summary.json (models.*.r2_oos, n_test, n_train)"])
+    notes(s, "TBD", ["Backup for questions on prediction (Model 8 v2, chosen model: the average)."],
+          ["prediction_v2/test_scores.csv (mae, r2)", "prediction_v2/summary.json (n_test, n_dev)"])
 
     s = content()
     pub1, plat1 = es1["publisher"], es1["platform"]
     frame(s, 13, "Appendix",
           f"In 2019–20 player data, a publisher's discount raised daily players "
-          f"{pub1['week1']['pct']:.1f}% in its first week, a Steam-wide sale {plat1['week1']['pct']:.1f}%",
+          f"{n['es_slope']:.1f}% in its first week, a Steam-wide sale {plat1['week1']['pct']:.1f}%",
           [f"Note: Iteration 1, {count(n['_br1']['sample_games'])} games, "
            f"Apr 2019 to Aug 2020; log daily players, week 0 vs day "
            f"{MINUS}1. Source: Mendeley Steam Games Dataset (CC BY 4.0); team analysis."])
     panel_header(s, L, TOP, 7.0, "Daily players, first week,", "% vs controls [95% CI]")
     table(s, L, TOP + 0.48, [4.0, 3.0], ["Discount", "Effect"], [
-        ["Publisher-timed", f"{num(pub1['week1']['pct'], 1, True)}% [{pub1['week1']['ci_lo_pct']:.1f}, "
-                            f"{pub1['week1']['ci_hi_pct']:.1f}]"],
+        ["Publisher-timed, slope-matched controls", f"{num(n['es_slope'], 1, True)}% "
+         f"[{n['es_slope_lo']:.1f}, {n['es_slope_hi']:.1f}]"],
+        ["Publisher-timed, first design", f"{num(pub1['week1']['pct'], 1, True)}% "
+         f"[{pub1['week1']['ci_lo_pct']:.1f}, {pub1['week1']['ci_hi_pct']:.1f}]"],
         ["Steam-wide sale", f"{num(plat1['week1']['pct'], 1, True)}% [{plat1['week1']['ci_lo_pct']:.1f}, "
                             f"{plat1['week1']['ci_hi_pct']:.1f}]"],
-    ], highlight=0, bottom=4.2)
+    ], highlight=0, bottom=4.6)
     appendix_read(s, "Players and the revenue chart tell the same story: a publisher's own "
                      "discount lifts demand more than a Steam-wide sale.")
-    notes(s, "TBD", ["Backup: Iteration 1 player results."],
-          ["event_study/summary.json (publisher.week1, platform.week1)"])
+    notes(s, "TBD", [f"Backup: Iteration 1 player results. The slope-matched design passes its "
+                     f"pre-trend test (p {n['es_slope_pre']:.2f}); the first design does not "
+                     f"(p {pub1['pretrend']['p']:.3f})."],
+          ["event_study_v2/match_level_slope/summary.json (publisher.week1, pretrend)",
+           "event_study/summary.json (publisher.week1, platform.week1)"])
 
     s = content()
     frame(s, 14, "Appendix",
-          f"The nested logit finds no stealing within a genre: λ = {num(n['lam'], 3)}, "
-          f"95% CI {num(n['lam_lo'], 3)} to {num(n['lam_hi'], 3)}",
+          f"The nested logit finds little extra substitution within a genre: "
+          f"λ = {num(n['lam'], 3)}, 95% CI {num(n['lam_lo'], 3)} to {num(n['lam_hi'], 3)}",
           ["Note: N3 compares a game's review response to its own price cut (b1) and to "
            "same-genre rivals' cuts (b2); λ = −b2/b1, α = b1 + b2; bootstrap CI. "
            + ITAD])
@@ -900,8 +910,8 @@ def build(res, charts, out):
         ["λ, nesting parameter", num(n["lam"], 4)],
         ["α, price coefficient per $", f"{n['nl_alpha']:.4f}"],
     ], highlight=2, bottom=BOT)
-    appendix_read(s, "Rivals' price cuts do not move a game's reviews, so each game can be "
-                     "priced on its own (slide 6).")
+    appendix_read(s, "Little switching within a genre beyond what a plain logit already "
+                     "implies; this says nothing about a publisher's other games.")
     notes(s, "TBD", ["Backup: nested logit (Model 7). Earlier IV versions failed validity "
                      "checks; see nested_logit/summary_v2/all_specs_validity.csv."],
           files("lam", "nl_b1", "nl_alpha"))

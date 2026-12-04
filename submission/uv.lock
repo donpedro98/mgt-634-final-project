@@ -916,7 +916,6 @@ dependencies = [
     { name = "numpy" },
     { name = "pandas" },
     { name = "pyarrow" },
-    { name = "python-pptx" },
     { name = "reportlab" },
     { name = "scikit-learn" },
     { name = "scipy" },
@@ -924,6 +923,9 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+deck = [
+    { name = "python-pptx" },
+]
 ppml = [
     { name = "pyfixest" },
 ]
@@ -935,7 +937,6 @@ requires-dist = [
     { name = "numpy", specifier = "==2.4.6" },
     { name = "pandas", specifier = "==3.1.1" },
     { name = "pyarrow", specifier = "==26.0.1" },
-    { name = "python-pptx", specifier = ">=1.0.2" },
     { name = "reportlab", specifier = "==5.1.0" },
     { name = "scikit-learn", specifier = "==1.9.1" },
     { name = "scipy", specifier = "==1.17.1" },
@@ -943,6 +944,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+deck = [{ name = "python-pptx", specifier = ">=1.0.2" }]
 ppml = [{ name = "pyfixest" }]
 
 [[package]]

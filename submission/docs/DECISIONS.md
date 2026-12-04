@@ -1119,3 +1119,15 @@ Built `slides/steam_discounts_presentation.pptx` from `docs/analysis_plan.md`'s 
 - **Slide 8:** synthetic control is a placeholder row (analysis 4 not run).
 - **Slide 9:** rows ranked by how much each threat could move the recommendations; the ranking is a judgment for the team to change.
 - **Derived numbers** (computed in `build_deck.py` from file values, formulas in the notes): chart-implied revenue in weeks 0–1 = exp(b × 0.174) − 1 = 7% (b 0.39) to 18% (b 0.95); fatigue per 10 points = 10 × −0.0030 = −3.0 pp; doubling the gap = 0.0762 × ln 2 = +5.3 pp.
+
+### D1.1 Changes after Don-Pedro's review of PR #26 (4 Dec 2026)
+- Slide 10: the spacing point ("doubling the gap adds 5 points") contradicted model A, which already prices that gain and still picks a 34-day gap. Replaced with "run the full 14 days, then go again"; title now "about 43% off for 14 days, soon after each cool-down".
+- Slide 6: "+22%" labelled as model A's, with model B's gain over the typical 67% at the same elasticity (+4.3 points a year, `discount_opt/scenarios.csv`, `typical_depth_loss_vs_best_pts`) beside it. #24 is the main analysis 3 and #25 its robustness check (Don-Pedro).
+- λ ≈ 0 reworded on slides 7 and 14 to "little evidence of extra substitution within a genre"; removed from the Valve panel on slide 10 (a game-level result).
+- Slide 2: chart annotation now names both the linear fit (0.43) and the headline grid b (0.39).
+- Slide 12: Model 8 v2 (`prediction_v2/test_scores.csv`, average of LASSO, forest and boosting, R² 0.225, MAE 0.181), with the note that its test sale is not a clean holdout.
+- Slide 13: the slope-matched publisher estimate (+58.2%, pre-trend p 0.19) is the headline; the first design (+58.7%, p 0.005) stays as a second row.
+- Slide 8: synthetic-control placeholder row dropped (analysis 4 not on track for 10 Dec), replaced by the Steam Deck timing caveat.
+- Slide 7: dropped the "30 to 60 days" example (0.076 × ln(61/31) = 5.2 pp, not 5.3); the clean-baseline column now shows its spells 91–180 days earlier (+0.031, SE 0.026) with a dagger.
+- Slide 3: note says the units rows drop stack-units with a free week, and gives the top-100 lift on that sample (+18.8 pp).
+- python-pptx moved from the main dependencies to a `deck` dependency group, so the analysis environment is unchanged.
