@@ -1013,3 +1013,46 @@ Plan: `SALES_VALIDATION_RUNBOOK.md` (steps V0–V4, CHECKPOINT M). Approved by D
   The floor flattens b roughly in proportion: estimated b ≈ (1 − F) × true b. So a floor can produce b = 0.39 from a steeper true slope, which turns the "existing owners" explanation from untested into possible. It cannot be the whole story, though (inference): a floor large enough to bring 0.9 down to 0.39 (F about 0.55 to 0.6) gives a price term of about −0.7 in the simulation, while the data give −0.13 (SE 0.19). The data's price term is 4.6 standard errors from −1 (the value under constant within-month prices) and 7.8 from the simulation's −1.61. Reviews barely respond to price at a given rank. One candidate, untested: buyers at a discount review less often than full-price buyers.
 - **Sample caveat for U2.** The calibration rests on 47 games that stayed on the chart for whole months. Applying b to every charted game in 2019–2026 assumes the same slope for games that enter the chart briefly, which this sample cannot check.
 - **For U2 (still a team decision).** Anchoring b with the sales cases in PR #7 is not possible: none of its five main cases was ever in the top 100 (`n_with_top100_lift` = 0), and the one secondary case that was (Project Zomboid, Winter Sale 2021) coincided with a multiplayer release. That leaves the range option. Candidate low ends: 0.39 (headline), 0.46 (with the discount share) or 0.51 (main specification with the share). The high end is the app-store benchmark of 0.95.
+
+---
+
+## Step U2: Models 1 and 3 on estimated weekly units, 2019–2026 (4 Dec 2026, Jacob; branch `jacob/u2-ranks-to-units`; issue #10)
+
+Scripts: `src/28_rank_units_event_study.py` (estimation), `src/28b_rank_units_simcheck.py` (simulation check), `src/28c_rank_units_chart.py` (chart). Results: `output/rank_units_u2_v2/`, copied to `results/rank_units_u2/` (coefficients, summaries and the chart only; no game-level rows or prices). Price source: IsThereAnyDeal.
+
+### U2.1 Design
+- **Outcome.** From U1.1, weekly ln units = ln A_t + b · neg_log_rank − ln p, with neg_log_rank = −ln(rank) from `game_week_itad.parquet` and p the week's average daily `final_price` over its 7 observed days (`game_day_itad.parquet`, Tuesday-to-Monday weeks as in the chart). The week × stack fixed effects absorb ln A_t, so the level A is never needed. The outcome is linear in b, so each estimate equals b × (the neg_log_rank estimate) − (the ln p estimate); the script reports both pieces.
+- **b (Jacob, 4 Dec, in the project thread):** report a range, not one value. b = 0.39 (U1 headline), 0.46 and 0.51 (U1.6's alternatives with the discount share) and 0.95 (app-store benchmark, Garg and Telang 2013). Alternative: 0.39 alone. Why: U1.6 shows the review-based calibration may flatten b, and no sales data can anchor it.
+- **Model 1 on units.** The stacks of `23_itad_event_studies.py` part A, built by importing its `weekly_stacks` and `run_es` unchanged: same universe (919 games in the top 100 at least 4 times), designs, controls, weeks −4..+6, reference week −1, SEs by game. Reported: the average of weeks 0–1 and of weeks 2–6, as Model 1.
+- **Model 3 on units (weekly analogue of 23's part C).** Publisher stacks restricted to weeks −4..+1; 2SLS of the outcome on ln p, instruments treated × week 0 and treated × week +1, the week −4..−2 dummies as exogenous controls, after the two-way within transform; SEs by game. Alternative not taken: monthly units, which would need a game charted in every week of a month (U1's 47-game sample). The elasticity of units equals b × (2SLS coefficient of neg_log_rank) − 1; the script checks the identity (`elasticity_from_formula`).
+
+### U2.2 Weeks off the chart (sample rule; option 1 below is the recommended default, put to Jacob on 4 Dec and not yet confirmed)
+- **Headline (`pooled_rank101_floor`):** weeks outside the top 100 keep the panel's coding, rank 101 (neg_log_rank = −ln 101), exactly as Model 1. A game that enters the chart from below rank 101 gets credit only for rising from 101, so the units lift is a **lower bound** (confirmed in U2.4). Checked in code: every off-chart row equals −ln 101 and every charted rank is in 1..100.
+- **Check (`charted_all_11_weeks`):** stack-units charted in all 11 weeks; stacks kept only if they still have treated and control units. Nothing is censored, but only the steadiest top sellers remain.
+- Not taken: charted weeks only in an unbalanced panel (games move in and out of the sample with their sales).
+
+### U2.3 Free-price drop (forced by ln p)
+- ln p needs p > 0. Stack-units with a zero weekly price in any week of the window are dropped (rule in `drop_free_units`): **publisher 16,586 of 49,898 stack-units (23 treated), 548,878 → 366,432 rows; platform 1,789 of 8,641 (6 treated), 95,051 → 75,372 rows.** Almost all are free-to-play controls.
+- Effect on Model 1 itself, same code on the reduced stacks: top-100 chance weeks 0–1 **0.188 (SE 0.0073)** publisher and **0.103 (0.011)** platform, against the reference 0.190 and 0.124. The platform estimate moves because it loses 1,783 of its 3,837 control units.
+- Before the drop the script reruns Model 1's top-100 estimate on the same stacks and stops unless it equals `results/itad/event_studies/revenue_rank_summary.csv`: maximum difference 2.6e-13.
+
+### U2.4 Simulation check (`28b_rank_units_simcheck.py`, seed 634, 1,500 games, 150 weeks)
+- Revenue ln R = 0.9 × Exp(1) + week effect + noise, one-week 50% publisher discounts about every 20 weeks, units +1.2 log points in the discount week. True weeks 0–1 average: ln units +0.600, ln price −0.347, units elasticity −1.73.
+- The fitted rank-revenue slope on the simulated chart is b_sim = 1.13, not 0.9 (noise steepens the top-100 line), so the outcome is evaluated at b_sim, as U2 uses the calibrated b.
+- **Results:** ln price −0.347 exactly in both samples. Charted all 11 weeks: ln units **0.584** (SE 0.010), elasticity **−1.68** (0.019), within 3% of the truth. Rank-101 floor: **0.549** (0.007) and **−1.58**: biased toward zero, as U2.2 says.
+
+### U2.5 Results (`results/rank_units_u2/`; rerun into `output/rank_units_u2` and `output/rank_units_u2_v2` gives identical estimates, max difference 0)
+Weeks 0–1 average, % vs controls (exp(β) − 1), at b = 0.39 / 0.95:
+
+| Design, sample | ln units | Price paid | −ln rank (β) | Events |
+|---|---|---|---|---|
+| Publisher, rank-101 floor (headline) | **+75.6% / +93.6%** (SE 0.011 / 0.014 log pts) | −39.1% | 0.174 (0.010) | 7,244 |
+| Platform, rank-101 floor | +72.0% / +81.1% | −39.7% | 0.093 (0.013) | 4,798 |
+| Publisher, charted all 11 weeks | +106% / +208% | −35.8% | 0.717 (0.054) | 293 |
+| Platform, charted all 11 weeks | +91% / +172% | −33.2% | 0.629 (0.091) | 259 |
+
+- Weeks 2–6, publisher, floor: +18.6% / +19.8%, while the price paid stays 15% lower (later discounts are not excluded for treated games, as in Model 1).
+- Pre-trends (publisher, floor): p < 1e-6, as Model 1's (publishers discount after a dip); the pre-period coefficients are small (under 3% at week −4 in the chart).
+- **Weekly IV elasticity of units** (publisher): rank-101 floor **−1.12 (SE 0.008) at b = 0.39 to −1.28 (0.019) at 0.95**, first-stage F 2,715, 7,244 events; charted all 11 weeks −1.64 (0.075) to −2.55 (0.18), F 190, 293 events. Compare the review-based −3.65 (Model 3, monthly).
+- **Reading (judgment).** Most of the units lift is the price term: units = revenue ÷ price, and the price falls 39% while rank-implied revenue rises 0.174 × b log points. So the result depends on b and on rank-101 censoring, and the elasticity is a lower bound in magnitude (the uncensored check gives −1.6 to −2.5 on large games). Every estimate is below the review-based −3.65 in magnitude. Candidate reasons, untested: censoring, flat b, or reviews over-responding to discounts (U1.6's price term). Per CLAUDE.md, no number here goes on a slide until a teammate has reproduced it.
+- Chart: `results/rank_units_u2/fig_units_event_study.pdf` (`28c_rank_units_chart.py`).
