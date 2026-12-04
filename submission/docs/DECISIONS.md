@@ -1131,3 +1131,4 @@ Built `slides/steam_discounts_presentation.pptx` from `docs/analysis_plan.md`'s 
 - Slide 7: dropped the "30 to 60 days" example (0.076 × ln(61/31) = 5.2 pp, not 5.3); the clean-baseline column now shows its spells 91–180 days earlier (+0.031, SE 0.026) with a dagger.
 - Slide 3: note says the units rows drop stack-units with a free week, and gives the top-100 lift on that sample (+18.8 pp).
 - python-pptx moved from the main dependencies to a `deck` dependency group, so the analysis environment is unchanged.
+- Follow-up (Don-Pedro's second review): slide 12's title now says "the model chosen on validation explains 22%" (gradient boosting alone has the highest test R², 0.260); slide 7's note explains the dagger; slide 8 dates the Steam Deck launch about a month before the rule change.

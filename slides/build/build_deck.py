@@ -606,7 +606,8 @@ def build(res, charts, out):
           f"{abs(depth10):.0f} points, a third of the average",
           [f"Note: lift = top-100 chance in weeks 0–1 minus weeks {MINUS}4 to {MINUS}1; game and "
            f"calendar-month fixed effects, current-depth bins, SEs clustered by game. Clean "
-           f"baseline: no discount in the 3 prior months (added after seeing results). " + ITAD])
+           f"baseline: no discount in the 3 prior months (added after seeing results); \u2020 discounts 91–180 days before, "
+           f"since that sample has none in the last 90. " + ITAD])
     lw = 4.3
     panel_header(s, L, TOP, lw, "What fatigue costs,", "top-100 chance")
     big = [
@@ -687,8 +688,8 @@ def build(res, charts, out):
     ly = label_rows(s, rx, ty + 0.25, rw, [
         ("Caveat", f"Pre-trend tests reject for every outcome (p\u00a0<\u00a0{math.ceil(pre_max * 100) / 100:.2f}), "
                    "so the demand gains are weak evidence"),
-        ("Timing", "Steam Deck launched in the same weeks, another reason to read the "
-                   "demand rows with care"),
+        ("Timing", "Steam Deck launched about a month earlier (25 Feb 2022), another reason "
+                   "to read the demand rows with care"),
     ], label_w=1.75, row_h=[0.95, 0.95], size=12)
     notes(s, "TBD", [
         f"Constrained: {count(n['cd_con'])} games that kept restarting on the first day the old "
@@ -698,7 +699,8 @@ def build(res, charts, out):
         f"First stage holds (the chart), but discount days and new discounts did not rise relative "
         f"to the controls: everyone discounted more often. Each later discount lifted reviews "
         f"{num(100 * n['cd_lift'], 1)}% ({100 * n['cd_lift_se']:.1f}) less for constrained games.",
-        "Steam Deck launched in the same weeks: another reason to read the demand rows as weak.",
+        "Steam Deck launched about a month before the rule change: another reason to read the "
+        "demand rows as weak.",
         "Synthetic control (optional analysis 4) is not on the slide: not on track for 10 Dec.",
     ], files("did_discount_days", "cd_con", "cd_mode_2021", "cd_lift")
        + ["Chart: itad/cooldown/gap_shares_by_month.csv"])
@@ -853,7 +855,7 @@ def build(res, charts, out):
     es1 = n["_es1"]
     s = content()
     frame(s, 12, "Appendix",
-          f"A discount's lift is only partly predictable: the best model explains "
+          f"A discount's lift is only partly predictable: the model chosen on validation explains "
           f"{100 * n['p2_average_r2']:.0f}% of it in a later sale",
           [f"Note: first-week player lift of {count(p2['n_test'])} discounts in the Summer 2020 "
            f"sale; models tuned on {count(p2['n_dev'])} earlier discounts. The test sale had been "
