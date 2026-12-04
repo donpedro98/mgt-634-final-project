@@ -39,10 +39,12 @@ def main():
               ("lu_%.2f" % bhi, "Estimated units, b = %.2f (app-store benchmark)" % bhi, mck.NAVY),
               ("lnp", "Price paid", mck.GRAY)]
     n_ev = [r for r in S["A"] if r["design"] == a.design and r["spec"] == a.spec and r["outcome"] == "lnp"][0]["n_treated"]
+    rev = {r["outcome"]: r["pct_wk0_1"] for r in S["A"] if r["design"] == a.design and r["spec"] == a.spec}
+    rev_lo, rev_hi = rev["lr_%.2f" % blo], rev["lr_%.2f" % bhi]
 
     mck.apply()
     fig, ax = plt.subplots(figsize=(7.28, 4.6))
-    fig.subplots_adjust(left=0.085, right=0.96, top=0.78, bottom=0.17)
+    fig.subplots_adjust(left=0.085, right=0.96, top=0.78, bottom=0.2)
     mck.title(fig, "Weekly units around a publisher-timed discount,", "% vs games not discounted", footnote=1)
     mck.legend_row(fig, [s[1] for s in series], [s[2] for s in series], y=0.885)
     vals = []
@@ -66,10 +68,12 @@ def main():
     for s in ("left", "right", "top"):
         ax.spines[s].set_visible(False)
     fig.text(0.055, 0.035,
-             "1. ln units = b × (−ln rank) − ln price paid; weeks off the US top-100 chart count as rank 101, so the lift is a lower bound. "
-             "Stacked event study, week −1 = 0, 95%% CIs,\n"
-             "SEs by game; %s discounts, 2019–2026. Sources: Steam weekly top sellers; prices from IsThereAnyDeal (isthereanydeal.com)."
-             % "{:,}".format(n_ev), fontsize=6.5, color=mck.TICK_TEXT, ha="left", va="bottom")
+             "1. ln units = b × (−ln rank) − ln price paid. Chart-implied revenue, b × (−ln rank), rises %+.0f%% to %+.0f%% in weeks 0–1; the rest of the units "
+             "gain is the price cut, by construction.\n"
+             "Weeks off the US top-100 chart count as rank 101, so the lift is a lower bound. Stacked event study, week −1 = 0, 95%% CIs, SEs by game; "
+             "%s discounts, 2019–2026.\n"
+             "Sources: Steam weekly top sellers; prices from IsThereAnyDeal (isthereanydeal.com)."
+             % (rev_lo, rev_hi, "{:,}".format(n_ev)), fontsize=6.5, color=mck.TICK_TEXT, ha="left", va="bottom")
     mck.save(fig, out)
     print("wrote %s.pdf" % out)
 

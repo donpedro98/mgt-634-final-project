@@ -16,13 +16,17 @@ charted in all 11 weeks of the window, where nothing is censored.
 
 Parts
   A. Model 1 on units: 23_itad_event_studies.py's weekly stacks (same designs, universe, windows and
-     controls, imported unchanged), outcomes neg_log_rank, ln p and ln units(b). Weeks -4..+6, ref -1.
+     controls, imported unchanged), outcomes neg_log_rank, ln p, chart-implied ln revenue
+     b * neg_log_rank, and ln units(b). Weeks -4..+6, ref -1.
      A reproduction check reruns top100 on the same stacks and compares with the reference
      revenue_rank_summary.csv.
   B. Model 3 on units (weekly analogue of 23's part C): publisher-timed stacks restricted to weeks
      -4..+1; 2SLS of y on ln p with treated x week 0 and treated x week +1 as instruments and the
      week -4..-2 dummies as exogenous controls, after the two-way within transform; SEs by game.
-     Elasticity of units(b) = b * (2SLS coefficient of neg_log_rank) - 1, reported directly.
+     Elasticity of units(b) = b * (2SLS coefficient of neg_log_rank) - 1, reported directly. The -1 is not
+     estimated: units are defined as revenue / price, so only b * (rank coefficient), the chart-implied revenue
+     elasticity, comes from the data. Weekly and in weeks 0-1 only, so a different estimand from Model 3's
+     monthly review elasticity. First-stage strength: linearmodels' robust Wald statistic, chi2(2), and F = Wald / 2.
 
 Usage (from submission/src/; ITAD panels are never committed, so point --itad at your local copy):
   uv run python -I 28_rank_units_event_study.py --itad <folder with panels/> --out output/rank_units_u2
@@ -100,7 +104,8 @@ def drop_free_units(f):
 def add_outcomes(f, bs):
     f["lnp"] = np.log(f.price_paid)
     for b in bs:
-        f["lu_%.2f" % b] = b * f.neg_log_rank - f.lnp
+        f["lr_%.2f" % b] = b * f.neg_log_rank                  # chart-implied ln revenue (up to ln A_t)
+        f["lu_%.2f" % b] = f["lr_%.2f" % b] - f.lnp
     return f
 
 
@@ -121,10 +126,10 @@ def summarize(f, y, label, design):
 def part_a(stacks, bs, outdir):
     rows, paths = [], []
     for (design, sample), f in stacks.items():
-        ys = (["top100"] if sample.startswith("pooled") else []) + ["neg_log_rank", "lnp"] + ["lu_%.2f" % b for b in bs]
+        ys = (["top100"] if sample.startswith("pooled") else []) + ["neg_log_rank", "lnp"] + ["lr_%.2f" % b for b in bs] + ["lu_%.2f" % b for b in bs]
         for y in ys:
             res, path = summarize(f, y, sample, design)
-            res["b"] = float(y[3:]) if y.startswith("lu_") else np.nan
+            res["b"] = float(y[3:]) if y[:3] in ("lu_", "lr_") else np.nan
             rows.append(res)
             paths.append(path)
         log("A %s / %s: %d rows, %d events" % (design, sample, len(f),
@@ -148,8 +153,11 @@ def iv_fit(f, y):
     exog, inst = ["D-4", "D-3", "D-2"], ["D+0", "D+1"]
     r = IV2SLS(dm[y], dm[exog], dm[["lnp"]], dm[inst]).fit(cov_type="clustered", clusters=cl)
     fs = r.first_stage.diagnostics
+    # linearmodels reports a robust Wald statistic, chi2(number of instruments), not an F; F = Wald / instruments
+    check(str(fs.loc["lnp", "f.dist"]) == "chi2(%d)" % len(inst), "first-stage statistic is chi2(%d)" % len(inst))
+    wald = float(fs.loc["lnp", "f.stat"])
     return {"coef": float(r.params["lnp"]), "se": float(r.std_errors["lnp"]),
-            "first_stage_F": float(fs.loc["lnp", "f.stat"]), "n_obs": int(r.nobs),
+            "first_stage_wald_chi2": wald, "first_stage_F": wald / len(inst), "n_obs": int(r.nobs),
             "n_events": int(f[f.treated == 1].groupby(["stack", "appid"]).ngroups), "n_games": int(f.appid.nunique())}
 
 
@@ -162,9 +170,12 @@ def part_b(stacks, bs, outdir):
         rows.append({"design": design, "sample": sample, "outcome": "neg_log_rank", "b": np.nan, **base})
         for b in bs:
             r = iv_fit(f, "lu_%.2f" % b)
+            # the -1 is not estimated: units are defined as revenue / price, so it holds by construction
             r["elasticity_from_formula"] = b * base["coef"] - 1
+            r["revenue_elasticity_chart_implied"] = b * base["coef"]
             rows.append({"design": design, "sample": sample, "outcome": "ln_units", "b": b, **r})
-        log("B %s / %s: rank coef %.3f (%.3f), F %.0f" % (design, sample, base["coef"], base["se"], base["first_stage_F"]))
+        log("B %s / %s: rank coef %.3f (%.3f), first-stage F %.0f (Wald %.0f)" % (design, sample, base["coef"], base["se"],
+                                                                                  base["first_stage_F"], base["first_stage_wald_chi2"]))
     out = pd.DataFrame(rows)
     out.to_csv(os.path.join(outdir, "units_iv_elasticity.csv"), index=False)
     return out

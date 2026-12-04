@@ -130,7 +130,7 @@ The shipped case lists are in `results/sales_validation/cases.csv` and `cases_se
 | Fatigue: −3.0 pp per 10 pts previous depth | `saturation_v2/saturation_results.csv` |
 | Nested logit λ = −0.03 [−0.10, 0.04] | `nested_logit/n3/results.csv`; N1/N2 in `nested_logit/n1/`, `n2/`; counterfactuals in `nested_logit/summary_v2/` |
 | Iteration 1: players +58.7% / +22.9% | `event_study/summary.json`; robustness in `event_study_v2/` |
-| Estimated units (U2), publisher weeks 0–1: +75.6% (b = 0.39) to +93.6% (b = 0.95); weekly units elasticity −1.12 to −1.28 (lower bounds) | `rank_units_u2/units_event_study_summary.csv`, `units_iv_elasticity.csv` |
+| Estimated units (U2), publisher weeks 0–1: +75.6% (b = 0.39) to +93.6% (b = 0.95); chart-implied revenue +7.0% to +18.0%; revenue elasticity −0.12 to −0.28 (the units elasticity adds an assumed −1; `DECISIONS.md` U2.6) | `rank_units_u2/units_event_study_summary.csv`, `units_iv_elasticity.csv` |
 | ITAD vs Mendeley agreement 98.9% | `itad/validation/validation.json` |
 | Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.23; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
 | Sales check: reviews rose in all 7 developer-reported cases; too few cases for inference | `sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json` |
