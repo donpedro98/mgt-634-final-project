@@ -1104,3 +1104,18 @@ Conor reviewed Step Q from a Windows laptop and found five problems. Each is fix
 **Q5.5 The baseline environment.** Script 23 switches its payoff to PPML whenever it can import `pyfixest`, and `uv run` without `--group ppml` does not uninstall it, so after Step Q a rerun of 23 silently stops being the shipped log-OLS (found by Conor in PR #20). A plain `uv sync` removes the group (checked). The warning is in this script's usage note and in `CLAUDE.md`.
 
 The charts were drawn with the style module's default font on a Mac (Helvetica Neue). For the deck, redraw them with `MCK_SANS="Liberation Sans"` as `slides/SLIDE_DESIGN.md` asks.
+
+---
+
+## Deck D1: the 10-slide deck (4 Dec 2026, Jacob, with Claude Code; branch `claude/project-thread-rbmyd0`)
+
+Built `slides/steam_discounts_presentation.pptx` from `docs/analysis_plan.md`'s 10 slides with `slides/build/` (python-pptx, added with `uv add python-pptx`). The old draft `slides/steam_discounts_slides.pptx` is unchanged. No estimate was run or changed; every number is read from results files and listed in each slide's speaker notes.
+
+- **Slide 1 is the cover**, carrying the question, so the talk is 10 slides; references and three appendix slides (prediction, Iteration 1 players, nested logit) follow. Alternative: a cover plus 10 content slides (11 in the talk).
+- **Inputs from open pull requests:** #23 units (`1ccbe7d`), #24 Jacob's analysis 3 (`1e0f92c`) and #25 Don-Pedro's analysis 3 (`b7937fb`). Slides 3, 5, 6, 9 and 10 change if they do. Per CLAUDE.md, the units numbers still need a teammate's reproduction before the deck is final; the slide notes say so.
+- **Slide 4 headline:** Poisson on games 6+ months old (+0.97 / −0.83 months, `results/poisson_age6/`), with the pre-registered all-games Poisson (−2.08 / −2.62), log OLS and both baselines on the same chart, as Q3 asked. Alternative: the shipped log-OLS bracket (+1.45 / −0.70). Chosen because #16 is merged and keeps zero-review months; the note says the 6-month rule came after seeing results.
+- **Slide 6 shows both analysis 3 models** (A: #24, 43%; B: #25, 44% at −3.65 and 33% at −2.25), headline "about 43% off beats the typical 67%". Put to Jacob as a decision; pending. They disagree on the role of fatigue (A returns to 66% without it; B gets 44% without it), which the slide states.
+- **Slide 5 includes the pre-registered Poisson IV on all games (−0.20)** in grey as unstable, rather than dropping it; the title excludes it as "launch-driven".
+- **Slide 8:** synthetic control is a placeholder row (analysis 4 not run).
+- **Slide 9:** rows ranked by how much each threat could move the recommendations; the ranking is a judgment for the team to change.
+- **Derived numbers** (computed in `build_deck.py` from file values, formulas in the notes): chart-implied revenue in weeks 0–1 = exp(b × 0.174) − 1 = 7% (b 0.39) to 18% (b 0.95); fatigue per 10 points = 10 × −0.0030 = −3.0 pp; doubling the gap = 0.0762 × ln 2 = +5.3 pp.
