@@ -76,7 +76,7 @@ The course's standard for reproducible work (Session 9's guide to working with a
 - **Never commit to `main` directly.** Start every piece of work from an up-to-date `main` on a new branch: `git switch main && git pull && git switch -c <name>/<topic>` (for example `megan/literature-slide`).
 - Make small commits with clear messages. Commit and push only when the user asks.
 - Open a pull request into `main` with `gh pr create`. The description must use the template in `.github/pull_request_template.md`: fill in the summary, how to check the change, and the author checklist.
-- Tasks live on the project board (https://github.com/users/donpedro98/projects/1). Before starting a task, convert its draft to an issue in this repository and set it to In progress; if the pull request finishes it, put `Closes #<issue number>` in the description so the board moves it to In review and then Done.
+- Tasks live on the project board (https://github.com/users/donpedro98/projects/1). Before starting a task, check that nobody has claimed it (see "Claim before starting" under Team rules), then convert its draft to an issue in this repository, assign the user and set it to In progress; if the pull request finishes it, put `Closes #<issue number>` in the description so the board moves it to In review and then Done.
 - **At least one other team member must review and approve** the pull request before it is merged, and **every box in the description must be ticked**. The `PR checklist` status stays pending until they are (a workflow sets it; the workflow run itself succeeds, so nobody gets failure emails). When new commits are pushed, the reviewer checklist is unticked automatically and the approval is dismissed, so the reviewer looks again.
 - Never approve your own pull request, never merge someone else's without their go-ahead, and never force-push to `main`.
 - Commits list only the person who made them as author. Do not add Claude co-author lines or "Generated with Claude Code" footers.
@@ -89,6 +89,8 @@ The course's standard for reproducible work (Session 9's guide to working with a
 ### Team rules
 
 Add new rules here, each with the date it was agreed.
+
+- **Claim before starting (4 Dec 2026).** Before any work on a task (analysis, check, slides or write-up), look it up on the project board: `gh project item-list 1 --owner donpedro98 --limit 100 --format json` lists every card with its status and assignees (or open the board in a browser). A task with an assignee, or with status In progress, In review or Blocked, belongs to that person. If the task the user asked for is claimed by someone else, stop and tell the user who has it, and suggest an unclaimed task instead; never start parallel work on it. If it is unclaimed, ask the user to confirm, then claim it (convert the draft to an issue, assign the user, set In progress) before writing anything. Work that isn't on the board gets a card, claimed the same way, first. Reviewing an open pull request needs no card. Why: on 4 Dec two members built analysis 3 in parallel (#24 and #25).
 
 ## Verifying the shipped results
 
@@ -221,6 +223,6 @@ All files are under `submission/results/`.
 - **Top sellers:** never download the current, incomplete week. The downloader caches weeks forever, so a partial week is never refreshed.
 - **Superseded outputs in `results/`:** `nested_logit/summary/` is replaced by `summary_v2/`; `itad/event_studies/depth_counterfactuals.csv` by `nested_logit/summary_v2/counterfactuals.csv`; `saturation/` by `saturation_v2/`; `optimal/` by `optimal_v2/`. The first counterfactuals priced the whole month at the sale price (`DECISIONS.md`, S5.0).
 - **Delisted games:** 41 of the original games have no store page. That is expected; they stay in the sample.
-- **PPML** (Poisson) robustness has not been run. `uv sync --group ppml` installs `pyfixest`, which it needs.
+- **PPML and the baseline environment.** The Poisson step (`27_poisson.py`, `DECISIONS.md` Q0–Q5) needs `pyfixest`, which `uv sync --group ppml` installs. Script 23 silently switches its payoff to PPML whenever it can import `pyfixest`, and `uv run` without `--group ppml` does not uninstall it. Run a plain `uv sync` before any baseline script (it removes the group), and check with `uv run python -I -c "import importlib.util as u; print(u.find_spec('pyfixest'))"` (expect `None`). Found by Conor in PR #20.
 - **`pilot_analysis.py`** is the proposal-stage pilot and imports `upshot_style`, a package that is not in this repository, so it does not run. It is not part of the pipeline.
 - **The slides and PDFs** still cite some old paths (for example "Code and Data/README.md" on slide 4); the folder is now `submission/`.
