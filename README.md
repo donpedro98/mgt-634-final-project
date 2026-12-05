@@ -92,20 +92,21 @@ To check every headline number yourself (about 30 minutes, no downloads, any lap
 
 ## What to open first
 
-1. **Ten-slide presentation.** Once the deck merges, use the [PowerPoint on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pptx) or the [PDF on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pdf).
-   - Until then, open the December 5 review copy in [PowerPoint](https://github.com/donpedro98/mgt-634-final-project/blob/6ef1b3049851964e1c5b1193caa4d9c7612a8271/slides/steam_discounts_presentation.pptx) or [PDF](https://github.com/donpedro98/mgt-634-final-project/blob/6ef1b3049851964e1c5b1193caa4d9c7612a8271/slides/steam_discounts_presentation.pdf). The PDF was exported from PowerPoint. The team still needs to confirm speakers, check the final fonts and refresh the export after any edits ([#28](https://github.com/donpedro98/mgt-634-final-project/issues/28)).
+1. **Ten-slide presentation.** Open the [PowerPoint on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pptx) or the [PDF on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pdf).
    - The [slide replication guide](submission/docs/SLIDE_REPLICATION.md) maps the estimates to saved tables and explains how to rebuild the deck. The older 15-slide `steam_discounts_slides.pptx` is historical.
 2. **`reports/steam_discounts_models_explained.pdf`**: a 20-page study guide.
    - It explains each of the eight models in plain words, then gives the equation and the regression table.
    - It ends with likely presentation questions and short answers.
 3. **`reports/steam_discounts_full_report_v8.pdf`**: the full 40-page technical report, built by `07_build_report_v2.py`. It is optional for grading; the slides and the code folder are what we must submit.
 
+**Before presenting**, confirm the speaking order and check the [final fonts](https://github.com/donpedro98/mgt-634-final-project/issues/28). If the slides change, export the PDF again from PowerPoint.
+
 ## What the presentation estimates
 
 [IsThereAnyDeal](https://isthereanydeal.com/) mapped 3,673 games for 2019–2026. Of these, 3,648 had nonempty price histories. We linked prices to Steam's weekly top-100 revenue chart and monthly reviews. Samples vary by analysis. See the [slide guide](submission/docs/SLIDE_REPLICATION.md) for files, assumptions and calculations.
 
 - **Sales.** The estimated chance of a top-100 week rises by 19 percentage points during the first two weeks of publisher-timed discounts. Pre-trends complicate causal interpretation.
-- **Payoff.** The pre-registered Poisson analysis finds a loss under both price assumptions. In the later restriction to games at least six months old, the bounds span −0.83 to +0.97 months of normal revenue relative to month −1.
+- **Payoff.** The pre-registered Poisson analysis finds a loss under both price assumptions. After excluding known launches under six months old and retaining unknown release dates, the bounds span −0.83 to +0.97 months of normal revenue relative to month −1.
 - **Elasticity.** The pooled review-based IV estimate is −3.65. Estimates using inferred units depend on how we convert chart ranks to revenue.
 - **Discount policy.** The pooled model that chooses discount depth, duration and spacing favors about 43% off. The preferred discount ranges from 43% to 58% across the selected estimates of how a deeper sale affects the next one ([D3.4](submission/docs/DECISIONS.md)). Holding timing fixed, the depth-only model favors 44% with the review elasticity and 33% with the Poisson elasticity.
 - **Valve's rule.** Sale timing shifted. The comparison shows no detectable relative frequency change, and the groups already differed in their trends.

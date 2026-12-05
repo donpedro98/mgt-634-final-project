@@ -480,15 +480,15 @@ def build(res, charts, out):
     PX = 9.55
     tw = PX - L - 0.4
     pg = frame(s, 4, "Do discounts pay off?",
-          "The full Poisson sample shows losses. Without recent launches, the payoff depends on price",
-          ["We added the six-month cutoff after seeing the results. Bars show separate 95% intervals "
+          "The full Poisson sample shows losses. With an age cutoff, the payoff depends on price",
+          ["We excluded known launches under six months old after seeing the results. Unknown dates stay in. Bars show 95% intervals "
            "for each price scenario. " + ITAD], title_w=tw, panel=True)
     panel_header(s, L, TOP, tw, "Net payoff over months 0–3,", "months of normal revenue")
     picture(s, charts / "s4_payoff.png", L, TOP + 0.48,
             f"Relative to month −1, both full-sample Poisson estimates are negative. "
             f"With the six-month cutoff, the two price scenarios give "
             f"{num(n['np_age6_m1_R_lower'], 2)} and {num(n['np_age6_m1_R_upper'], 2, True)} months of revenue.")
-    navy_panel(s, PX, "Poisson, games 6+ months old,\nrelative to month −1", [
+    navy_panel(s, PX, "Poisson, six-month cutoff,\nrelative to month −1", [
         (num(n["np_age6_m1_R_upper"], 2, True),
          "months of revenue using the monthly average posted price"),
         (num(n["np_age6_m1_R_lower"], 2),
@@ -500,7 +500,7 @@ def build(res, charts, out):
         "list price adjusted for the month's largest discount. We sum proportional revenue changes "
         "over months 0–3. Each scenario has its own confidence interval. Games with unknown release "
         "dates stay in the restricted sample.",
-        f"Headline (Poisson on games at least 6 months old, keeps zero-review months, "
+        f"Headline (Poisson with the six-month cutoff, keeps zero-review months, "
         f"{count(n['np_age6_events'])} discounts, {count(n['np_age6_games'])} games): "
         f"{num(n['np_age6_m1_R_upper'], 2, True)} [{num(n['np_age6_m1_R_upper_lo'], 2)}, "
         f"{num(n['np_age6_m1_R_upper_hi'], 2)}] upper, {num(n['np_age6_m1_R_lower'], 2)} "
@@ -520,7 +520,7 @@ def build(res, charts, out):
           f"Monthly reviews suggest a price elasticity of {num(n['eps'], 2)}. "
           f"Weekly unit estimates range from {num(n['ue_ch_0.95'], 2)} to {num(n['ue_fl_0.39'], 2)}",
           ["The review models use discount timing as an instrument for price. "
-           "We cluster standard errors by game. The unit models vary the assumed rank slope b. " + ITAD])
+           "We cluster standard errors by game. The six-month cutoff retains unknown release dates. " + ITAD])
     cw = 7.5
     panel_header(s, L, TOP, cw, "Price elasticity estimates by measure and sample")
     picture(s, charts / "s5_elasticity.png", L, TOP + 0.48,
@@ -546,7 +546,7 @@ def build(res, charts, out):
         f"Headline 2SLS (two instruments): {num(n['eps'], 2)} (SE {n['eps_se']:.2f}); dollar alpha "
         f"{n['alpha']:.3f} ({n['alpha_se']:.4f}). Hansen J p = {n['eps_J']:.3f} (log spec): the two "
         f"instruments disagree, so the one-instrument estimates are shown too.",
-        f"Poisson IV on games 6+ months old: {num(n['piv_age6'], 2)} "
+        f"Poisson IV with the six-month cutoff: {num(n['piv_age6'], 2)} "
         f"[{num(n['piv_age6_lo'], 2)}, {num(n['piv_age6_hi'], 2)}]; on all games "
         f"{num(n['piv_all'], 2)} [{num(n['piv_all_lo'], 2)}, {num(n['piv_all_hi'], 2)}]. "
         f"The month +1 instrument has no stable Poisson IV estimate (DECISIONS.md Q4, Q5.4).",
@@ -614,8 +614,8 @@ def build(res, charts, out):
     frame(s, 7, "Discount fatigue and spacing",
           f"A 10-point deeper discount predicts a {abs(depth10):.0f}-point smaller gain "
           "in the chance of reaching the top 100 next time",
-          [f"Lift compares weeks 0–1 with weeks {MINUS}4 to {MINUS}1. Models control for game, month "
-           "and current depth. Standard errors cluster by game. The exploratory clean sample excludes sales "
+          [f"Chart lift compares weeks 0–1 with weeks {MINUS}4 to {MINUS}1. Review lift compares log reviews in the sale month with the prior three months. "
+           "Errors cluster by game. The clean sample excludes sales "
            "in the prior three months. † Counts sales 91–180 days earlier. " + ITAD])
     lw = 4.3
     panel_header(s, L, TOP, lw, "What predicts the next sale’s lift?")
@@ -654,7 +654,7 @@ def build(res, charts, out):
              "shows no consistent penalty.", h=BOT - ty - 0.4)
     notes(s, 7, [
         "Top-100 lift is the change in the chance of a chart week. The table reports probability "
-        "units for the first two columns and log review lift for the third. Multiply probabilities "
+        "units for the first two columns. The third subtracts mean log reviews in the prior three months from log reviews in the sale month. Models control for game, month and current depth. Multiply probabilities "
         "by 100 for percentage points.",
         f"The full sample gives {num(depth10, 2)} points per 10 points of prior depth. "
         f"Moving from 30 to 60 days changes predicted lift by 100 × {n['fat_gap']:.6f} × ln(61/31) "
@@ -739,7 +739,7 @@ def build(res, charts, out):
          "We chose the age cutoff after seeing the results"],
         ["Price instruments", "Both instruments together and the current month alone",
          f"Hansen J p = {n['eps_J']:.3f}. Current month alone gives {num(n['tsls_d0_all'], 2)}",
-         "The next-month Poisson fit has multiple solutions"],
+         "With the age cutoff, next-month Poisson IV has multiple solutions"],
         ["Discount policy", "Model A under sampling variation and different fatigue assumptions",
          f"Central 95% bootstrap interval of {n['dyn_d_lo']:.0f}–{n['dyn_d_hi']:.0f}% off",
          f"Removing all fatigue shifts the optimum to {n['dyn_nofat']:.0f}% off"],
@@ -803,7 +803,7 @@ def build(res, charts, out):
          (f"Model A favors {n['dyn_G']:.0f} days off. With a weaker penalty for past depth, "
           f"it favors up to {n['dyn_rng_G_hi']:.0f} days off and {n['dyn_rng_hi']:.0f}% discounts.", False)],
         [("Measure four-month revenue. ", True),
-         ("Both price scenarios imply losses in the original Poisson sample. Excluding recent launches "
+         ("Both price scenarios imply losses in the original Poisson sample. Excluding known recent launches "
           "makes the sign depend on price.", False)],
     ]
     y = TOP + 0.05
@@ -937,12 +937,12 @@ def build(res, charts, out):
             ("average", "Average of LASSO, forest and boosting"))
     ], highlight=5, bottom=BOT)
     appendix_read(s, f"The combined forecast explains {100 * n['p2_average_r2']:.0f}% of "
-                     f"variation in log lift. Actual lift averaged {n['p2_low_actual']:.0f}% "
-                     f"in the bottom fifth of forecasts and {n['p2_high_actual']:.0f}% in the top fifth.")
+                     f"variation in log lift. Mean log lift converts to a {n['p2_low_actual']:.0f}% gain "
+                     f"in the bottom fifth of forecasts and a {n['p2_high_actual']:.0f}% gain in the top fifth.")
     x = L + 7.6
     panel_header(s, x, 4.25, R - x, "Where the forecast misses")
     text(s, x, 4.85, R - x, 1.70, [
-        f"For the top fifth, the model predicted only {n['p2_high_pred']:.0f}% lift on average. "
+        f"On the same scale, the forecast for the top fifth was only {n['p2_high_pred']:.0f}%. "
         f"Across all discounts, actual lift exceeded the forecast by {n['p2_bias']:.3f} log points on average.",
         "Publishers can use the ranking to prioritize tests. The size of the gain remains uncertain.",
     ], size=14, after=10)
@@ -954,7 +954,9 @@ def build(res, charts, out):
         "and some inputs were imperfectly known when a sale began. A forecast cannot establish "
         "how changing the discount would affect demand.",
         "Group events by predicted lift. The bottom and top fifths use the average model’s "
-        "first and last quintiles. Bias is actual minus predicted log lift.",
+        "first and last quintiles. Average log lift within each group, then convert the mean "
+        "to a percentage with 100 times (exp(mean) minus 1). Apply the same calculation to "
+        "the forecasts. Bias is actual minus predicted log lift.",
     ], ["prediction_v2/test_scores.csv (mae, r2, bias)",
         "prediction_v2/quintiles.csv (average, mean_actual_pct and mean_pred_pct)",
         "prediction_v2/summary.json (n_test, n_dev and prior use of the test period)",
