@@ -1255,3 +1255,9 @@ Kept the historical report builder unchanged and documented two edits for a work
 ## Portable report builder (5 Dec 2026)
 
 Following review of #20, we now ship `07_build_report_v2_fix.py` alongside the historical source so readers can run the two fixes directly. Only the day format and appendix path differ. We kept the draft labels and original prediction section for historical reproducibility. No sample, estimate or reference result changed. A single uncached panel build supplies both player-file counts, so a second build is only needed when the report lacks a matching log and the first build used cached players. Follow-up tests are tracked in #33.
+
+### Slide evidence review (5 Dec 2026, PR #22)
+
+Keep the agreed analysis plan unchanged. Put proposed checks in `slides/EVIDENCE.md` and omit exploratory figures without committed sources. Show the original and exploratory Poisson samples together because the team chose the age rule after inspecting results. Round directly from the Q5 CSV files. Correct the giveaway week and publication details in both literature sources using Danny’s [reference checks](https://github.com/donpedro98/mgt-634-final-project/pull/22). The archived PDF predates these corrections. No sample or model changed.
+
+For slide 6, follow D3.4 and report both pooled fatigue estimates. The range describes sensitivity to the fatigue assumption. The separate depth-only model fixes the duration and gap.
