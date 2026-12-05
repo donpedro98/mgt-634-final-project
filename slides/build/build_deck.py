@@ -316,8 +316,7 @@ def build(res, charts, out):
     f_rank = "rank_units_u2/units_event_study_summary.csv"
     neg = Rs.row(f_rank, spec="pooled_rank101_floor", outcome="neg_log_rank", design="publisher")
     beta_rank = float(neg["avg_wk0_1"])
-    rev_lo = 100 * (math.exp(0.39 * beta_rank) - 1)
-    rev_hi = 100 * (math.exp(0.95 * beta_rank) - 1)
+    rev_lo, rev_hi = n["u_rev_0.39"], n["u_rev_0.95"]
     gap_double = 100 * n["fat_gap"] * math.log(2)
     depth10 = 1000 * n["fat_depth"]           # pp per 10 points of depth
     del rank_lift
@@ -346,8 +345,9 @@ def build(res, charts, out):
          f"{abs(n['eps']):.1f}% more buyers, "
          "measured by reviews"),
         (f"{n['dyn_depth']:.0f}%",
-         f"Revenue-maximizing depth in two separate models ({n['dyn_depth']:.0f}% and "
-         f"{n['dp_2sls_depth']:.0f}%), against the {n['dyn_obs_depth']:.0f}% publishers typically give"),
+         f"Revenue-maximizing depth ({n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}% across fatigue estimates; "
+         f"{n['dp_2sls_depth']:.0f}% in a second model), against the {n['dyn_obs_depth']:.0f}% "
+         f"publishers typically give"),
     ]
     y = 1.25
     for i, (big, desc) in enumerate(cover_rows):
@@ -366,7 +366,7 @@ def build(res, charts, out):
         "how deep and how often, and should Valve change its rules?",
         "Three numbers: discounts sell; buyers are price-sensitive; but the best depth is well "
         "below what publishers give today.",
-    ], [f"{k}: {Rs.used[k]}" for k in ("m1_pub", "m1_pub_events", "eps", "dyn_depth",
+    ], [f"{k}: {Rs.used[k]}" for k in ("m1_pub", "m1_pub_events", "eps", "dyn_depth", "dyn_rng_hi",
                                           "dp_2sls_depth", "dyn_obs_depth")]
        + ["3,673 games: itad/history_coverage.json (appids_in_id_map)"])
 
@@ -463,8 +463,8 @@ def build(res, charts, out):
         "No slump after: weeks 2–6 stay positive.",
         f"Units (Jacob, PR #23, not yet reviewed or reproduced): ln units = b x (-ln rank) - ln price; "
         f"{count(n['u_pub_events'])} events after dropping free-price weeks. Revenue implied by the "
-        f"rank change = exp(b x {beta_rank:.3f}) - 1 = {rev_lo:.1f}% (b 0.39) to {rev_hi:.1f}% "
-        f"(b 0.95), computed from the neg_log_rank row. CLAUDE.md: a teammate must reproduce "
+        f"rank change: {rev_lo:.1f}% (b 0.39) to {rev_hi:.1f}% (b 0.95), the lr_ rows "
+        f"(= exp(b x {beta_rank:.3f}) - 1 from the neg_log_rank row). CLAUDE.md: a teammate must reproduce "
         f"these before they stay on the slide.",
     ], files("m1_pub", "m1_plat", "rule", "free", "m1_refwin", "u_pub_0.39", "u_price")
        + ["Chart: rank_units_u2/coefs_units.csv (pooled_rank101_floor, publisher)"])
@@ -554,8 +554,8 @@ def build(res, charts, out):
     # ===================== 6. Optimal discount =============================
     s = content()
     pg = frame(s, 6, "What discount is optimal?",
-          f"Discount shallower: about {n['dyn_depth']:.0f}% off beats the typical "
-          f"{n['dyn_obs_depth']:.0f}% in two separate models",
+          f"Discount shallower than the typical {n['dyn_obs_depth']:.0f}%: about "
+          f"{n['dyn_depth']:.0f}% off, {n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}% across fatigue estimates",
           ["Note: A chooses length and gap within Steam's rules (1–14 days, 30+ days apart) and "
            "includes discount fatigue; B fixes 7-day discounts 31 days apart, without fatigue. "
            "Heights differ by design; compare the peaks. " + ITAD], title_w=tw, panel=True)
@@ -565,9 +565,9 @@ def build(res, charts, out):
             f"{n['dp_2sls_depth']:.0f}% (elasticity -3.65) and {n['dp_piv_depth']:.0f}% (-2.25); "
             f"typical depth {n['dyn_obs_depth']:.0f}%.")
     navy_panel(s, PX, "So what", [
-        (f"{n['dyn_depth']:.0f}–{n['dp_2sls_depth']:.0f}%",
-         f"best depth at elasticity {num(n['eps'], 2)} in models A and B "
-         f"(B gives {n['dp_piv_depth']:.0f}% at {num(n['piv_age6'], 2)})"),
+        (f"{n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}%",
+         f"best depth in model A across fatigue estimates ({n['dyn_depth']:.0f}% as shipped); "
+         f"model B: {n['dp_2sls_depth']:.0f}% ({n['dp_piv_depth']:.0f}% at {num(n['piv_age6'], 2)})"),
         (f"{n['dyn_obs_depth']:.0f}%",
          "typical custom discount since March 2022, and the static logit's answer"),
         (f"+{n['dyn_gain']:.0f}% (A)",
@@ -584,6 +584,8 @@ def build(res, charts, out):
         f"pre-discount dip, and chooses depth, length and gap. Best: {n['dyn_depth']:.0f}% for "
         f"{n['dyn_L']:.0f} days, then {n['dyn_G']:.0f} days off; bootstrap depth "
         f"{n['dyn_d_lo']:.0f}–{n['dyn_d_hi']:.0f}%, gap {n['dyn_G_lo']:.0f}–{n['dyn_G_hi']:.0f} days. "
+        f"Scaling the depth-fatigue term down to the clean review spec's size (D3.4) moves the "
+        f"best depth to {n['dyn_rng_hi']:.0f}% (gap {n['dyn_rng_G_hi']:.0f} days): hence the range. "
         f"+{n['dyn_gain']:.1f}% vs observed practice ({n['dyn_obs_depth']:.0f}%, "
         f"{n['dyn_obs_L']:.0f} days, {n['dyn_obs_G']:.0f}-day gap).",
         f"Model B (Don-Pedro, PR #25): depth only, 7-day discounts every {n['dp_gap']:.0f} days, no "
@@ -596,7 +598,7 @@ def build(res, charts, out):
         "effects on the publisher's other games are outside both models (lambda near 0 only "
         "rules out extra substitution within a genre). Revenue levels are model-specific; the "
         "depth is what both agree on.",
-    ], files("dyn_depth", "dyn_gain", "dyn_nofat", "dyn_static", "dp_2sls_depth", "dp_piv_depth")
+    ], files("dyn_depth", "dyn_rng_hi", "dyn_gain", "dyn_nofat", "dyn_static", "dp_2sls_depth", "dp_piv_depth")
        + ["Chart: dynamic_discount/path_depth.csv; discount_opt/depth_paths.csv"])
 
     # ===================== 7. Fatigue =======================================
@@ -770,17 +772,18 @@ def build(res, charts, out):
     PX2 = 8.95
     tw2 = PX2 - L - 0.4
     pg = frame(s, 10, "Recommendations",
-          f"Keep discounting, shallower: about {n['dyn_depth']:.0f}% off for "
-          f"{n['dyn_L']:.0f} days, soon after each cool-down",
+          f"Keep discounting, shallower: about {n['dyn_depth']:.0f}% off ({n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}%) "
+          f"for the full {n['dyn_L']:.0f} days",
           [ITAD], title_w=tw2, panel=True)
     recs = [
         [("Discount: ", True), (f"a publisher's discount adds {pp(n['m1_pub'], 0)[1:]} points to "
                                 f"the chance of a top-100 week, also when Valve's rule sets the date.", False)],
-        [("Go shallower: ", True), (f"about {n['dyn_depth']:.0f}% off, not "
+        [("Go shallower: ", True), (f"about {n['dyn_depth']:.0f}% off ({n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}%), not "
                                    f"{n['dyn_obs_depth']:.0f}%; each 10 points deeper costs the "
                                    f"next discount {abs(depth10):.0f} points of lift.", False)],
         [("Run the full 14 days, then go again: ", True),
-         (f"model A's best gap is {n['dyn_G']:.0f} days, just past the 30-day cool-down.", False)],
+         (f"model A's best gap is {n['dyn_rng_G_lo']:.0f} to {n['dyn_rng_G_hi']:.0f} days, "
+          f"at or past the 30-day cool-down.", False)],
         [("Don't bank on the payoff: ", True),
          (f"over four months it runs from {num(n['np_age6_m1_R_lower'], 1)} to "
           f"{num(n['np_age6_m1_R_upper'], 1, True)} months of revenue.", False)],
@@ -818,7 +821,7 @@ def build(res, charts, out):
         f"picks a {n['dyn_G']:.0f}-day gap (bootstrap {n['dyn_G_lo']:.0f}-{n['dyn_G_hi']:.0f}).",
         f"The Valve cool-down point is model A's inference (DECISIONS.md, analysis 3): the 30-day "
         f"gap binds in {100 * n['dyn_G30']:.0f}% of bootstrap draws (pooled).",
-    ], files("m1_pub", "dyn_depth", "fat_depth", "fat_gap", "np_age6_m1_R_lower", "lam",
+    ], files("m1_pub", "dyn_depth", "dyn_rng_hi", "dyn_rng_G_hi", "fat_depth", "fat_gap", "np_age6_m1_R_lower", "lam",
              "cd_mode_2022"))
 
     # ===================== References =======================================

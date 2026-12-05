@@ -23,7 +23,7 @@ for spec in jacob/u2-ranks-to-units:rank_units_u2 jacob/a3-dynamic-discount:dyna
 done
 ```
 
-After they merge, pass `--results results` instead. The deck reads these exact commits: #23 at `1ccbe7d`, #24 at `1e0f92c`, #25 at `b7937fb`. If a PR changes, rebuild the charts and check the slides that use it (3, 5, 6, 9, 10).
+After they merge, pass `--results results` instead. The deck reads these exact commits: #23 at `8f5c053`, #24 at `759367f`, #25 at `f1ff4e2`. If a PR changes, rebuild the charts and check the slides that use it (3, 5, 6, 9, 10).
 
 ## Build
 

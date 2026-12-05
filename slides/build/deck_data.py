@@ -92,6 +92,9 @@ def load(root):
         r = R.row(f, spec="charted_all_11_weeks", outcome=f"lu_{b}", design="publisher")
         n[f"u_ch_{b}"] = R.get(f"u_ch_{b}", f, r["pct_wk0_1"])
         n["u_ch_events"] = R.get("u_ch_events", f, r["n_treated"])
+    for b in ("0.39", "0.95"):
+        r = R.row(f, spec="pooled_rank101_floor", outcome=f"lr_{b}", design="publisher")
+        n[f"u_rev_{b}"] = R.get(f"u_rev_{b}", f, r["pct_wk0_1"])
     r = R.row(f, spec="pooled_rank101_floor", outcome="lnp", design="publisher")
     n["u_price"] = R.get("u_price", f, r["pct_wk0_1"])
     n["u_price_late"] = R.get("u_price_late", f, r["pct_wk2_6"])
@@ -184,6 +187,16 @@ def load(root):
     n["dyn_nofat"] = R.get("dyn_nofat", f, d["sensitivity"]["no_fatigue"]["depth"])
     n["dyn_pstar"] = R.get("dyn_pstar", f, d["foc_iteration_s0_small"]["p_star"])
     n["dyn_list"] = R.get("dyn_list", f, d["list_price"])
+
+    f = "dynamic_discount/fatigue_depth_scale.csv"
+    r = R.row(f, tier="pooled", label="as_shipped")
+    n["dyn_rng_lo"] = R.get("dyn_rng_lo", f, r["depth"])
+    n["dyn_rng_G_lo"] = R.get("dyn_rng_G_lo", f, r["G"])
+    r = R.row(f, tier="pooled", label="review_clean_spec")
+    n["dyn_rng_hi"] = R.get("dyn_rng_hi", f, r["depth"])
+    n["dyn_rng_G_hi"] = R.get("dyn_rng_G_hi", f, r["G"])
+    if n["dyn_rng_lo"] != n["dyn_depth"]:
+        raise SystemExit("fatigue_depth_scale as_shipped depth differs from results.json optimum")
 
     # ---- Analysis 3: Don-Pedro's depth model (PR #25) ------------------
     f = "discount_opt/scenarios.csv"
