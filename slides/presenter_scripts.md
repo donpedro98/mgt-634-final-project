@@ -48,9 +48,9 @@ The chart turns ranks into estimated units sold: they rise 76 to 94% during the 
 
 **[Slide 4]** Selling more during a sale doesn't mean it paid off. Some buyers would have paid full price, and a sale can pull purchases forward. So we add up the revenue change over four months, the sale month and the three after, in months of normal revenue.
 
-We only see posted prices, so we use two assumptions. The dark dots assume buyers paid the month's average posted price; the blue squares assume they paid the price after the month's largest discount. The truth is somewhere in between.
+We only see posted prices, so we use two price assumptions: the dark dots use the month's average posted price, the blue squares the price after its largest discount. The answer flips depending on which we use, and we don't have the receipts to settle it.
 
-Our headline, on the right, is a Poisson model that keeps months with zero reviews and leaves out games we know launched less than six months earlier. It gives plus 0.97 months under the average price and minus 0.83 under the discounted price. On all games, Poisson shows losses either way, because a few new hits, whose reviews fall naturally after launch, dominate it. We chose the six-month cutoff after seeing that, so we show both.
+Our headline, on the right, is a Poisson model that keeps zero-review months and leaves out games known to be under six months old. It gives plus 0.97 months under the average price and minus 0.83 under the discounted price. On all games it shows losses either way, because a few new hits, whose reviews fall after launch, dominate it. We chose the six-month cutoff after seeing that, so we show both.
 
 So whether a discount pays depends on what buyers actually pay, and on costs we can't see. Conor will show how price-sensitive buyers are.
 
@@ -72,19 +72,19 @@ So whether a discount pays depends on what buyers actually pay, and on costs we 
 
 **Script**
 
-How price-sensitive are Steam buyers? We measure that with an elasticity: the percentage change in sales for a 1% change in price. Watch the dotted line at minus 1. To its left, a small price cut raises revenue, because sales rise by more than the price falls.
+How price-sensitive are Steam buyers? An elasticity is the percentage change in sales for a 1% price change. Watch the dotted line at minus 1. Left of it, a small price cut could bring in more money during the sale, if price alone explains the extra purchases. But a sale also gets the game noticed.
 
-Publishers don't cut prices at random, so we use the timing of discounts as an instrument and keep only the price changes that come from the discount calendar. We chose that headline method in advance.
+Publishers don't cut prices at random, so we use discount timing as an instrument, keeping only price changes from the discount calendar. We chose this method in advance.
 
-The headline, in blue, is minus 3.65 from monthly reviews: a 1% lower price goes with about 3.7% more reviews. The other review estimates run from minus 2.25 to minus 3.21. The grey one, Poisson on all games, is unstable because of new launches. The unit estimates, minus 1.12 to minus 2.55, sit closer to minus 1 partly by construction. And a sale also gets attention, so we can't give price all the credit.
+The headline, in blue, is minus 3.65 from monthly reviews: a 1% lower price goes with about 3.7% more reviews. The other review estimates run from minus 2.25 to minus 3.21. The grey one, minus 0.20, includes all games, and new launches make it unstable. The diamonds, minus 1.12 to minus 2.55, come from the chart: we estimate copies sold by dividing revenue by price, so if revenue stays the same, a lower price automatically gives us more estimated copies.
 
-**[Slide 6]** So how deep should a discount be? A one-sale model says keep cutting until the elasticity reaches minus 1: 67% off, about what publishers do today, the dotted line.
+**[Slide 6]** How deep should a discount be? A one-sale model says keep cutting until the elasticity reaches minus 1: 67% off, about what publishers do today, the dotted line.
 
-Model A, the black curve, chooses depth, length and gap together within Steam's rules. It assumes a deep discount weakens the next one, the lift fades during a sale, and sales dip before a discount. It picks 43% off for 14 days, then 34 days off, which projects about 22% more annual revenue than today's typical schedule of 67% off for 7 days with 31 days off. With the weaker fatigue the review data suggest, it moves to 58%; without any fatigue, it's back at 66%.
+Model A, the black curve, chooses depth, length and gap together within Steam's rules. It assumes a deep discount weakens the next one, lifts fade within a sale, and sales dip beforehand. It picks 43% off for 14 days, then 34 days off, about 22% more annual revenue than today's typical 67% off for 7 days, then 31 off. With the weaker fatigue the review data suggest, it moves to 58%.
 
 Model B, our robustness check, keeps 7 days on and 31 off, leaves out fatigue, and lands at 44%, or 33% with the Poisson elasticity.
 
-Both say 67% is deeper than it needs to be. Jacob will show the fatigue evidence.
+Both main models suggest testing a smaller discount. But if a big sale doesn't weaken the next one, model A gets close to today's usual 67%. Jacob will show us what happens after a sale.
 
 **Numbers to remember**
 
@@ -139,7 +139,7 @@ Rows one and two: do discounts sell? When Valve's rule set the timing, or with a
 
 Rows three and four: do discounts pay? The payoff moves with the baseline and with which games we include. With the age cutoff it runs from minus 0.83 to plus 0.97 months, and we chose that cutoff after seeing results, so the sign is open.
 
-Rows five and six: our two instruments disagree somewhat, but the current month alone still gives minus 3.21. Re-estimating model A a thousand times keeps the best depth between 39 and 50%; the bigger risk is the fatigue assumption. And developers' published sales agree on direction in every usable case.
+Rows five and six: our two instruments disagree somewhat, but the current month alone still gives minus 3.21. Across a thousand re-estimates of model A, the central 95% of best depths lies between 39 and 50%; the bigger risk is the fatigue assumption. And developers' published sales agree on direction in every usable case.
 
 **[Slide 10]** So what should a publisher do? Treat our numbers as a test plan. One: track chart lift. Two: test 43% off against the usual 67%. Three: vary the gap; model A favors 34 days off, up to 53 if fatigue is weaker. Four: judge it on four-month revenue, where we're least certain.
 
@@ -150,7 +150,7 @@ Our bottom line: test 43% off for 14 days and track revenue through the next sal
 **Numbers to remember**
 
 - +14.6 (rule-timed) and +18.1 (earlier baseline) against +19.0 overall (slide 9)
-- 39–50%: bootstrap range for model A's depth, versus 43–58% across fatigue assumptions (slides 9–10)
+- 39–50%: central 95% bootstrap interval for model A's depth, versus 43–58% across fatigue assumptions (slides 9–10)
 - 167 of 1,000 draws where the 30-day minimum binds (slide 10)
 
 **Likely questions**
