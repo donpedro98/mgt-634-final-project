@@ -1202,6 +1202,9 @@ Weeks 0–1 average, % vs controls (exp(β) − 1), at b = 0.39 / 0.95:
 - **Chart.** The static-optimum label moved below the blue line (Danny: it covered the line at 60–63%); the dynamic callout shows the 43–58% range with footnote 2; the bootstrap range moved to footnote 1. Rendered as `fig_dynamic_discount_v2` in `output/dynamic_discount_v3/`, shipped as `fig_dynamic_discount.*`.
 - **Noted from Don-Pedro's review, not changed.** (1) α was estimated on month-average prices; applying it to the sale-day price overstates the lift of short, deep sales (at 67% for 7 days, a sale-day multiplier of 7.7 against about 4.7 under the average-price reading). At the optimum (43%, 14 days) the two readings agree (about 3.7), so the headline holds; the static 67% and the revenue levels lean on it, which is why levels are not quoted. (2) Model 1's week-1 coefficient mixes fading demand with 7-day discounts that have ended, so the true day 8–14 lift of a 14-day discount is probably higher; that only strengthens "run the full 14 days". (3) Don-Pedro's #25 reaches 44% by a different route (buyers paying the sale price, fatigue only as a sensitivity) and becomes the robustness check on this analysis.
 - **Merge.** `main` merged in; the `DECISIONS.md` conflict resolved by keeping `main`'s Q entries (through Q5) first and this section after them, both unchanged.
+
+---
+
 ## Deck D1: the 10-slide deck (4 Dec 2026, Jacob, with Claude Code; branch `claude/project-thread-rbmyd0`)
 
 Built `slides/steam_discounts_presentation.pptx` from `docs/analysis_plan.md`'s 10 slides with `slides/build/` (python-pptx, added with `uv add python-pptx`). The old draft `slides/steam_discounts_slides.pptx` is unchanged. No estimate was run or changed; every number is read from results files and listed in each slide's speaker notes.
