@@ -92,23 +92,24 @@ To check every headline number yourself (about 30 minutes, no downloads, any lap
 
 ## What to open first
 
-1. **`slides/steam_discounts_slides.pptx`**: the 15-slide draft deck, with one slide per model (equation, assumption, regression table, chart). Speaker notes hold the extra numbers.
+1. **[Presentation and PDF (PR #26)](https://github.com/donpedro98/mgt-634-final-project/pull/26)**. Look for `slides/steam_discounts_presentation.pptx` and its PDF on the deck branch or on main after merge. The [slide replication guide](submission/docs/SLIDE_REPLICATION.md) maps the numbers to saved tables and explains how to rebuild a comparison copy. The 15-slide `steam_discounts_slides.pptx` is historical.
 2. **`reports/steam_discounts_models_explained.pdf`**: a 20-page study guide.
    - It explains each of the eight models in plain words, then gives the equation and the regression table.
    - It ends with likely presentation questions and short answers.
 3. **`reports/steam_discounts_full_report_v8.pdf`**: the full 40-page technical report, built by `07_build_report_v2.py`. It is optional for grading; the slides and the code folder are what we must submit.
 
-## The study in seven lines
+## What the presentation estimates
 
-We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal) to Steam's weekly top-100 revenue chart and monthly review counts. Then we estimated:
+[IsThereAnyDeal](https://isthereanydeal.com/) mapped 3,673 games for 2019–2026. Of these, 3,648 had nonempty price histories. We linked prices to Steam's weekly top-100 revenue chart and monthly reviews. Samples vary by analysis. See the [slide guide](submission/docs/SLIDE_REPLICATION.md) for files, assumptions and calculations.
 
-- **Event study (diff-in-diff):** a publisher's own discount raises the chance of a top-100 week by **+19 pp** (from 7.6%), with no slump afterwards.
-- **Revenue payoff:** over four months, between **−1.12 and +0.76 months** of normal revenue. It depends on how many buyers would have paid full price.
-- **IV (2SLS):** elasticity **−3.65**, about the same in every price tier. Iteration 1's "cheap games over-discount" result came from the model's functional form.
-- **Natural experiment:** Valve's 2022 cool-down cut changed *when* constrained publishers discounted, not how often relative to others.
-- **Fixed-effects regression:** a deeper last discount makes the next one work less (−3 pp per 10 points).
-- **Nested logit:** discounts don't steal buyers from same-genre rivals (**λ ≈ 0**).
-- **Prediction:** a discount's lift is hard to predict (out-of-sample **R² 0.11**).
+- **Sales.** The estimated chance of a top-100 week rises by 19 percentage points during the first two weeks of publisher-timed discounts. Pre-trends complicate causal interpretation.
+- **Payoff.** The pre-registered Poisson analysis finds a loss under both price assumptions. In the later restriction to games at least six months old, the bounds span −0.83 to +0.97 months of normal revenue relative to month −1.
+- **Elasticity.** The pooled review-based IV estimate is −3.65. Estimates using inferred units depend on how we convert chart ranks to revenue.
+- **Discount policy.** The pooled joint model favors 43% off. The depth-only check gives 44% with the review elasticity and 33% with the Poisson elasticity.
+- **Valve's rule.** Sale timing shifted. The comparison shows no detectable relative frequency change, and the groups already differed in their trends.
+- **Fatigue.** A ten-point deeper previous discount predicts about three percentage points less top-100 lift.
+- **Nested logit.** The within-genre estimate is near zero and fails the nesting check.
+- **Prediction.** The validation-selected average explains about 22% of test variation in first-week player lift in the 2019–20 study.
 
 ## Folder map
 
@@ -127,9 +128,8 @@ We matched daily Steam prices for 3,673 games (2019–2026, from IsThereAnyDeal)
 - **Review the decisions.** Everything decided after Checkpoint G is provisional (logged in `submission/docs/DECISIONS.md`); record any change as a new dated entry.
 - **Literature slide:** Kevin asked for related papers using Steam or similar data. The search is done: `reports/steam_discounts_related_literature.pdf` (20 papers, with a suggested three-line related-work text for the slide; table version in `reports/LITERATURE.md`). Still to do: a Google Scholar check of the citations, reading the two "found, not yet read" papers, and writing the slide.
 - **Edit the deck together** and assign presenters. Every member must be ready to answer questions on any model.
-- **Poisson (PPML) robustness:** not run yet. `uv sync --group ppml` installs `pyfixest`, which it needs. It's optional.
 - **The full report** still says "[team names]" on its title line.
-- **Checkpoints K and M (team decisions):** Model 8 v2 (`submission/results/prediction_v2/`) needs a slide 13 headline and the forecasts for its table. The sales check (`submission/results/sales_validation/`) needs a yes or no on one line for the credibility slide and the case table in the appendix. The proposals are in `submission/docs/DECISIONS.md`, P4 and V4.
+- **Checkpoints K and M (team decisions):** Model 8 v2 (`submission/results/prediction_v2/`) needs an agreed headline and the forecasts for its table. The sales check (`submission/results/sales_validation/`) needs a yes or no on one line for the credibility slide and the case table in the appendix. The proposals are in `submission/docs/DECISIONS.md`, P4 and V4.
 - **Model 8b is not run yet.** Model 8 v2 covers 2019–20 only (first-week player lift, Mendeley data). Model 8b, a top-100 lift prediction for 2019–2026, is pre-registered in `submission/docs/DECISIONS.md` (P-spec 3.2) but has not been run (step P5 of `submission/docs/process/PREDICTION_RUNBOOK.md`).
 
 ## Rules for the data

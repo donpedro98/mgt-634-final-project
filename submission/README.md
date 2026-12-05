@@ -3,6 +3,8 @@
 MGT 634 Empirical Strategy with AI, Yale SOM, Fall 2026.
 Team: Megan Ballew, Conor Flanigan, Danny Nguyen, Don-Pedro Ume, Jacob Weisman.
 
+The [slide replication guide](docs/SLIDE_REPLICATION.md) maps each presentation estimate to a table and calculation. It includes steps 25 and 29 and the deck build. The 3,673 mapped IsThereAnyDeal games include 25 empty histories. Model samples vary. The completed Poisson results are in `results/poisson/` and `results/poisson_age6/`.
+
 We ask whether discounts on Steam raise sales and revenue, and how they should be designed. Methods:
 
 - stacked event studies (difference-in-differences) of publisher-timed discounts and Steam-wide sales;
@@ -147,7 +149,7 @@ MCK_SANS="Liberation Sans" uv run python -I 30b_discount_depth_chart.py --in out
 | Iteration 1: players +58.7% / +22.9% | `event_study/summary.json`; robustness in `event_study_v2/` |
 | Estimated units (U2), publisher weeks 0–1: +75.6% (b = 0.39) to +93.6% (b = 0.95); chart-implied revenue +7.0% to +18.0%; revenue elasticity −0.12 to −0.28 (the units elasticity adds an assumed −1; `DECISIONS.md` U2.6) | `rank_units_u2/units_event_study_summary.csv`, `units_iv_elasticity.csv` |
 | ITAD vs Mendeley agreement 98.9% | `itad/validation/validation.json` |
-| Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.23; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
+| Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.225; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
 | Sales check: reviews rose in all 7 developer-reported cases; too few cases for inference | `sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json` |
 | Poisson payoff, games 6+ months old: +0.97 / −0.83 (month −1); Poisson IV elasticity −2.25 | `poisson_age6/payoff_ppml.csv`, `elasticity_poisson_iv.csv`; pre-registered sample in `poisson/` |
 | Robustness for analysis 3: best depth for a 7-day discount every 38 days, 44% (elasticity −3.65) and 33% (−2.25), against the typical 67% | `discount_opt/scenarios.csv`, `results.json` |
