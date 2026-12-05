@@ -1205,6 +1205,51 @@ Weeks 0–1 average, % vs controls (exp(β) − 1), at b = 0.39 / 0.95:
 
 ---
 
+## Step O: robustness check on the best discount depth (4 Dec 2026, Don-Pedro; issue #15)
+
+**Role (decided by Don-Pedro, 4 Dec).** Jacob's analysis 3 (entry D3, PR #24) is the team's main discount-optimization result. This step is a robustness check on its depth answer: a simpler model that chooses only the depth, maps the elasticities to the month's average price (O1.2) and leaves fatigue out of the headline (O1.5). The two models were built independently on the same day and agree: 43% (D3, 14 days every 48 days) and 44% (here, 7 days every 38 days) under the shipped elasticity, against the typical 67%. They get there differently: D3's answer comes from fatigue (without it, 66%), this one from who pays the sale price.
+
+Scripts: `src/30_discount_depth_robustness.py` (model and solver), `src/30a_discount_depth_check.py` (known-answer checks), `src/30b_discount_depth_chart.py` (chart). Results: `output/discount_opt/`, copied to `results/discount_opt/` (scenario tables, the iteration path, bootstrap draws of the optimum and the chart; no game-level rows or prices). Price source: IsThereAnyDeal.
+
+### O1.1 Question
+For one game, which depth of a custom discount maximizes a year's revenue, and how does the typical discount in our data compare? Steam's limits (Valve's discounts page, checked 3 Dec): 10 to 95% off, 1 to 14 days, 30 days from the end of one discount to the start of the next. Seasonal sales are held fixed. The typical custom discount in our spells (median of 61,806): 67% off for 7 days, with a median gap of 31 days since April 2022. Revenue is compared with never discounting. There are no marginal costs and Valve's cut is proportional, so the revenue optimum is also the publisher's profit optimum.
+
+### O1.2 How a discount moves demand (judgment)
+The elasticities were estimated on each month's average price. So a discount of depth d for L days is read as a cut of d × L / 30 in the month's average price, full-price days keep their demand, and all extra demand falls on the sale days at the sale price. Alternatives: every buyer in the month pays the month's average price (the payoff's upper bound and the S5.0 counterfactuals, under which deeper is always better up to the logit optimum), or every buyer pays the sale price (the lower bound, which makes every discount look worse). The chosen reading sits between the two. Applying −3.65 to the sale-day price itself was ruled out: a 67%-off week would then raise the month's reviews by about 1.6 log points, against 0.3 to 0.6 in the data.
+
+### O1.3 Demand form (decided by Don-Pedro, 4 Dec)
+Logit in the month's average price, with its elasticity at the estimation sample's mean average price equal to each estimate: the shipped 2SLS (−3.65, SE 0.16) and the 6-month Poisson IV (−2.25, bootstrap SE 0.53). The mean ratio of average to list price is 0.997 in both samples (94,010 and 109,900 rows, reproduced exactly; most rows are months without a discount). A constant elasticity is the sensitivity. The Session 21 iteration (re-evaluate the month's elasticity at each candidate depth, then take a Newton step on the first-order condition) agrees with the 1-point grid in every scenario, in 1 to 5 steps (`iteration.csv`). Jacob's units elasticities (#23) are to be added as a scenario when that PR merges.
+
+### O1.4 What the model chooses (decided by Don-Pedro after the first run, 4 Dec)
+Only the depth. The elasticities cannot tell depth from length (a 67%-off week and a 33%-off fortnight cut the average price by the same amount), so a model that chose length always picked 14 days. Results are reported for 7 days (headline) and 14. The gap is held at the typical 31 days: nothing in the data's support prices frequency, so a model that chose it always picked the 30-day minimum. The plan's optimization over length and gap is therefore dropped.
+
+### O1.5 Fatigue (decided by Don-Pedro, 4 Dec: sensitivity only)
+The script rebuilds Model 6's pre3_clean review-lift regression and stops unless it reproduces the shipped coefficients (previous depth −0.00281, SE 0.00107; 2,917 events). In that sample the gap since the previous discount has a 5th percentile of 115 days and a median of 139, so applying it to a 31-day cycle extrapolates, and at shallow depths it dominated the answer. It enters only as a sensitivity, centred on the sample's mean previous depth (57.4%). The gap coefficient (+0.092, SE 0.060) is not used.
+
+### O1.6 Checks
+- `30a_`: the logit optimum for a whole-month sale matches the closed form d* = 1 − r̄/|ε| (grid within 0.5 points, iteration within 1e-4) for four parameter sets; a constant elasticity below −1 gives the 95% cap; with no demand response, the gain equals −100 d L / (L + g) to 7e-15.
+- A rerun into `output/discount_opt_rerun` gives identical files.
+- Support: no headline best depth falls outside the 5th to 95th percentile of observed custom depths (20 to 90%), and none implies a cut in the month's average price above the 95th percentile seen in treated event months (35% and 38%). The two fatigue scenarios that hit the 10% floor are flagged.
+
+### O1.7 Results (`results/discount_opt/scenarios.csv`, `results.json`)
+
+| 7-day discount every 38 days, logit | Best depth | Revenue at best | Revenue at the typical 67% |
+|---|---|---|---|
+| Elasticity −3.65 (shipped 2SLS) | **44%** [43, 46] | +12.1% | +7.8% |
+| Elasticity −2.25 (Poisson IV, games 6+ months old) | **33%** [14, 40] | +3.9% | −1.3% |
+
+Revenue is the change in a year's revenue against never discounting; brackets are the 5th and 95th percentiles over 1,000 parametric draws of the elasticity.
+- **14-day discounts:** best depth 54% and 39%. **Constant elasticity:** 48% and 36% (7 days), 65% and 48% (14 days). **With fatigue:** 25% and 10% (7 days), 46% and 21% (14 days).
+- In every draw of every scenario the best depth is below 67%. With the Poisson elasticity, the typical discount loses revenue in 69% of draws (7 days).
+- **The top is flat:** 10 points either side of the best depth costs less than 1 point of revenue. The typical 67% costs 4.3 points (−3.65) and 5.3 points (−2.25) against the best depth.
+
+**Reading (judgment, for the team):**
+- Under both elasticities, publishers discount deeper than the revenue-maximizing depth for a week-long sale. Something around 35 to 45% would do better, and because the top is flat, the exact number matters little. This matches Iteration 1's static result (G3: 56% of games discounted deeper than the optimum) and the payoff's lower bound.
+- The bias runs toward this conclusion being conservative: a temporary discount pulls purchases forward, so the true revenue-maximizing depth is likely shallower still (G3 guardrail).
+- Not answered: the best length and frequency (O1.4). The model optimizes one game on its own (nested logit λ ≈ 0), so it says nothing about a platform-wide sale for Valve. Reviews stand in for sales.
+
+---
+
 ## Deck D1: the 10-slide deck (4 Dec 2026, Jacob, with Claude Code; branch `claude/project-thread-rbmyd0`)
 
 Built `slides/steam_discounts_presentation.pptx` from `docs/analysis_plan.md`'s 10 slides with `slides/build/` (python-pptx, added with `uv add python-pptx`). The old draft `slides/steam_discounts_slides.pptx` is unchanged. No estimate was run or changed; every number is read from results files and listed in each slide's speaker notes.
