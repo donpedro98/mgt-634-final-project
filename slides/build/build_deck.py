@@ -337,7 +337,7 @@ def build(res, charts, out):
                                "Should Valve change the waiting period between sales?"], size=18, color=PANELTXT)
     rule(s, L, 5.55, 5.4, 5.55, PANELTXT, 0.5)
     text(s, L, 5.7, 5.0, 1.2, ["Megan Ballew · Conor Flanigan · Danny Nguyen", "Don-Pedro Ume · Jacob Weisman",
-                              "Team Rocket · December 2026"],
+                              "Team Rocket · December 10, 2026"],
          size=13, color=WHITE, after=6)
     text(s, 6.6, 0.55, R - 6.6, 0.35, ["The study in three numbers"], size=14, bold=True)
     rule(s, 6.6, 0.95, R, 0.95, BLACK, 0.75)
@@ -859,6 +859,9 @@ def build(res, charts, out):
         run = shape.text_frame.paragraphs[0].runs[0]
         # Link the full label box so PowerPoint can preserve the target in PDF exports.
         shape.click_action.hyperlink.address = url
+        # Also link the text itself: PowerPoint follows a shape's click action only in Slide Show,
+        # while a text link also opens from the editing view (Cmd- or Ctrl-click).
+        run.hyperlink.address = url
         run.font.underline = True
 
     # Link the short citation so the clickable text stays on one line.
