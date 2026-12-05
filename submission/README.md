@@ -151,7 +151,7 @@ uv run python -I 30_discount_depth_robustness.py --data "$DATA" --out output/dis
 MCK_SANS="Liberation Sans" uv run python -I 30b_discount_depth_chart.py --in output/discount_opt
 ```
 
-`pilot_analysis.py` and `api_feasibility_check.py` are the pilot scripts from the proposal stage and are not part of the pipeline.
+The proposal used two separate exploratory scripts. Skip both when rebuilding the results. `api_feasibility_check.py` remains in `src/`. The [original pilot analysis](https://github.com/donpedro98/mgt-634-final-project/blob/482c7fc4f121a0fc29fbcbc78d60b2ff5a7b2b65/submission/src/pilot_analysis.py) is available in the project history. It requires the unavailable `upshot_style` module.
 
 ## Rebuild the report
 

@@ -130,10 +130,10 @@ To rerun the newer analyses from prepared data, follow the [one-command instruct
 
 ## Before 10 Dec: open items for the team
 
-- **Review the decisions.** Everything decided after Checkpoint G is provisional (logged in `submission/docs/DECISIONS.md`); record any change as a new dated entry.
+- **Review the recommendations.** The [5 December review](submission/docs/POST_G_REVIEW.md) compares the provisional choices since Checkpoint G with the evidence in the current deck. Record any agreed change as a new dated entry in the [decision log](submission/docs/DECISIONS.md).
 - **Literature slide:** Kevin asked for related papers using Steam or similar data. The search is done: `reports/steam_discounts_related_literature.pdf` (20 papers, with a suggested three-line related-work text for the slide; table version in `reports/LITERATURE.md`). Still to do: a Google Scholar check of the citations, reading the two "found, not yet read" papers, and writing the slide.
 - **Edit the deck together** and assign presenters. Every member must be ready to answer questions on any model.
-- **Checkpoints K and M (team decisions):** Model 8 v2 (`submission/results/prediction_v2/`) needs an agreed headline and the forecasts for its table. The sales check (`submission/results/sales_validation/`) needs a yes or no on one line for the credibility slide and the case table in the appendix. The proposals are in `submission/docs/DECISIONS.md`, P4 and V4.
+- **Checkpoints K and M still need team agreement.** Please review the [forecast and sales-check proposals](submission/docs/POST_G_REVIEW.md#two-questions-for-the-team) for slides 12 and 9.
 - **Model 8b is not run yet.** Model 8 v2 covers 2019–20 only (first-week player lift, Mendeley data). Model 8b, a top-100 lift prediction for 2019–2026, is pre-registered in `submission/docs/DECISIONS.md` (P-spec 3.2) but has not been run (step P5 of `submission/docs/process/PREDICTION_RUNBOOK.md`).
 
 ## Rules for the data
