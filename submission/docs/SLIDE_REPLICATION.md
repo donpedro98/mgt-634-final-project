@@ -31,6 +31,8 @@ Start in [results](../results/). Paths below are relative to that folder. Round 
 
 ## Rerun the rank and policy calculations
 
+To run these estimates alongside the Poisson and depth-only models from prepared inputs, use the [one-command runner](REBUILD_ANALYSES.md). The individual commands below also cover simulations, panel preparation and charts.
+
 Run `uv sync --locked` in `submission/`, then work in `submission/src/`. Use fresh output names on repeat runs. The two simulations need no private inputs.
 
 ```bash
