@@ -1261,3 +1261,44 @@ Following review of #20, we now ship `07_build_report_v2_fix.py` alongside the h
 Keep the agreed analysis plan unchanged. Put proposed checks in `slides/EVIDENCE.md` and omit exploratory figures without committed sources. Show the original and exploratory Poisson samples together because the team chose the age rule after inspecting results. Round directly from the Q5 CSV files. Correct the giveaway week and publication details in both literature sources using Danny’s [reference checks](https://github.com/donpedro98/mgt-634-final-project/pull/22). The archived PDF predates these corrections. No sample or model changed.
 
 For slide 6, follow D3.4 and report both pooled fatigue estimates. The range describes sensitivity to the fatigue assumption. The separate depth-only model fixes the duration and gap.
+
+---
+
+## Deck D1: the 10-slide deck (4 Dec 2026, Jacob, with Claude Code; branch `claude/project-thread-rbmyd0`)
+
+Built `slides/steam_discounts_presentation.pptx` from `docs/analysis_plan.md`'s 10 slides with `slides/build/` (python-pptx, added with `uv add python-pptx`). The old draft `slides/steam_discounts_slides.pptx` is unchanged. No estimate was run or changed; every number is read from results files and listed in each slide's speaker notes.
+
+- **Slide 1 is the cover**, carrying the question, so the talk is 10 slides; references and three appendix slides (prediction, Iteration 1 players, nested logit) follow. Alternative: a cover plus 10 content slides (11 in the talk).
+- **Inputs from open pull requests:** #23 units (`1ccbe7d`), #24 Jacob's analysis 3 (`1e0f92c`) and #25 Don-Pedro's analysis 3 (`b7937fb`). Slides 3, 5, 6, 9 and 10 change if they do. Per CLAUDE.md, the units numbers still need a teammate's reproduction before the deck is final; the slide notes say so.
+- **Slide 4 headline:** Poisson on games 6+ months old (+0.97 / −0.83 months, `results/poisson_age6/`), with the pre-registered all-games Poisson (−2.08 / −2.62), log OLS and both baselines on the same chart, as Q3 asked. Alternative: the shipped log-OLS bracket (+1.45 / −0.70). Chosen because #16 is merged and keeps zero-review months; the note says the 6-month rule came after seeing results.
+- **Slide 6 shows both analysis 3 models** (A: #24, 43%; B: #25, 44% at −3.65 and 33% at −2.25), headline "about 43% off beats the typical 67%". Jacob chose this option on 4 Dec (alternatives: #24 only, or #25 only). They disagree on the role of fatigue (A returns to 66% without it; B gets 44% without it), which the slide states.
+- **Slide 5 includes the pre-registered Poisson IV on all games (−0.20)** in grey as unstable, rather than dropping it; the title excludes it as "launch-driven".
+- **Slide 8:** synthetic control is a placeholder row (analysis 4 not run).
+- **Slide 9:** rows ranked by how much each threat could move the recommendations; the ranking is a judgment for the team to change.
+- **Derived numbers** (computed in `build_deck.py` from file values, formulas in the notes): chart-implied revenue in weeks 0–1 = exp(b × 0.174) − 1 = 7% (b 0.39) to 18% (b 0.95); fatigue per 10 points = 10 × −0.0030 = −3.0 pp; doubling the gap = 0.0762 × ln 2 = +5.3 pp.
+
+### D1.1 Changes after Don-Pedro's review of PR #26 (4 Dec 2026)
+- Slide 10: the spacing point ("doubling the gap adds 5 points") contradicted model A, which already prices that gain and still picks a 34-day gap. Replaced with "run the full 14 days, then go again"; title now "about 43% off for 14 days, soon after each cool-down".
+- Slide 6: "+22%" labelled as model A's, with model B's gain over the typical 67% at the same elasticity (+4.3 points a year, `discount_opt/scenarios.csv`, `typical_depth_loss_vs_best_pts`) beside it. #24 is the main analysis 3 and #25 its robustness check (Don-Pedro).
+- λ ≈ 0 reworded on slides 7 and 14 to "little evidence of extra substitution within a genre"; removed from the Valve panel on slide 10 (a game-level result).
+- Slide 2: chart annotation now names both the linear fit (0.43) and the headline grid b (0.39).
+- Slide 12: Model 8 v2 (`prediction_v2/test_scores.csv`, average of LASSO, forest and boosting, R² 0.225, MAE 0.181), with the note that its test sale is not a clean holdout.
+- Slide 13: the slope-matched publisher estimate (+58.2%, pre-trend p 0.19) is the headline; the first design (+58.7%, p 0.005) stays as a second row.
+- Slide 8: synthetic-control placeholder row dropped (analysis 4 not on track for 10 Dec), replaced by the Steam Deck timing caveat.
+- Slide 7: dropped the "30 to 60 days" example (0.076 × ln(61/31) = 5.2 pp, not 5.3); the clean-baseline column now shows its spells 91–180 days earlier (+0.031, SE 0.026) with a dagger.
+- Slide 3: note says the units rows drop stack-units with a free week, and gives the top-100 lift on that sample (+18.8 pp).
+- python-pptx moved from the main dependencies to a `deck` dependency group, so the analysis environment is unchanged.
+- Follow-up (Don-Pedro's second review): slide 12's title now says "the model chosen on validation explains 22%" (gradient boosting alone has the highest test R², 0.260); slide 7's note explains the dagger; slide 8 dates the Steam Deck launch about a month before the rule change.
+- Follow-up (Don-Pedro, 5 Dec): rebuilt against #23 at `8f5c053`, #24 at `759367f` and #25 at `f1ff4e2`. #24's headline is now a range (D3.4, `dynamic_discount/fatigue_depth_scale.csv`, pooled `as_shipped` and `review_clean_spec`): slides 1, 6 and 10 show 43% with "43–58% across fatigue estimates", and slide 10's gap reads 34 to 53 days (the same two rows). Slide 3's chart-implied revenue (7% to 18%) is now read from #23's new `lr_` rows instead of being computed in the build script; same values. #23's units IV first-stage F is now the corrected 1,357 (it was a Wald chi-squared, 2,715).
+- Follow-up (5 Dec, after #25 merged): merged `main` (`58f5005`; `DECISIONS.md` conflict resolved with Step O first, then this entry) and rebuilt with `--results results`. All six charts are byte-identical to the previous build and every number on every slide is unchanged; only wording changed: notes and footnotes no longer call #23, #24 and #25 open or awaiting review, and slide 3's note says most of the units gain is the lower price. `slides/build/README.md` now points to `--results results`. The PDF is still a LibreOffice export (PowerPoint export is #28).
+- Chart labels (5 Dec, Don-Pedro): three labels sat on gridlines or lines. Slide 2's fit note moved to the empty band between 0.4 and 0.6, slide 3's "Discount starts" to the left of the dotted line, and slide 5's "Unit elastic" to the left of its dotted line. Only `s2`, `s3` and `s5` were redrawn; slide text and notes are unchanged. The PDF was re-exported with LibreOffice on a Mac that has Georgia and Liberation Sans, so it no longer substitutes Gelasio; the PowerPoint export is still #28.
+
+### D2 Presentation corrections after independent replication (5 Dec 2026, PR #36)
+
+The review of #26 against the shipped results found differences in how the slides described samples, comparisons and assumptions. We retained the ten-slide talk, the four supporting slides and the label positions from #32. The estimates, samples and reference files are unchanged.
+
+- Slides 1–5 distinguish mapped games from nonempty price histories, chart positions from inferred units, and price scenarios from sampling intervals. Both Poisson samples remain visible because we chose the age restriction after seeing the results. Assigning rank 101 off chart can mask changes in either direction.
+- Slide 6 uses model A’s own list elasticity from `dynamic_discount/results.json`. Model B uses a separate calibration. The notes distinguish a relative gain from changing the whole policy and a percentage-point difference on the never-discount baseline. The range across selected fatigue cases is separate from bootstrap uncertainty.
+- Slide 7 uses the fitted log of one plus days. Moving from 30 to 60 days gives 100 times the gap coefficient times ln(61/31) percentage points. Slide 8 reports group sizes by outcome and flags different pre-trends. Slides 9–10 distinguish overall and rule-timed lift, explain the unstable next-month instrument and count draws at the minimum gap.
+- For team review, keep the validation-selected forecast, describe the developer cases as directional evidence and present the failed nesting check as a limitation. These are proposed interpretations for K, M and the earlier provisional decisions. The proposed speaker rotation also awaits team confirmation.
+- PowerPoint exported the review PDF with Georgia and Liberation Sans. Linking reference labels as shapes preserved all eleven destinations in the PDF. Prices come from IsThereAnyDeal (isthereanydeal.com), used with permission.
