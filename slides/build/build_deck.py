@@ -859,6 +859,9 @@ def build(res, charts, out):
         run = shape.text_frame.paragraphs[0].runs[0]
         # Link the full label box so PowerPoint can preserve the target in PDF exports.
         shape.click_action.hyperlink.address = url
+        # Also link the text itself: PowerPoint follows a shape's click action only in Slide Show,
+        # while a text link also opens from the editing view (Cmd- or Ctrl-click).
+        run.hyperlink.address = url
         run.font.underline = True
 
     # Link the short citation so the clickable text stays on one line.
