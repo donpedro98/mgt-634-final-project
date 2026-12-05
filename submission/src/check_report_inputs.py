@@ -124,7 +124,7 @@ def main():
     for message in errors:
         print("Error -", message)
     print(f"{len(errors)} errors, {len(warnings)} warnings. Checked file presence, size and available date metadata.")
-    print("See the submission README for the two required builder edits. This check does not validate estimates.")
+    print("See the submission README for the portable builder and staging instructions. This check does not validate estimates.")
     return int(bool(errors))
 
 

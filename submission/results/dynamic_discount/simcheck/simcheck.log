@@ -1,0 +1,8 @@
+closed form aP 2.00: optimizer d 50, true 50.00, L 14, G 30  OK
+closed form aP 3.00: optimizer d 67, true 66.67, L 14, G 30  OK
+closed form aP 4.88: optimizer d 80, true 79.51, L 14, G 30  OK
+day-level simulation vs formula, 200 random policies: max abs gap 6.66e-16  OK
+FOC iteration s0 1e-06: p* 6.6667 in 4 steps (1/a = 6.6667)  OK
+FOC iteration s0 1e-02: p* 7.1308 in 11 steps (1/a = 6.6667)  OK
+FOC iteration s0 2e-01: p* 12.1098 in 126 steps (1/a = 6.6667)  OK
+all checks passed

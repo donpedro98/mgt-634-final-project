@@ -54,10 +54,10 @@ Under our agreement with IsThereAnyDeal, the raw ITAD price data are not redistr
 ## Environment
 
 - Python 3.11, managed with [uv](https://docs.astral.sh/uv/). From this folder, run `uv sync --locked` once. This installs Python 3.11 if needed and the exact versions in `uv.lock` (the ones the results were produced with). The main packages are pandas, numpy, pyarrow, statsmodels, linearmodels, scikit-learn, scipy, matplotlib and reportlab.
-- For the reference log-OLS run, leave the optional `ppml` group out. Script 23 silently changes the payoff estimator when it can import `pyfixest`, and 23b stops in that environment. Check with `uv run --locked python -I -c "import importlib.util as u; print(u.find_spec('pyfixest'))"` and expect `None`. For Poisson work use a separate checkout, run `uv sync --locked --group ppml` there and include `--group ppml` on each `uv run`.
+- Before a baseline run, use `uv sync --locked` without a group. This removes optional `pyfixest` after a Poisson run. Omitting `--group ppml` on `uv run` alone can leave it installed. If script 23 can import it, the payoff estimator switches from log-OLS to PPML and script 23b stops. For Poisson work follow Step Q below.
 - `01_download.py` uses only the standard library.
 - Scripts are run from `src/` and write into `src/output/...` (ignored by git).
-- Give each rerun a fresh destination. Some scripts check only a completion file and may overwrite partial results after a failure. Check exit codes and logs before using any output.
+- Give each rerun a fresh destination and check the exit status. A failed run can leave tables that the next run overwrites. For example, scripts 05, 06, 23, 24 and 28 check only `summary.json` before writing. Scripts 27 and 30 check `results.json`. The demand scripts 04, 04b and 04c check `results_table.csv`, `diagnostics.csv` and `headline.json` respectively. A missing guard file does not mean the directory is empty.
 - Raw downloads go to `data/` in this folder (also ignored by git), about 8 GB. To keep them elsewhere, set `DATA` to another folder.
 - Some steps are memory-hungry. When the team first ran them, `23_itad_event_studies.py` was given 64 GB, `22_build_itad_panels.py`, `14_rule_timed_events.py` and `23d_rank_refwindow.py` 48 GB, and several others 32 GB (each script's usage note says how much). These were allocations, not measured peaks, so smaller machines may still work, but expect those steps to be slow or fail on a laptop.
 
@@ -74,9 +74,7 @@ export DATA=../data
 
 ```bash
 sh 01_download.sh                                 # Mendeley + review histograms + appdetails (~75 min, resumable)
-# For a fresh report build, save the first uncached player-file counts.
-# If you already have the original panels/build_report.json, retain it and skip this first build.
-sh 02_build_panels.sh output/panels
+# A single panel build suffices. For the optional report, see the player-cache note below before building.
 sh 02_build_panels.sh output/panels_v2            # game-day / game-month / spells panels
 uv run python -I 03_event_study.py --panels output/panels_v2 --out output/event_study          # daily players event study
 uv run python -I 04_demand.py --panels output/panels_v2 --out output/demand                    # IV logit / nested logit (fails validity rules)
@@ -108,14 +106,21 @@ uv run python -I nl_02_download_appdetails.py --data "$DATA"   # fetch added sto
 sh nl_pipeline.sh                                             # nested logit: nl_02 -> nl_03 -> N1 -> N2 -> N3 -> N4 (~2-3 h)
 uv run python -I nl_06_implications.py --out output/nested_logit/summary_v2
 uv run python -I 15_saturation.py --out output/saturation_v2 --extra-specs   # discount fatigue (needs the nested logit panel)
-uv run python -I check_report_inputs.py                     # then follow Rebuild the report below
 ```
 
 **Checks before interpreting a rerun**
 
 - The original short Top Sellers download ends in 2020. Extend the raw weekly cache and set the same cutoff on the long-panel builder, which otherwise takes the last file on disk. Expect 411 complete chart weeks ending with the week **starting** 10 November 2026. The chart starting 17 November was still incomplete at collection. Script 22 otherwise picks the day before the earliest fetch. The reference uses daily prices through 19 November and complete months through October. Check that the overlap validation selects `pacific_end`. See [the original decisions](docs/DECISIONS_ITAD.md) and the two metadata files in `results/itad/` named `topsellers_2019_2026_checks.json` and `build_report.json`.
-- Run all three parts of script 23 together. A partial run such as `--parts B,C` can write tables and then fail because `compare()` reads columns from a skipped part. Treat that output as incomplete. A future fix should test A, B, C, B+C and all three on a small synthetic panel and compare the requested tables with the full run.
+- Run all three parts of script 23 together. A partial run such as `--parts B,C` can write tables and then fail because `compare()` reads columns from a skipped part. Treat that output as incomplete.
 - The nested-logit helper builds store metadata from saved responses and sends its final tables to `summary/`. The extra command above runs the current implications code into the report’s expected `summary_v2/`. Keep saved and newly estimated tables separate. Check the rounded X6 constants in `nl_06_implications.py` against the current pooled estimates before interpreting a new run.
+
+**After 2 Dec 2026: weekly ranks to estimated units (steps U1 and U2, `docs/DECISIONS.md`)**
+
+```bash
+uv run python -I 28b_rank_units_simcheck.py --out output/rank_units_u2_simcheck            # U2 simulation check (no data needed)
+uv run python -I 28_rank_units_event_study.py --itad output/itad --out output/rank_units_u2  # Models 1 and 3 on estimated units, b = 0.39..0.95 (~10 s, ~2 GB)
+uv run python -I 28c_rank_units_chart.py --in output/rank_units_u2
+```
 
 **After Class 22 (1 Dec 2026): Model 8 v2 and the sales check**
 
@@ -128,15 +133,30 @@ uv run python -I 26_sales_validation.py --raw "$DATA" --cases output/sales_valid
 
 The shipped case lists are in `results/sales_validation/cases.csv` and `cases_secondary.csv`; copy them to `output/sales_validation/` before rerunning. Plans and logs: `docs/process/PREDICTION_RUNBOOK.md`, `SALES_VALIDATION_RUNBOOK.md` and `docs/DECISIONS.md` (sections P and V).
 
+**After 3 Dec 2026: Poisson estimates (Step Q) and a robustness check on the best discount depth (Step O)** (`docs/DECISIONS.md` Q0 to Q5 and O1)
+
+```bash
+uv sync --group ppml                                                          # Step Q needs pyfixest
+uv run --group ppml python -I 27a_poisson_iv_simcheck.py --out output/poisson_simcheck       # simulation check (no data)
+uv run --group ppml python -I -X utf8=0 27c_release_dates_check.py                          # release-date tests (no data)
+uv run --group ppml python -I 27_poisson.py --data "$DATA" --out output/poisson             # pre-registered sample (~17 min)
+uv run --group ppml python -I 27_poisson.py --data "$DATA" --min-age-months 6 --out output/poisson_age6
+uv run python -I 27b_poisson_charts.py --all output/poisson --age output/poisson_age6
+uv sync                                                                       # removes pyfixest again: script 23 switches to PPML while it is installed
+uv run python -I 30a_discount_depth_check.py                                    # known-answer checks (no data)
+uv run python -I 30_discount_depth_robustness.py --data "$DATA" --out output/discount_opt      # depth-only robustness model (~15 s)
+MCK_SANS="Liberation Sans" uv run python -I 30b_discount_depth_chart.py --in output/discount_opt
+```
+
 `pilot_analysis.py` and `api_feasibility_check.py` are the pilot scripts from the proposal stage and are not part of the pipeline.
 
 ## Rebuild the report
 
-This recreates a historical draft. The builder still prints the draft v7 label and team placeholder and reads the original prediction section. Check the title, appendix, figures and intended model versions before circulation. For the existing PDF see [full report v8](../reports/steam_discounts_full_report_v8.pdf).
+This optional step assembles the historical draft. The builder retains the v7 label, team placeholder and original prediction section. The archived [v8 PDF](../reports/steam_discounts_full_report_v8.pdf) is available separately.
 
-### Check the inputs without opening any large panels
-
-From `submission/src/`, run `uv run --locked python -I check_report_inputs.py --output ../results`. On the public snapshot it should exit with an error listing the five missing files below. From an authorized matching snapshot, stage those files alongside a copy of the **contents** of `results/` in a fresh `src/output/`. Keep the relative paths. Alternatively, use outputs from a complete pipeline run.
+1. From `submission/src/`, run `uv run --locked python -I check_report_inputs.py --output ../results`. The public snapshot should fail with five missing files. To use saved results, copy the contents of `../results/` into a fresh `output/` and add the matching authorized files below. Keep their relative paths. You can also use a complete rerun.
+2. Run `uv run --locked python -I check_report_inputs.py` on `output/`. Review warnings about dates and reuse of the sale calendar. The checker tests prerequisites, so verify separately that all inputs belong together.
+3. Run `uv run --locked python -I -X utf8 07_build_report_v2_fix.py`. This copy formats dates on Windows and reads the appendix from `submission/docs/`. Inspect the new PDF under `src/report/`, including both appendices. To test the checker offline, run `uv run --locked python -I test_report_inputs.py`.
 
 | Missing input under `output/` | Producer |
 |---|---|
@@ -145,20 +165,7 @@ From `submission/src/`, run `uv run --locked python -I check_report_inputs.py --
 | `itad/id_map_coverage.json` | 20 lookup |
 | `itad/panels/sale_windows_itad.csv` | 22 panel build |
 
-Run `uv run --locked python -I check_report_inputs.py` against the staged tree. It checks file presence, nonempty files, the two player-file count keys and available cutoff metadata. Review warnings, including reuse of an existing sale calendar image. The earlier `panels/build_report.json` must come from a build that read the raw player files. A cached build can omit their counts. The check cannot establish that every figure and table came from the same run. The `--output` flag only changes what the checker inspects.
-
-### Use a portable copy of the builder
-
-Preserve the original. In a private working copy, duplicate `07_build_report_v2.py` as `07_build_report_v2_fix.py` in the same directory. Make these two substitutions in the duplicate.
-
-| Original | Replacement |
-|---|---|
-| `return d.strftime("%-d %B %Y")` | `return f"{d.day} {d:%B %Y}"` |
-| `os.path.join(ROOT, "DECISIONS.md")` | `os.path.join(ROOT, "..", "docs", "DECISIONS.md")` |
-
-The first change avoids a Windows date-format error. The second finds the decisions appendix under `submission/docs/`. Run `uv run --locked python -I -X utf8 07_build_report_v2_fix.py`. Inspect the new PDF under `src/report/`. The two edits worked on Windows with the saved inputs. No estimate or sample rule changes.
-
-For an offline check of the input checker itself, run `uv run --locked python -I test_report_inputs.py`. Its temporary synthetic inputs exercise missing files, obsolete output paths, cached counts, optional prediction figures and date mismatches. A useful next test would run a small report fixture on Windows and Linux and check that both appendices appear.
+**Player cache.** Only the report needs the original player-file counts in `output/panels/build_report.json`. Keep the matching saved log if available. On a fresh uncached build, copy `output/panels_v2/build_report.json` to that path if it contains both `PlayerCountHistoryPart*_files` counts. A cached build skips counting. Only if you lack those counts and a matching log, run `uv run python -I 02_build_panels.py --raw "$DATA" --out output/panels --player-cache output/players_for_report.parquet` with fresh output and cache paths to read the raw files again.
 
 ## Where each headline number comes from
 
@@ -172,9 +179,12 @@ For an offline check of the input checker itself, run `uv run --locked python -I
 | Fatigue: −3.0 pp per 10 pts previous depth | `saturation_v2/saturation_results.csv` |
 | Nested logit λ = −0.03 [−0.10, 0.04] | `nested_logit/n3/results.csv`; N1/N2 in `nested_logit/n1/`, `n2/`; counterfactuals in `nested_logit/summary_v2/` |
 | Iteration 1: players +58.7% / +22.9% | `event_study/summary.json`; robustness in `event_study_v2/` |
+| Estimated units (U2), publisher weeks 0–1: +75.6% (b = 0.39) to +93.6% (b = 0.95); chart-implied revenue +7.0% to +18.0%; revenue elasticity −0.12 to −0.28 (the units elasticity adds an assumed −1; `DECISIONS.md` U2.6) | `rank_units_u2/units_event_study_summary.csv`, `units_iv_elasticity.csv` |
 | ITAD vs Mendeley agreement 98.9% | `itad/validation/validation.json` |
 | Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.23; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
 | Sales check: reviews rose in all 7 developer-reported cases; too few cases for inference | `sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json` |
+| Poisson payoff, games 6+ months old: +0.97 / −0.83 (month −1); Poisson IV elasticity −2.25 | `poisson_age6/payoff_ppml.csv`, `elasticity_poisson_iv.csv`; pre-registered sample in `poisson/` |
+| Robustness for analysis 3: best depth for a 7-day discount every 38 days, 44% (elasticity −3.65) and 33% (−2.25), against the typical 67% | `discount_opt/scenarios.csv`, `results.json` |
 
 `nested_logit/summary/` and `itad/event_studies/depth_counterfactuals.csv` are kept but superseded. A first version priced the whole month at the sale price; use `nested_logit/summary_v2/` (see `docs/DECISIONS.md`, S5.0).
 
@@ -193,9 +203,3 @@ Iteration 1 (18 Nov 2026) is frozen with checksums, and Iteration 2 adds to it w
 - Prices 2019–2026: IsThereAnyDeal (isthereanydeal.com), used with permission for this academic project.
 - Prices and players 2019–20: Mendeley Steam Games Dataset (CC BY 4.0).
 - Top sellers, reviews, news and store data: Steam Web API.
-
-### Small checks worth automating
-
-The existing GitHub workflow checks the PR description. Its success cannot tell us whether a model runs. A separate Windows and Linux job could exercise the synthetic input tests, date formatting, fold labels and partial runs without private files. Keep the current human review. Test a newly opened PR, a completed checklist and a later push that resets reviewer boxes. The local checklist dry run passed those transitions. The historical chart style export and the documented board workflow also passed the review. The previous redaction is present in the current files. Keep historic personal details out of new exhibits.
-
-For the monthly event studies, assert one row per game and month before filling the arrays. The reviewed input had unique keys, but inserting a conflicting duplicate and reversing the rows changed which value survived. Also verify histogram coverage before treating an absent month as zero. Stop and report affected counts if either check fails.
