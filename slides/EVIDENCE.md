@@ -53,7 +53,9 @@ With the current-month instrument alone, the Poisson IV log-price estimate is �
 
 ## Slide 6 · Model 4, discount depth
 
-**Two models suggest testing discounts near 43–44%, but their assumptions differ.** The [dynamic calculation](../submission/results/dynamic_discount/results.json) chooses 43% for 14 days with a 34-day gap (`pooled.optimum`). The [separate depth calculation](../submission/results/discount_opt/scenarios.csv) chooses 44% for a fixed seven-day sale and 31-day gap under the baseline logit without fatigue. Change those assumptions and the preferred depth moves.
+**The dynamic model favors 43–58% off for 14 days, depending on discount fatigue. The depth-only model gives 44%.**
+
+In the [pooled fatigue scenarios](../submission/results/dynamic_discount/fatigue_depth_scale.csv), the baseline (`as_shipped`) favors 43% off with a 34-day gap. With weaker fatigue (`review_clean_spec`), the preferred discount rises to 58% and the gap to 53 days. Both sales last 14 days. These endpoints show sensitivity to the fatigue estimate. The [depth-only calculation](../submission/results/discount_opt/scenarios.csv) holds the sale at seven days and the gap at 31 days. Its baseline logit without fatigue favors 44% off.
 
 **Static comparison.** With rivals fixed, 10 percentage points deeper gives median modeled changes of +5.32% and +7.90% for the dollar and log-price fits. The simulation uses rounded coefficients and changes price on discounted days. It leaves future sales and costs unresolved.
 
