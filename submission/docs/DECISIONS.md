@@ -1324,3 +1324,11 @@ An independent check starting from the two READMEs reproduced the project estima
 We removed `submission/src/pilot_analysis.py` from the submission. The proposal used it to draw three exploratory figures and write `pilot_summary.json` from the public Mendeley data. The locked environment lacks its `upshot_style` dependency. No current script calls the pilot or reads those files. Porting the figures to the course style would add a second analysis to maintain without helping anyone rebuild the submitted results.
 
 The [original script](https://github.com/donpedro98/mgt-634-final-project/blob/482c7fc4f121a0fc29fbcbc78d60b2ff5a7b2b65/submission/src/pilot_analysis.py) remains available for readers of the historical proposal runbook. The separate API feasibility check and the estimation pipeline are unchanged.
+
+### D5 Literature check (5 Dec 2026, Don-Pedro; issue #45)
+
+- Every entry in `reports/LITERATURE.md` and its formatted source was matched to its Crossref, DataCite, NBER, arXiv or RePEc record: authors, year, title, journal, volume and pages. All matched, including the six papers on slides 2 and 11. Choi & Chen's journal is not indexed in Crossref; its details match an indexed copy of the paper.
+- The two papers listed as "found, not yet read" are now entries 21 (Tudón 2022, *QME* 20(3)) and 22 (Di Lizia 2024, Warwick WP 1505). Both summaries come from the papers' abstracts, not a full reading.
+- Slide 11's eleven links point to the right pages. Three publisher DOIs (Wiley, INFORMS) refuse scripted requests, so those were confirmed through Crossref rather than by opening them.
+- The slide 2 table (Chevalier and Goolsbee; Garg and Telang; Liebowitz and Zentner; Ghose and Han; Li, Huang and Sinha; Cao and Wang) stays as in the deck. Garg and Telang's 150-fold download ratio between ranks 1 and 200 implies a slope of ln 150 / ln 200 ≈ 0.95, the steeper b the deck tests.
+- `reports/steam_discounts_related_literature.pdf` was reprinted from the updated HTML with headless Chrome, as before.

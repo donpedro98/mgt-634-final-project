@@ -2,6 +2,8 @@
 
 The original search was on 2 Dec 2026. This note and the [formatted source](source/related_literature.html) include corrections since the archived PDF. Refresh the PDF before sharing it. WP means working paper. Price data for our 2019–26 comparisons come from [IsThereAnyDeal](https://isthereanydeal.com), used with permission.
 
+**Citation check (5 Dec 2026, issue #45):** every entry's authors, year, title, journal, volume and pages were matched to its Crossref, DataCite, NBER, arXiv or RePEc record. All matched. Choi & Chen's journal (JECR) is not indexed in Crossref; its details match an indexed copy of the paper. Entries 21 and 22, previously listed as found but not read, were added from their abstracts.
+
 ## A. Studies that use Steam data
 
 | # | Citation | Data and method | Finding that matters to us | How we differ |
@@ -12,6 +14,8 @@ The original search was on 2 Dec 2026. This note and the [formatted source](sour
 | 4 | Reimers, I., Riedl, C. & Waldfogel, J. (2025). Information and the welfare benefits from differentiated products. NBER WP 33401 | Steam playtime, 50,000 consumers, 100 games | >10% of purchases appear regretted; fully informed buyers get 90% of playtime for 40% of spending | Discount buyers may rarely play or review, so review-based measures may undercount discount sales |
 | 5 | Murrian, R., Raschky, P. A. & Ackermann, K. (2024). Friends, key players and the adoption and use of experience goods. arXiv:2409.14351 (WP) | 108M Steam users' friendships and ownership; IV from second-degree friends' timing | Strong same-week peer effects in buying | A channel inside our discount lift that we don't separate |
 | 6 | Lin, D., Bezemer, C.-P., Zou, Y. & Hassan, A. E. (2019, online 15 June 2018). An empirical study of game reviews on the Steam platform. *Empirical Software Engineering*. [24(1), 170–207](https://doi.org/10.1007/s10664-018-9627-4) | Reviews of 6,224 Steam games vs mobile-app reviews | Background on how Steam reviews arrive (an unverified press figure was dropped) | We use review counts only as a monthly sales stand-in |
+| 21 | Tudón, J. (2022). Distilling network effects from Steam. *QME* 20(3), 293–312. [doi:10.1007/s11129-022-09254-5](https://doi.org/10.1007/s11129-022-09254-5) | Steam purchases and friend networks; demand with individual fixed effects, comparing price elasticities of users with and without friends who own the game | A 1% rise in friends' demand raises demand by 0.13%; a giveaway to the 1% most-connected users raises demand by about 5% | Like #5, a peer channel inside our discount lift that we do not model |
+| 22 | Di Lizia, A. (2024). Social influence in online reviews: Evidence from the Steam store. Warwick Economics Research Paper 1505 (also CAGE WP 714), July 2024 (WP) | Steam reviews before and after Steam's 2019 review-system change, which reduced users' exposure to earlier ratings | A 10% higher average rating raised the chance a review is positive by 5.4% before the change and 2.8% after; a 1% higher rating is worth about a $2.50 price cut | Reviews respond to earlier reviews, and Steam's review process changed in 2019, so review counts are not a constant sales stand-in (see the measurement warning) |
 
 ## B. Video-game pricing and demand
 
@@ -43,5 +47,3 @@ The original search was on 2 Dec 2026. This note and the [formatted source](sour
 | 20 | Wannigamage, D., Barlow, M., Lakshika, E. & Kasmarik, K. (2020). Steam games dataset: Player count history, price history and data about games. Mendeley Data v1, 17 Aug 2020, doi:10.17632/ycy3sy3vj2.1 | Our Iteration 1 data; CC BY 4.0 requires credit on the data slide and README |
 
 **Measurement warning (industry sources, not peer reviewed):** Steam added a review prompt at the end of October 2019. GameDiscoverCo's NB-number survey of 237 games (S. Carless, 3 Aug 2020) reports average sales per review of 81 for games launched before 2017, 57 for 2019 launches and 41 for 2020 launches (medians 74, 51, 38; overall 63 / 58); the same post cites Jake Birkett's 2018 survey at 82 (median 77). Gamalytic (Jul 2023) says the prompt halved the ratio. Review counts are therefore not a constant stand-in for sales across 2019–2026; fixed effects and short event windows limit the damage, but cross-year comparisons are exposed.
-
-**Found, not yet read:** Tudón, J. (2022). Distilling network effects from Steam. *QME* 20, 293–312, doi:10.1007/s11129-022-09254-5. Di Lizia, A. (2024). Social influence in online reviews: Evidence from the Steam store. Warwick Economics Research Paper 1505.
