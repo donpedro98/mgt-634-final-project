@@ -1,0 +1,758 @@
+{
+ "pooled": {
+  "alpha": 0.15184939516711385,
+  "list_price": 19.99,
+  "elasticity_at_list": -3.0354694093906054,
+  "delta_dip": 0.13340765142047228,
+  "week_weights": [
+   1.1331549485775976,
+   0.6403001961207777,
+   0.158973776384549
+  ],
+  "optimum": {
+   "depth": 43,
+   "L": 14,
+   "G": 34,
+   "R": 1.32497797873319
+  },
+  "discounts_per_year": 7.604166666666667,
+  "share_days_discounted": 0.2916666666666667,
+  "fatigue_share_at_optimum": 1.3337816663393238,
+  "curvature_R_per_pt2": -0.0005834984829911072,
+  "static_optimum_depth": 67,
+  "R_static_depth_at_opt_L_G": 1.1410304687209394,
+  "observed_policy": {
+   "depth": 67.0,
+   "L": 7.0,
+   "G": 31.0,
+   "G_used": 31.0,
+   "R": 1.088542411800634
+  },
+  "gain_opt_vs_observed_pct": 21.720381711306167,
+  "decomposition": {
+   "R_observed_depth_L14": 1.1187352539881426,
+   "R_optimal_depth_observed_L_G": 1.2319299933572474
+  },
+  "shadow_L15": -0.008778562705040072,
+  "shadow_G29": 0.0,
+  "foc_iteration_s0_small": {
+   "p_star": 6.590510778136541,
+   "steps": 5,
+   "converged": true,
+   "share_at_p_star": 0.0007644906093419755,
+   "elasticity_at_p_star": -0.9999999999999997,
+   "elasticity_at_list": -3.0351658624496665
+  },
+  "foc_iteration_s0_1pct": {
+   "p_star": 7.059378208666716,
+   "steps": 11,
+   "converged": true,
+   "share_at_p_star": 0.0671313818475651,
+   "elasticity_at_p_star": -0.999999999999763,
+   "elasticity_at_list": -3.0051147152966995
+  },
+  "sensitivity": {
+   "no_fatigue": {
+    "depth": 66,
+    "L": 14,
+    "G": 30,
+    "R": 1.3196997939406332
+   },
+   "no_dip": {
+    "depth": 42,
+    "L": 14,
+    "G": 30,
+    "R": 1.4092646048960018
+   },
+   "no_decay": {
+    "depth": 42,
+    "L": 14,
+    "G": 31,
+    "R": 1.3936590006342238
+   },
+   "share_s0_0.01": {
+    "depth": 42,
+    "L": 14,
+    "G": 34,
+    "R": 1.3066684946469636
+   },
+   "fatigue_all_events": {
+    "depth": 40,
+    "L": 14,
+    "G": 31,
+    "R": 1.3954324841968673
+   },
+   "min_gap_28": {
+    "depth": 41,
+    "L": 14,
+    "G": 28,
+    "R": 1.3280423121324332
+   },
+   "max_depth_95": {
+    "depth": 43,
+    "L": 14,
+    "G": 34,
+    "R": 1.32497797873319
+   }
+  },
+  "fatigue_depth_scale": [
+   {
+    "tier": "pooled",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 43,
+    "L": 14,
+    "G": 34,
+    "R": 1.32497797873319
+   },
+   {
+    "tier": "pooled",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 49,
+    "L": 14,
+    "G": 43,
+    "R": 1.2965083880215538
+   },
+   {
+    "tier": "pooled",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 55,
+    "L": 14,
+    "G": 50,
+    "R": 1.2829718695795027
+   },
+   {
+    "tier": "pooled",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 58,
+    "L": 14,
+    "G": 53,
+    "R": 1.2822912040570684
+   },
+   {
+    "tier": "pooled",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 67,
+    "L": 14,
+    "G": 53,
+    "R": 1.304286812892982
+   }
+  ],
+  "bootstrap": {
+   "depth": {
+    "p2_5": 39.0,
+    "median": 43.0,
+    "p97_5": 50.0
+   },
+   "L": {
+    "p2_5": 14.0,
+    "median": 14.0,
+    "p97_5": 14.0
+   },
+   "G": {
+    "p2_5": 30.0,
+    "median": 32.0,
+    "p97_5": 47.0
+   },
+   "R": {
+    "p2_5": 1.232018697708426,
+    "median": 1.3328230175940723,
+    "p97_5": 1.4494844197038301
+   },
+   "static_depth": {
+    "p2_5": 63.0,
+    "median": 67.0,
+    "p97_5": 70.0
+   },
+   "share_L_at_14": 1.0,
+   "share_G_at_30": 0.167,
+   "share_depth_below_static": 1.0
+  }
+ },
+ "tier_lt10": {
+  "alpha": 0.4047726204565784,
+  "list_price": 4.99,
+  "elasticity_at_list": -2.019815376078326,
+  "delta_dip": 0.13340765142047228,
+  "week_weights": [
+   1.1331549485775976,
+   0.6403001961207777,
+   0.158973776384549
+  ],
+  "optimum": {
+   "depth": 36,
+   "L": 14,
+   "G": 54,
+   "R": 1.0932475666511652
+  },
+  "discounts_per_year": 5.367647058823529,
+  "share_days_discounted": 0.20588235294117646,
+  "fatigue_share_at_optimum": 1.7812558222124955,
+  "curvature_R_per_pt2": -0.00024317972032128488,
+  "static_optimum_depth": 50,
+  "R_static_depth_at_opt_L_G": 1.0697242246583851,
+  "observed_policy": {
+   "depth": 66.0,
+   "L": 7.0,
+   "G": 31.0,
+   "G_used": 31.0,
+   "R": 0.9193645105230461
+  },
+  "gain_opt_vs_observed_pct": 18.913396605791675,
+  "decomposition": {
+   "R_observed_depth_L14": 0.8958253035505704,
+   "R_optimal_depth_observed_L_G": 1.0431370219253024
+  },
+  "shadow_L15": -0.003761253462312819,
+  "shadow_G29": 0.0,
+  "foc_iteration_s0_small": {
+   "p_star": 2.471207706740411,
+   "steps": 4,
+   "converged": true,
+   "share_at_p_star": 0.0002771423206455796,
+   "elasticity_at_p_star": -1.0000000000000038,
+   "elasticity_at_list": -2.0196133945407184
+  },
+  "foc_iteration_s0_1pct": {
+   "p_star": 2.5378542306836427,
+   "steps": 8,
+   "converged": true,
+   "share_at_p_star": 0.026530838283516905,
+   "elasticity_at_p_star": -1.0000000000001934,
+   "elasticity_at_list": -1.9996172223175428
+  },
+  "sensitivity": {
+   "no_fatigue": {
+    "depth": 48,
+    "L": 14,
+    "G": 30,
+    "R": 1.0021748428708162
+   },
+   "no_dip": {
+    "depth": 32,
+    "L": 14,
+    "G": 30,
+    "R": 1.166230573480213
+   },
+   "no_decay": {
+    "depth": 36,
+    "L": 14,
+    "G": 46,
+    "R": 1.122983825825734
+   },
+   "share_s0_0.01": {
+    "depth": 36,
+    "L": 14,
+    "G": 56,
+    "R": 1.0887734531527793
+   },
+   "fatigue_all_events": {
+    "depth": 34,
+    "L": 14,
+    "G": 46,
+    "R": 1.1302796098220997
+   },
+   "min_gap_28": {
+    "depth": 36,
+    "L": 14,
+    "G": 54,
+    "R": 1.0932475666511652
+   },
+   "max_depth_95": {
+    "depth": 36,
+    "L": 14,
+    "G": 54,
+    "R": 1.0932475666511652
+   }
+  },
+  "fatigue_depth_scale": [
+   {
+    "tier": "tier_lt10",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 36,
+    "L": 14,
+    "G": 54,
+    "R": 1.0932475666511652
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 40,
+    "L": 14,
+    "G": 70,
+    "R": 1.078984455409814
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 45,
+    "L": 14,
+    "G": 88,
+    "R": 1.0689878546597107
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 47,
+    "L": 14,
+    "G": 94,
+    "R": 1.066545002334277
+   },
+   {
+    "tier": "tier_lt10",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 56,
+    "L": 14,
+    "G": 113,
+    "R": 1.0606663944082853
+   }
+  ],
+  "bootstrap": {
+   "depth": {
+    "p2_5": 32.0,
+    "median": 36.0,
+    "p97_5": 42.0
+   },
+   "L": {
+    "p2_5": 14.0,
+    "median": 14.0,
+    "p97_5": 14.0
+   },
+   "G": {
+    "p2_5": 31.0,
+    "median": 48.0,
+    "p97_5": 94.0
+   },
+   "R": {
+    "p2_5": 1.0366050128276794,
+    "median": 1.0972055345884915,
+    "p97_5": 1.183440418674656
+   },
+   "static_depth": {
+    "p2_5": 37.0,
+    "median": 51.0,
+    "p97_5": 60.0
+   },
+   "share_L_at_14": 1.0,
+   "share_G_at_30": 0.007,
+   "share_depth_below_static": 0.989
+  }
+ },
+ "tier_10to20": {
+  "alpha": 0.24436425696566516,
+  "list_price": 19.99,
+  "elasticity_at_list": -4.884841496743646,
+  "delta_dip": 0.13340765142047228,
+  "week_weights": [
+   1.1331549485775976,
+   0.6403001961207777,
+   0.158973776384549
+  ],
+  "optimum": {
+   "depth": 58,
+   "L": 14,
+   "G": 35,
+   "R": 2.414136414021116
+  },
+  "discounts_per_year": 7.448979591836735,
+  "share_days_discounted": 0.2857142857142857,
+  "fatigue_share_at_optimum": 0.9745220637211943,
+  "curvature_R_per_pt2": -0.0022972771655171975,
+  "static_optimum_depth": 79,
+  "R_static_depth_at_opt_L_G": 1.7982210054959176,
+  "observed_policy": {
+   "depth": 70.0,
+   "L": 7.0,
+   "G": 31.0,
+   "G_used": 31.0,
+   "R": 1.8866850947348521
+  },
+  "gain_opt_vs_observed_pct": 27.956510641771402,
+  "decomposition": {
+   "R_observed_depth_L14": 2.171535666872499,
+   "R_optimal_depth_observed_L_G": 2.061880409279368
+  },
+  "shadow_L15": -0.019096472947047083,
+  "shadow_G29": 0.0,
+  "foc_iteration_s0_small": {
+   "p_star": 4.112069872591436,
+   "steps": 6,
+   "converged": true,
+   "share_at_p_star": 0.004819558372237558,
+   "elasticity_at_p_star": -1.0000000000000124,
+   "elasticity_at_list": -4.884353012593972
+  },
+  "foc_iteration_s0_1pct": {
+   "p_star": 5.513477767302871,
+   "steps": 25,
+   "converged": true,
+   "share_at_p_star": 0.25777309993637176,
+   "elasticity_at_p_star": -0.9999999999963914,
+   "elasticity_at_list": -4.835993081776209
+  },
+  "sensitivity": {
+   "no_fatigue": {
+    "depth": 79,
+    "L": 14,
+    "G": 30,
+    "R": 3.400810156131932
+   },
+   "no_dip": {
+    "depth": 57,
+    "L": 14,
+    "G": 31,
+    "R": 2.4958466052294623
+   },
+   "no_decay": {
+    "depth": 57,
+    "L": 14,
+    "G": 31,
+    "R": 2.6263209502707676
+   },
+   "share_s0_0.01": {
+    "depth": 52,
+    "L": 14,
+    "G": 30,
+    "R": 2.202640128495578
+   },
+   "fatigue_all_events": {
+    "depth": 53,
+    "L": 14,
+    "G": 31,
+    "R": 2.515437444128455
+   },
+   "min_gap_28": {
+    "depth": 58,
+    "L": 14,
+    "G": 35,
+    "R": 2.414136414021116
+   },
+   "max_depth_95": {
+    "depth": 58,
+    "L": 14,
+    "G": 35,
+    "R": 2.414136414021116
+   }
+  },
+  "fatigue_depth_scale": [
+   {
+    "tier": "tier_10to20",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 58,
+    "L": 14,
+    "G": 35,
+    "R": 2.414136414021116
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 65,
+    "L": 14,
+    "G": 40,
+    "R": 2.464887783447341
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 72,
+    "L": 14,
+    "G": 42,
+    "R": 2.6004593521017516
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 73,
+    "L": 14,
+    "G": 41,
+    "R": 2.6675301735971537
+   },
+   {
+    "tier": "tier_10to20",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 79,
+    "L": 14,
+    "G": 31,
+    "R": 3.1313556707744605
+   }
+  ],
+  "bootstrap": {
+   "depth": {
+    "p2_5": 51.0,
+    "median": 58.0,
+    "p97_5": 67.0
+   },
+   "L": {
+    "p2_5": 14.0,
+    "median": 14.0,
+    "p97_5": 14.0
+   },
+   "G": {
+    "p2_5": 30.0,
+    "median": 32.0,
+    "p97_5": 47.0
+   },
+   "R": {
+    "p2_5": 1.908840004138594,
+    "median": 2.4480105398025853,
+    "p97_5": 3.2780892455119166
+   },
+   "static_depth": {
+    "p2_5": 76.0,
+    "median": 79.0,
+    "p97_5": 82.0
+   },
+   "share_L_at_14": 1.0,
+   "share_G_at_30": 0.137,
+   "share_depth_below_static": 1.0
+  }
+ },
+ "tier_ge20": {
+  "alpha": 0.10446262418237594,
+  "list_price": 29.99,
+  "elasticity_at_list": -3.1328340992294543,
+  "delta_dip": 0.13340765142047228,
+  "week_weights": [
+   1.1331549485775976,
+   0.6403001961207777,
+   0.158973776384549
+  ],
+  "optimum": {
+   "depth": 43,
+   "L": 14,
+   "G": 31,
+   "R": 1.3562300072777658
+  },
+  "discounts_per_year": 8.11111111111111,
+  "share_days_discounted": 0.3111111111111111,
+  "fatigue_share_at_optimum": 1.281327224544785,
+  "curvature_R_per_pt2": -0.0006480225620073554,
+  "static_optimum_depth": 68,
+  "R_static_depth_at_opt_L_G": 1.133161166582609,
+  "observed_policy": {
+   "depth": 65.0,
+   "L": 7.0,
+   "G": 31.0,
+   "G_used": 31.0,
+   "R": 1.136430534730072
+  },
+  "gain_opt_vs_observed_pct": 19.341214955993856,
+  "decomposition": {
+   "R_observed_depth_L14": 1.1833776307177166,
+   "R_optimal_depth_observed_L_G": 1.2559576529711811
+  },
+  "shadow_L15": -0.010709570189153972,
+  "shadow_G29": 0.0,
+  "foc_iteration_s0_small": {
+   "p_star": 9.580874076092254,
+   "steps": 5,
+   "converged": true,
+   "share_at_p_star": 0.0008425374814902814,
+   "elasticity_at_p_star": -0.9999999999999993,
+   "elasticity_at_list": -3.1325208158195315
+  },
+  "foc_iteration_s0_1pct": {
+   "p_star": 10.326968390263797,
+   "steps": 11,
+   "converged": true,
+   "share_at_p_star": 0.07302884362494613,
+   "elasticity_at_p_star": -0.9999999999993471,
+   "elasticity_at_list": -3.1015057582371597
+  },
+  "sensitivity": {
+   "no_fatigue": {
+    "depth": 68,
+    "L": 14,
+    "G": 30,
+    "R": 1.3676193950334787
+   },
+   "no_dip": {
+    "depth": 42,
+    "L": 14,
+    "G": 30,
+    "R": 1.4407062146841434
+   },
+   "no_decay": {
+    "depth": 43,
+    "L": 14,
+    "G": 31,
+    "R": 1.429460575040356
+   },
+   "share_s0_0.01": {
+    "depth": 42,
+    "L": 14,
+    "G": 31,
+    "R": 1.3355605188166675
+   },
+   "fatigue_all_events": {
+    "depth": 40,
+    "L": 14,
+    "G": 31,
+    "R": 1.429494356397422
+   },
+   "min_gap_28": {
+    "depth": 42,
+    "L": 14,
+    "G": 28,
+    "R": 1.3595558419675444
+   },
+   "max_depth_95": {
+    "depth": 43,
+    "L": 14,
+    "G": 31,
+    "R": 1.3562300072777658
+   }
+  },
+  "fatigue_depth_scale": [
+   {
+    "tier": "tier_ge20",
+    "label": "as_shipped",
+    "scale": 1.0,
+    "b_prev_depth": -0.00339800330835512,
+    "lift_share_per_pt": 0.025087745818900487,
+    "depth": 43,
+    "L": 14,
+    "G": 31,
+    "R": 1.3562300072777658
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "x0.75",
+    "scale": 0.75,
+    "b_prev_depth": -0.00254850248126634,
+    "lift_share_per_pt": 0.018815809364175366,
+    "depth": 50,
+    "L": 14,
+    "G": 43,
+    "R": 1.3270816935693788
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "x0.5",
+    "scale": 0.5,
+    "b_prev_depth": -0.00169900165417756,
+    "lift_share_per_pt": 0.012543872909450244,
+    "depth": 56,
+    "L": 14,
+    "G": 46,
+    "R": 1.314922438070264
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "review_clean_spec",
+    "scale": 0.41369626256083275,
+    "b_prev_depth": -0.001405741268835858,
+    "lift_share_per_pt": 0.01037870668135529,
+    "depth": 59,
+    "L": 14,
+    "G": 51,
+    "R": 1.3148415724053493
+   },
+   {
+    "tier": "tier_ge20",
+    "label": "zero",
+    "scale": 0.0,
+    "b_prev_depth": -0.0,
+    "lift_share_per_pt": 0.0,
+    "depth": 68,
+    "L": 14,
+    "G": 51,
+    "R": 1.343795056858179
+   }
+  ],
+  "bootstrap": {
+   "depth": {
+    "p2_5": 39.0,
+    "median": 44.0,
+    "p97_5": 51.0
+   },
+   "L": {
+    "p2_5": 14.0,
+    "median": 14.0,
+    "p97_5": 14.0
+   },
+   "G": {
+    "p2_5": 30.0,
+    "median": 32.0,
+    "p97_5": 47.0
+   },
+   "R": {
+    "p2_5": 1.2308363160660476,
+    "median": 1.359863991098678,
+    "p97_5": 1.526055011920293
+   },
+   "static_depth": {
+    "p2_5": 63.0,
+    "median": 68.0,
+    "p97_5": 72.0
+   },
+   "share_L_at_14": 1.0,
+   "share_G_at_30": 0.167,
+   "share_depth_below_static": 1.0
+  }
+ },
+ "_meta": {
+  "seed": 634,
+  "draws": 1000,
+  "fatigue_spec": "publisher_timed",
+  "grid": {
+   "depth": [
+    10,
+    90
+   ],
+   "L": [
+    1,
+    14
+   ],
+   "G": [
+    30,
+    365
+   ]
+  },
+  "moments": "output/discount_moments/moments.json"
+ }
+}

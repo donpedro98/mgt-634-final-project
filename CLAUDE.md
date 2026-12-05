@@ -76,7 +76,7 @@ The course's standard for reproducible work (Session 9's guide to working with a
 - **Never commit to `main` directly.** Start every piece of work from an up-to-date `main` on a new branch: `git switch main && git pull && git switch -c <name>/<topic>` (for example `megan/literature-slide`).
 - Make small commits with clear messages. Commit and push only when the user asks.
 - Open a pull request into `main` with `gh pr create`. The description must use the template in `.github/pull_request_template.md`: fill in the summary, how to check the change, and the author checklist.
-- Tasks live on the project board (https://github.com/users/donpedro98/projects/1). Before starting a task, convert its draft to an issue in this repository and set it to In progress; if the pull request finishes it, put `Closes #<issue number>` in the description so the board moves it to In review and then Done.
+- Tasks live on the project board (https://github.com/users/donpedro98/projects/1). Before starting a task, check that nobody has claimed it (see "Claim before starting" under Team rules), then convert its draft to an issue in this repository, assign the user and set it to In progress; if the pull request finishes it, put `Closes #<issue number>` in the description so the board moves it to In review and then Done.
 - **At least one other team member must review and approve** the pull request before it is merged, and **every box in the description must be ticked**. The `PR checklist` status stays pending until they are (a workflow sets it; the workflow run itself succeeds, so nobody gets failure emails). When new commits are pushed, the reviewer checklist is unticked automatically and the approval is dismissed, so the reviewer looks again.
 - Never approve your own pull request, never merge someone else's without their go-ahead, and never force-push to `main`.
 - Commits list only the person who made them as author. Do not add Claude co-author lines or "Generated with Claude Code" footers.
@@ -89,6 +89,8 @@ The course's standard for reproducible work (Session 9's guide to working with a
 ### Team rules
 
 Add new rules here, each with the date it was agreed.
+
+- **Claim before starting (4 Dec 2026).** Before any work on a task (analysis, check, slides or write-up), look it up on the project board: `gh project item-list 1 --owner donpedro98 --limit 100 --format json` lists every card with its status and assignees (or open the board in a browser). A task with an assignee, or with status In progress, In review or Blocked, belongs to that person. If the task the user asked for is claimed by someone else, stop and tell the user who has it, and suggest an unclaimed task instead; never start parallel work on it. If it is unclaimed, ask the user to confirm, then claim it (convert the draft to an issue, assign the user, set In progress) before writing anything. Work that isn't on the board gets a card, claimed the same way, first. Reviewing an open pull request needs no card. Why: on 4 Dec two members built analysis 3 in parallel (#24 and #25).
 
 ## Verifying the shipped results
 

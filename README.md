@@ -35,11 +35,13 @@ To add a package, run `uv add <package>` inside `submission/` and commit the cha
 
 `main` holds the reviewed version of the project. Nobody commits to it directly: every change goes through a branch and a pull request that a teammate reviews.
 
-1. **Pick a task on the [project board](https://github.com/users/donpedro98/projects/1)** ("Tasks and owners" lists every task, its owner, status and due date; "By status" shows the same tasks as columns). Most tasks start as drafts. When you start one:
-   - open the card, click **⋯ → Convert to issue** and choose this repository, so it gets an issue number;
-   - assign it to yourself and set its status to **In progress**.
+1. **Claim a task on the [project board](https://github.com/users/donpedro98/projects/1) before you start any work on it** ("Tasks and owners" lists every task, its owner, status and due date; "By status" shows the same tasks as columns). A task is claimed when it has an assignee or its status is **In progress**.
+   - **Check first.** If a task is claimed, it belongs to that person: pick another one. If you want to help with it or split it, comment on its issue and wait until the owner agrees.
+   - **Claim it before you write any code, slides or text.** Open the card, click **⋯ → Convert to issue** and choose this repository so it gets an issue number, assign it to yourself and set its status to **In progress**.
+   - **If your work isn't on the board yet** (a new analysis, a check, a write-up), add a card and claim it first, so others can see it. Reviewing an open pull request doesn't need a card.
+   - **If you stop working on a task,** unassign yourself and set it back to **Todo** so someone else can pick it up.
 
-   If your work isn't on the board yet, add it there first.
+   On 4 Dec two of us built the same analysis at the same time because one of us didn't check the board first. Claiming takes a minute and saves a day.
 2. **Start from the latest `main`** and make a branch named after you and the topic:
    ```bash
    git switch main
@@ -68,6 +70,7 @@ To add a package, run `uv add <package>` inside `submission/` and commit the cha
 
 Rules to keep in mind:
 
+- **Claim before you start.** Check the board, and claim the task (assign yourself, In progress) before you begin. Never start on a task someone else has claimed.
 - **Commit the code, not the data.** `.gitignore` already keeps out raw downloads, parquet panels, run outputs (`output/`, `logs/`) and the ITAD key. If `git status` shows a large data file, don't commit it.
 - **Never change a result by hand.** Change the script, rerun it into a new `--out` folder, and log the decision in `submission/docs/DECISIONS.md` as a new dated entry.
 - **You can't approve your own pull request.** Ask someone else.

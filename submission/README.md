@@ -97,6 +97,14 @@ uv run python -I 15_saturation.py --out output/saturation_v2 --extra-specs   # d
 uv run python -I 07_build_report_v2.py                        # full report PDF (next free report/final_report_vN.pdf)
 ```
 
+**After 2 Dec 2026: weekly ranks to estimated units (steps U1 and U2, `docs/DECISIONS.md`)**
+
+```bash
+uv run python -I 28b_rank_units_simcheck.py --out output/rank_units_u2_simcheck            # U2 simulation check (no data needed)
+uv run python -I 28_rank_units_event_study.py --itad output/itad --out output/rank_units_u2  # Models 1 and 3 on estimated units, b = 0.39..0.95 (~10 s, ~2 GB)
+uv run python -I 28c_rank_units_chart.py --in output/rank_units_u2
+```
+
 **After Class 22 (1 Dec 2026): Model 8 v2 and the sales check**
 
 ```bash
@@ -137,6 +145,7 @@ MCK_SANS="Liberation Sans" uv run python -I 30b_discount_depth_chart.py --in out
 | Fatigue: −3.0 pp per 10 pts previous depth | `saturation_v2/saturation_results.csv` |
 | Nested logit λ = −0.03 [−0.10, 0.04] | `nested_logit/n3/results.csv`; N1/N2 in `nested_logit/n1/`, `n2/`; counterfactuals in `nested_logit/summary_v2/` |
 | Iteration 1: players +58.7% / +22.9% | `event_study/summary.json`; robustness in `event_study_v2/` |
+| Estimated units (U2), publisher weeks 0–1: +75.6% (b = 0.39) to +93.6% (b = 0.95); chart-implied revenue +7.0% to +18.0%; revenue elasticity −0.12 to −0.28 (the units elasticity adds an assumed −1; `DECISIONS.md` U2.6) | `rank_units_u2/units_event_study_summary.csv`, `units_iv_elasticity.csv` |
 | ITAD vs Mendeley agreement 98.9% | `itad/validation/validation.json` |
 | Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.23; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
 | Sales check: reviews rose in all 7 developer-reported cases; too few cases for inference | `sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json` |

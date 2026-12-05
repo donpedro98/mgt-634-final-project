@@ -1,0 +1,155 @@
+{
+ "fatigue_sample_means": {
+  "all_events": {
+   "n_events": 22207,
+   "mean_top100_lift": 0.0954653937947494,
+   "mean_prev_depth": 56.35038501373441,
+   "mean_log_days_since_prev": 3.574646895474696,
+   "mean_n_prev180": 3.4099157923177374,
+   "mean_depth": 57.26815868870176,
+   "mean_days": 11.344350880353042,
+   "median_days": 9.0,
+   "median_days_since_prev": 32.0
+  },
+  "publisher_timed": {
+   "n_events": 11130,
+   "mean_top100_lift": 0.13544474393530997,
+   "mean_prev_depth": 57.43207547169811,
+   "mean_log_days_since_prev": 3.6001466686656576,
+   "mean_n_prev180": 3.644743935309973,
+   "mean_depth": 58.101437556154536,
+   "mean_days": 9.591284815813118,
+   "median_days": 7.0,
+   "median_days_since_prev": 34.0
+  }
+ },
+ "observed_custom_policy_from_2022-03-28": {
+  "n_spells": 45171,
+  "n_games": 3084,
+  "depth_pts": {
+   "n": 45171,
+   "p25": 50.0,
+   "median": 67.0,
+   "p75": 77.0,
+   "mean": 61.35910207876735
+  },
+  "duration_days": {
+   "n": 45171,
+   "p25": 7.0,
+   "median": 7.0,
+   "p75": 14.0,
+   "mean": 9.673463062584402
+  },
+  "days_since_prev_spell_end": {
+   "n": 44899,
+   "p25": 21.0,
+   "median": 31.0,
+   "p75": 41.0,
+   "mean": 35.6763179580837
+  },
+  "share_duration_le_14": 0.9974098425981271,
+  "share_gap_ge_30": 0.6057647605764761
+ },
+ "by_tier": {
+  "tier_lt10": {
+   "n_spells": 8371,
+   "n_games": 545,
+   "list_price": {
+    "n": 8371,
+    "p25": 1.99,
+    "median": 4.99,
+    "p75": 9.99,
+    "mean": 5.97396726794887
+   },
+   "depth_pts": {
+    "n": 8371,
+    "p25": 50.0,
+    "median": 66.0,
+    "p75": 80.0,
+    "mean": 63.11527893919484
+   },
+   "duration_days": {
+    "n": 8371,
+    "p25": 7.0,
+    "median": 7.0,
+    "p75": 14.0,
+    "mean": 9.393023533628002
+   }
+  },
+  "tier_10to20": {
+   "n_spells": 15518,
+   "n_games": 1124,
+   "list_price": {
+    "n": 15518,
+    "p25": 14.99,
+    "median": 19.99,
+    "p75": 19.99,
+    "mean": 18.13866155432401
+   },
+   "depth_pts": {
+    "n": 15518,
+    "p25": 50.0,
+    "median": 70.0,
+    "p75": 80.0,
+    "mean": 62.2321819822142
+   },
+   "duration_days": {
+    "n": 15518,
+    "p25": 7.0,
+    "median": 7.0,
+    "p75": 14.0,
+    "mean": 9.53325170769429
+   }
+  },
+  "tier_ge20": {
+   "n_spells": 21282,
+   "n_games": 1590,
+   "list_price": {
+    "n": 21282,
+    "p25": 29.99,
+    "median": 29.99,
+    "p75": 40.0,
+    "mean": 37.81280659712433
+   },
+   "depth_pts": {
+    "n": 21282,
+    "p25": 45.0,
+    "median": 65.0,
+    "p75": 75.0,
+    "mean": 60.03171694389625
+   },
+   "duration_days": {
+    "n": 21282,
+    "p25": 7.0,
+    "median": 7.0,
+    "p75": 14.0,
+    "mean": 9.886006954233626
+   }
+  },
+  "pooled": {
+   "n_spells": 45171,
+   "n_games": 3084,
+   "list_price": {
+    "n": 45171,
+    "p25": 14.99,
+    "median": 19.99,
+    "p75": 29.99,
+    "mean": 25.153660091651727
+   },
+   "depth_pts": {
+    "n": 45171,
+    "p25": 50.0,
+    "median": 67.0,
+    "p75": 77.0,
+    "mean": 61.35910207876735
+   },
+   "duration_days": {
+    "n": 45171,
+    "p25": 7.0,
+    "median": 7.0,
+    "p75": 14.0,
+    "mean": 9.673463062584402
+   }
+  }
+ }
+}
