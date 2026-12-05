@@ -79,9 +79,10 @@ def chart_rank_revenue(res, out, n):
     mck.style_value_axis(ax, major=0.2)
     minus_ticks(ax, "y", 1)
     ax.axhline(0, color=mck.TICK_TEXT, lw=0.6, zorder=1)
-    ax.text(10, -0.42, f"Line: linear fit, slope {MINUS}{b:.2f} (SE {n['b_main_se']:.2f})\n"
+    # centred in the empty band between the 0.4 and 0.6 gridlines, clear of the points and the line
+    ax.text(105, 0.5, f"Line: linear fit, slope {MINUS}{b:.2f} (SE {n['b_main_se']:.2f})\n"
             f"Headline b (grid estimator): {n['b']:.2f} (SE {n['b_se']:.2f})",
-            fontsize=mck.SIZE_BODY, ha="left", va="bottom")
+            fontsize=mck.SIZE_BODY, ha="right", va="center")
     mck.legend_row(fig, ["Bin mean (about 40 game-months each)", "Fitted line"],
                    [mck.NAVY, mck.CYAN], x=0.10, y=0.93)
     mck.save(fig, out / "s2_rank_revenue")
@@ -110,7 +111,8 @@ def chart_units(res, out, n):
         ax.plot(ks, ys, color=col, lw=1.6, marker="o", ms=3.2, zorder=3)
     ax.axhline(0, color=mck.TICK_TEXT, lw=0.6, zorder=1)
     ax.axvline(-0.5, color=mck.ANNOT, lw=0.6, ls=(0, (2, 2)), zorder=1)
-    ax.text(-0.4, 108, "Discount starts", fontsize=mck.SIZE_BODY, ha="left", va="top")
+    # left of the dotted line, between the 75% and 100% gridlines, clear of the week 0 error bars
+    ax.text(-0.6, 87.5, "Discount starts", fontsize=mck.SIZE_BODY, ha="right", va="center")
     ax.set_xlim(-4.4, 6.4)
     ax.set_ylim(-50, 110)
     ax.set_xticks(range(-4, 7))
@@ -205,8 +207,9 @@ def chart_elasticity(res, out, n):
                 markerfacecolor="white")
     ax.axvline(-1, color=mck.ANNOT, lw=0.8, ls=(0, (2, 2)), zorder=1)
     ax.axvline(0, color=mck.TICK_TEXT, lw=0.6, zorder=1)
-    ax.text(-0.95, len(rows) - 0.55, "Unit elastic", fontsize=mck.SIZE_BODY,
-            ha="left", va="bottom")
+    # left of the dotted line, so neither the dotted line nor the zero line runs through the label
+    ax.text(-1.07, len(rows) - 0.55, "Unit elastic", fontsize=mck.SIZE_BODY,
+            ha="right", va="bottom")
     ax.set_xticks([-4, -3, -2, -1, 0])
     minus_ticks(ax, "x", 0)
     ax.tick_params(axis="x", colors=mck.TICK_TEXT, labelsize=mck.SIZE_BODY)
