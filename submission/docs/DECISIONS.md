@@ -1248,6 +1248,20 @@ Revenue is the change in a year's revenue against never discounting; brackets ar
 - The bias runs toward this conclusion being conservative: a temporary discount pulls purchases forward, so the true revenue-maximizing depth is likely shallower still (G3 guardrail).
 - Not answered: the best length and frequency (O1.4). The model optimizes one game on its own (nested logit λ ≈ 0), so it says nothing about a platform-wide sale for Valve. Reviews stand in for sales.
 
+## Report reproduction check (3 Dec 2026)
+
+Kept the historical report builder unchanged and documented two edits for a working copy. The Windows build failed on the day format and then on the appendix path. With the portable date format and the appendix read from the docs folder, a local copy produced a PDF containing both appendices. The public results alone lack five inputs, listed in the submission README. Added an offline file and cutoff check so a teammate can identify missing inputs before running the builder. A complete duplicate of the report source would make two small changes hard to review. No estimates or sample rules changed. The test used the saved inputs and did not repeat the downloads. Price data come from the IsThereAnyDeal API (isthereanydeal.com).
+
+## Portable report builder (5 Dec 2026)
+
+Following review of #20, we now ship `07_build_report_v2_fix.py` alongside the historical source so readers can run the two fixes directly. Only the day format and appendix path differ. We kept the draft labels and original prediction section for historical reproducibility. No sample, estimate or reference result changed. A single uncached panel build supplies both player-file counts, so a second build is only needed when the report lacks a matching log and the first build used cached players. Follow-up tests are tracked in #33.
+
+### Slide evidence review (5 Dec 2026, PR #22)
+
+Keep the agreed analysis plan unchanged. Put proposed checks in `slides/EVIDENCE.md` and omit exploratory figures without committed sources. Show the original and exploratory Poisson samples together because the team chose the age rule after inspecting results. Round directly from the Q5 CSV files. Correct the giveaway week and publication details in both literature sources using Danny’s [reference checks](https://github.com/donpedro98/mgt-634-final-project/pull/22). The archived PDF predates these corrections. No sample or model changed.
+
+For slide 6, follow D3.4 and report both pooled fatigue estimates. The range describes sensitivity to the fatigue assumption. The separate depth-only model fixes the duration and gap.
+
 ---
 
 ## Deck D1: the 10-slide deck (4 Dec 2026, Jacob, with Claude Code; branch `claude/project-thread-rbmyd0`)
