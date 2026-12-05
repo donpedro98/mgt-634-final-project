@@ -1,5 +1,5 @@
 # Every team member owns every file, so GitHub asks all of them (except the author) to review each new
 # pull request. Being asked to review also subscribes you to that pull request, so you get its comments.
 # Approval from one member is enough (branch protection); code-owner approval is not separately required.
-# Only accounts with access to the repository count: add Conor's username when he joins.
-* @donpedro98 @nguyend1996d @megancballew-code @jacobjweisman-coder
+# Only accounts with access to the repository count, so add new members here once they accept the invite.
+* @donpedro98 @nguyend1996d @megancballew-code @jacobjweisman-coder @Context-AI-App

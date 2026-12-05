@@ -97,6 +97,14 @@ uv run python -I 15_saturation.py --out output/saturation_v2 --extra-specs   # d
 uv run python -I 07_build_report_v2.py                        # full report PDF (next free report/final_report_vN.pdf)
 ```
 
+**After 2 Dec 2026: weekly ranks to estimated units (steps U1 and U2, `docs/DECISIONS.md`)**
+
+```bash
+uv run python -I 28b_rank_units_simcheck.py --out output/rank_units_u2_simcheck            # U2 simulation check (no data needed)
+uv run python -I 28_rank_units_event_study.py --itad output/itad --out output/rank_units_u2  # Models 1 and 3 on estimated units, b = 0.39..0.95 (~10 s, ~2 GB)
+uv run python -I 28c_rank_units_chart.py --in output/rank_units_u2
+```
+
 **After Class 22 (1 Dec 2026): Model 8 v2 and the sales check**
 
 ```bash
@@ -107,6 +115,21 @@ uv run python -I 26_sales_validation.py --raw $DATA --cases output/sales_validat
 ```
 
 The shipped case lists are in `results/sales_validation/cases.csv` and `cases_secondary.csv`; copy them to `output/sales_validation/` before rerunning. Plans and logs: `docs/process/PREDICTION_RUNBOOK.md`, `SALES_VALIDATION_RUNBOOK.md` and `docs/DECISIONS.md` (sections P and V).
+
+**After 3 Dec 2026: Poisson estimates (Step Q) and a robustness check on the best discount depth (Step O)** (`docs/DECISIONS.md` Q0 to Q5 and O1)
+
+```bash
+uv sync --group ppml                                                          # Step Q needs pyfixest
+uv run --group ppml python -I 27a_poisson_iv_simcheck.py --out output/poisson_simcheck       # simulation check (no data)
+uv run --group ppml python -I -X utf8=0 27c_release_dates_check.py                          # release-date tests (no data)
+uv run --group ppml python -I 27_poisson.py --data "$DATA" --out output/poisson             # pre-registered sample (~17 min)
+uv run --group ppml python -I 27_poisson.py --data "$DATA" --min-age-months 6 --out output/poisson_age6
+uv run python -I 27b_poisson_charts.py --all output/poisson --age output/poisson_age6
+uv sync                                                                       # removes pyfixest again: script 23 switches to PPML while it is installed
+uv run python -I 30a_discount_depth_check.py                                    # known-answer checks (no data)
+uv run python -I 30_discount_depth_robustness.py --data "$DATA" --out output/discount_opt      # depth-only robustness model (~15 s)
+MCK_SANS="Liberation Sans" uv run python -I 30b_discount_depth_chart.py --in output/discount_opt
+```
 
 `pilot_analysis.py` and `api_feasibility_check.py` are the pilot scripts from the proposal stage and are not part of the pipeline.
 
@@ -122,9 +145,12 @@ The shipped case lists are in `results/sales_validation/cases.csv` and `cases_se
 | Fatigue: −3.0 pp per 10 pts previous depth | `saturation_v2/saturation_results.csv` |
 | Nested logit λ = −0.03 [−0.10, 0.04] | `nested_logit/n3/results.csv`; N1/N2 in `nested_logit/n1/`, `n2/`; counterfactuals in `nested_logit/summary_v2/` |
 | Iteration 1: players +58.7% / +22.9% | `event_study/summary.json`; robustness in `event_study_v2/` |
+| Estimated units (U2), publisher weeks 0–1: +75.6% (b = 0.39) to +93.6% (b = 0.95); chart-implied revenue +7.0% to +18.0%; revenue elasticity −0.12 to −0.28 (the units elasticity adds an assumed −1; `DECISIONS.md` U2.6) | `rank_units_u2/units_event_study_summary.csv`, `units_iv_elasticity.csv` |
 | ITAD vs Mendeley agreement 98.9% | `itad/validation/validation.json` |
 | Model 8 v2 (Summer 2020 test): average of models MAE 0.181 vs 0.260 for the training mean; R² 0.23; actual lift by predicted quintile 12% → 109% | `prediction_v2/test_scores.csv`, `quintiles.csv`, `summary.json` |
 | Sales check: reviews rose in all 7 developer-reported cases; too few cases for inference | `sales_validation/comparison.csv`, `secondary/comparison.csv`, `summary.json` |
+| Poisson payoff, games 6+ months old: +0.97 / −0.83 (month −1); Poisson IV elasticity −2.25 | `poisson_age6/payoff_ppml.csv`, `elasticity_poisson_iv.csv`; pre-registered sample in `poisson/` |
+| Robustness for analysis 3: best depth for a 7-day discount every 38 days, 44% (elasticity −3.65) and 33% (−2.25), against the typical 67% | `discount_opt/scenarios.csv`, `results.json` |
 
 `nested_logit/summary/` and `itad/event_studies/depth_counterfactuals.csv` are kept but superseded. A first version priced the whole month at the sale price; use `nested_logit/summary_v2/` (see `docs/DECISIONS.md`, S5.0).
 
