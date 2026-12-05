@@ -37,7 +37,7 @@ We match daily Steam prices for 3,673 games (2019 to 2026, from IsThereAnyDeal) 
 ### Results and numbers
 
 - **`submission/results/` is the reference snapshot.** Read it; never edit, overwrite or delete anything in it.
-- Scripts write to `submission/src/output/`. Every script refuses to overwrite an existing output folder, so give a rerun a new `--out` (for example `..._rerun2`). Move outputs, never delete them.
+- Scripts write to `submission/src/output/`. Some scripts guard only selected files (see the environment notes in `submission/README.md`), so give a rerun a new `--out` (for example `..._rerun2`). Move outputs, never delete them.
 - **Every number in a slide, report or write-up must be read from a file**, and you must be able to say which one. Never type a number from memory, and never change a number by editing a document or chart: change the analysis and rerun it.
 - **Log every judgment call** (what was chosen, the alternatives, and why) as a new dated entry in `submission/docs/DECISIONS.md`. The logs and runbooks in `submission/docs/` record how the existing results were first produced; add to them, never rewrite past entries.
 - When an estimate does not match the reference, check the inputs first (download dates, sample sizes, folder names). Report the gap and its likely cause; never edit estimation code to force a match. If code must change, copy the script to `<name>_fix.py`, log why, and keep the original.
