@@ -1,0 +1,46 @@
+{
+ "settings": {
+  "out": "output/rank_units_u2_simcheck",
+  "games": 1500,
+  "weeks": 150,
+  "b_true": 0.9,
+  "seed": 634
+ },
+ "tau_units": 1.2,
+ "depth": 50.0,
+ "truth": {
+  "ln_units_wk0_1": 0.6,
+  "lnp_wk0_1": -0.34657359027997264,
+  "units_elasticity": -1.7312340490667562
+ },
+ "results": [
+  {
+   "sample": "pooled_rank101_floor",
+   "b_true": 0.9,
+   "b_sim": 1.13,
+   "ln_units_wk0_1_true": 0.6,
+   "ln_units_wk0_1_est_at_b_sim": 0.5489757062395637,
+   "ln_units_wk0_1_se_at_b_sim": 0.007288140044960736,
+   "lnp_wk0_1_true": -0.34657359027997264,
+   "lnp_wk0_1_est": -0.34657359027988477,
+   "elasticity_true": -1.7312340490667562,
+   "elasticity_est_at_b_sim": -1.5814336205822288,
+   "elasticity_se_at_b_sim": 0.01751487473770437,
+   "n_treated": 1103
+  },
+  {
+   "sample": "charted_all_11_weeks",
+   "b_true": 0.9,
+   "b_sim": 1.13,
+   "ln_units_wk0_1_true": 0.6,
+   "ln_units_wk0_1_est_at_b_sim": 0.5835961470347246,
+   "ln_units_wk0_1_se_at_b_sim": 0.010256021255025264,
+   "lnp_wk0_1_true": -0.34657359027997264,
+   "lnp_wk0_1_est": -0.3465735902800493,
+   "elasticity_true": -1.7312340490667562,
+   "elasticity_est_at_b_sim": -1.6802981985073762,
+   "elasticity_se_at_b_sim": 0.019264869565871708,
+   "n_treated": 531
+  }
+ ]
+}
