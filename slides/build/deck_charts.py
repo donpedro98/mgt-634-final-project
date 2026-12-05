@@ -120,7 +120,7 @@ def chart_units(res, out, n):
     mck.style_value_axis(ax, major=25)
     minus_ticks(ax, "y", 0, "%")
     mck.legend_row(fig, ["Estimated units, b = 0.39", "Estimated units, b = 0.95",
-                         "Average price paid"],
+                         "Average posted price"],
                    [mck.CYAN, mck.NAVY, mck.GRAY], x=0.085, y=0.93)
     mck.save(fig, out / "s3_units_event_study")
     plt.close(fig)
@@ -168,12 +168,12 @@ def chart_payoff(res, out, n):
     ax.set_xticks([-3, -2, -1, 0, 1, 2])
     minus_ticks(ax, "x", 0)
     ax.tick_params(axis="x", colors=mck.TICK_TEXT, labelsize=mck.SIZE_BODY)
-    ax.text(0.05, nrow_top(rows), "Pays off →", fontsize=mck.SIZE_BODY, ha="left",
+    ax.text(0.15, nrow_top(rows), "Revenue rises →", fontsize=mck.SIZE_BODY, ha="left",
             va="bottom")
-    ax.text(-0.05, nrow_top(rows), "← Loses money", fontsize=mck.SIZE_BODY,
+    ax.text(-0.15, nrow_top(rows), "← Revenue falls", fontsize=mck.SIZE_BODY,
             ha="right", va="bottom")
-    mck.legend_row(fig, ["Upper bound: buyers paid the month's average price",
-                         "Lower bound: extra buyers paid the deepest price"],
+    mck.legend_row(fig, ["Average daily posted price",
+                         "List price after the month’s largest discount"],
                    [mck.NAVY, mck.BLUE], x=0.035, y=0.95)
     mck.save(fig, out / "s4_payoff")
     plt.close(fig)
@@ -194,7 +194,7 @@ def chart_elasticity(res, out, n):
         ("Reviews, same, games 6+ months old", [(*ci(n["tsls_d0_age6"], n["tsls_d0_age6_se"]), N_, "o")]),
         ("Reviews, Poisson IV, games 6+ months old", [(n["piv_age6"], n["piv_age6_lo"], n["piv_age6_hi"], N_, "o")]),
         ("Reviews, Poisson IV, all games", [(n["piv_all"], n["piv_all_lo"], n["piv_all_hi"], mck.GRAY, "o")]),
-        ("Estimated units, weekly IV, all charted games", [(n["ue_fl_0.39"], n["ue_fl_0.95"], n["ue_fl_0.39"], N_, "D")]),
+        ("Estimated units, pooled weekly sample", [(n["ue_fl_0.39"], n["ue_fl_0.95"], n["ue_fl_0.39"], N_, "D")]),
         ("Estimated units, games charted all 11 weeks", [(n["ue_ch_0.39"], n["ue_ch_0.95"], n["ue_ch_0.39"], N_, "D")]),
     ]
     fig = fig_for(7.5, 4.46)
@@ -215,7 +215,7 @@ def chart_elasticity(res, out, n):
     ax.tick_params(axis="x", colors=mck.TICK_TEXT, labelsize=mck.SIZE_BODY)
     mck.legend_row(fig, ["Headline", "Other estimate", "Unstable (new launches)"],
                    [C, N_, mck.GRAY], x=0.035, y=0.95)
-    fig.text(0.035, 0.895, "Bars: 95% CI; units rows run from b = 0.39 (filled) to b = 0.95 (open)",
+    fig.text(0.035, 0.895, "Reviews show 95% intervals. Units span b = 0.39 (filled) to 0.95 (open).",
              fontsize=mck.SIZE_BODY, color=mck.TICK_TEXT)
     mck.save(fig, out / "s5_elasticity")
     plt.close(fig)
@@ -236,9 +236,10 @@ def chart_depth(res, out, n):
                        col, el))
     e1, e2 = dd.num(n["eps"], 2), dd.num(n["piv_age6"], 2)
     labels = {
-        "dyn": f"A: {n['dyn_L']:.0f}-day discounts, gap chosen, with fatigue (elasticity {e1})",
-        "shipped_2sls": f"B: 7-day discounts every {n['dp_gap'] + 7:.0f} days (elasticity {e1})",
-        "poisson_age6": f"B: same (elasticity {e2}, Poisson IV)",
+        "dyn": (f"A, {n['dyn_L']:.0f} days on and {n['dyn_G']:.0f} off, with fatigue "
+                f"(elasticity {dd.num(n['dyn_list_eps'], 2)} at list price)"),
+        "shipped_2sls": f"B, 7 days on and {n['dp_gap']:.0f} off (elasticity {e1})",
+        "poisson_age6": f"B, same timing (elasticity {e2}, Poisson IV)",
     }
     for xs, ys, col, key in series:
         ls = (0, (4, 2)) if key == "poisson_age6" else "-"
