@@ -1,6 +1,6 @@
 # Check the presentation numbers
 
-Use this guide with the ten-slide talk, references and three appendix slides in [PR #26](https://github.com/donpedro98/mgt-634-final-project/pull/26). The numbering follows the 5 December build (`d00f0bf`). Match by topic if slides move. These checks use saved estimates. Refitting requires the underlying panels and the [pipeline instructions](../README.md). Steam price histories come from [IsThereAnyDeal](https://isthereanydeal.com/) under [academic permission](itad_approval_2026-11-20.md).
+Use this guide with the ten-slide talk, references and three appendix slides. The numbering follows the [December 5 review PDF](https://github.com/donpedro98/mgt-634-final-project/blob/6ef1b3049851964e1c5b1193caa4d9c7612a8271/slides/steam_discounts_presentation.pdf). Match by topic if slides move. These checks use saved estimates. Refitting requires the underlying panels and the [pipeline instructions](../README.md). Steam price histories come from [IsThereAnyDeal](https://isthereanydeal.com/) under [academic permission](itad_approval_2026-11-20.md).
 
 ## Read the saved tables
 
@@ -64,7 +64,7 @@ uv run --locked python -I -X utf8 29c_dynamic_discount_chart.py --in output/veri
 
 ## Rebuild a comparison deck
 
-Use the full repository at a revision containing `slides/build/` and the `deck` dependency group (see PR #26). From `submission/`, use Bash or Git Bash and a fresh destination under ignored `work/`.
+Use the full repository at a revision containing `slides/build/` and the `deck` dependency group. Commit `6ef1b30` contains the December 5 review copy. From `submission/`, use Bash or Git Bash and a fresh destination under ignored `work/`.
 
 ```bash
 uv sync --locked --group deck

@@ -92,7 +92,9 @@ To check every headline number yourself (about 30 minutes, no downloads, any lap
 
 ## What to open first
 
-1. **[Presentation and PDF (PR #26)](https://github.com/donpedro98/mgt-634-final-project/pull/26)**. Look for `slides/steam_discounts_presentation.pptx` and its PDF on the deck branch or on main after merge. The [slide replication guide](submission/docs/SLIDE_REPLICATION.md) maps the numbers to saved tables and explains how to rebuild a comparison copy. The 15-slide `steam_discounts_slides.pptx` is historical.
+1. **Ten-slide presentation.** Once the deck merges, use the [PowerPoint on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pptx) or the [PDF on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pdf).
+   - Until then, open the December 5 review copy in [PowerPoint](https://github.com/donpedro98/mgt-634-final-project/blob/6ef1b3049851964e1c5b1193caa4d9c7612a8271/slides/steam_discounts_presentation.pptx) or [PDF](https://github.com/donpedro98/mgt-634-final-project/blob/6ef1b3049851964e1c5b1193caa4d9c7612a8271/slides/steam_discounts_presentation.pdf). The PDF was exported from PowerPoint. The team still needs to confirm speakers, check the final fonts and refresh the export after any edits ([#28](https://github.com/donpedro98/mgt-634-final-project/issues/28)).
+   - The [slide replication guide](submission/docs/SLIDE_REPLICATION.md) maps the estimates to saved tables and explains how to rebuild the deck. The older 15-slide `steam_discounts_slides.pptx` is historical.
 2. **`reports/steam_discounts_models_explained.pdf`**: a 20-page study guide.
    - It explains each of the eight models in plain words, then gives the equation and the regression table.
    - It ends with likely presentation questions and short answers.
@@ -105,7 +107,7 @@ To check every headline number yourself (about 30 minutes, no downloads, any lap
 - **Sales.** The estimated chance of a top-100 week rises by 19 percentage points during the first two weeks of publisher-timed discounts. Pre-trends complicate causal interpretation.
 - **Payoff.** The pre-registered Poisson analysis finds a loss under both price assumptions. In the later restriction to games at least six months old, the bounds span −0.83 to +0.97 months of normal revenue relative to month −1.
 - **Elasticity.** The pooled review-based IV estimate is −3.65. Estimates using inferred units depend on how we convert chart ranks to revenue.
-- **Discount policy.** The pooled joint model favors 43% off. The depth-only check gives 44% with the review elasticity and 33% with the Poisson elasticity.
+- **Discount policy.** The pooled model that chooses discount depth, duration and spacing favors about 43% off. The preferred discount ranges from 43% to 58% across the selected estimates of how a deeper sale affects the next one ([D3.4](submission/docs/DECISIONS.md)). Holding timing fixed, the depth-only model favors 44% with the review elasticity and 33% with the Poisson elasticity.
 - **Valve's rule.** Sale timing shifted. The comparison shows no detectable relative frequency change, and the groups already differed in their trends.
 - **Fatigue.** A ten-point deeper previous discount predicts about three percentage points less top-100 lift.
 - **Nested logit.** The within-genre estimate is near zero and fails the nesting check.
