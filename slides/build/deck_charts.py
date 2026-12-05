@@ -156,7 +156,7 @@ def chart_payoff(res, out, n):
         return (n[k], n[k + "_lo"], n[k + "_hi"], col, mk)
     rows = []
     for tag, name in (("ols", "Log OLS"), ("all", "Poisson, all games"),
-                      ("age6", "Poisson, games 6+ months old")):
+                      ("age6", "Poisson, six-month cutoff")):
         for base, bname in (("m1", "vs month −1"), ("pd", "vs months −3, −2")):
             rows.append((f"{name}, {bname}",
                          [pt(tag, base, "R_upper", mck.NAVY, "o"),
@@ -191,8 +191,8 @@ def chart_elasticity(res, out, n):
     rows = [
         ("Reviews, 2SLS, two instruments (headline)", [(*ci(n["eps"], n["eps_se"]), C, "o")]),
         ("Reviews, 2SLS, discount month only", [(*ci(n["tsls_d0_all"], n["tsls_d0_all_se"]), N_, "o")]),
-        ("Reviews, same, games 6+ months old", [(*ci(n["tsls_d0_age6"], n["tsls_d0_age6_se"]), N_, "o")]),
-        ("Reviews, Poisson IV, games 6+ months old", [(n["piv_age6"], n["piv_age6_lo"], n["piv_age6_hi"], N_, "o")]),
+        ("Reviews, same, six-month cutoff", [(*ci(n["tsls_d0_age6"], n["tsls_d0_age6_se"]), N_, "o")]),
+        ("Reviews, Poisson IV, six-month cutoff", [(n["piv_age6"], n["piv_age6_lo"], n["piv_age6_hi"], N_, "o")]),
         ("Reviews, Poisson IV, all games", [(n["piv_all"], n["piv_all_lo"], n["piv_all_hi"], mck.GRAY, "o")]),
         ("Estimated units, pooled weekly sample", [(n["ue_fl_0.39"], n["ue_fl_0.95"], n["ue_fl_0.39"], N_, "D")]),
         ("Estimated units, games charted all 11 weeks", [(n["ue_ch_0.39"], n["ue_ch_0.95"], n["ue_ch_0.39"], N_, "D")]),
@@ -254,7 +254,7 @@ def chart_depth(res, out, n):
             f"{n['dyn_obs_depth']:.0f}%", fontsize=mck.SIZE_BODY, ha="left", va="top")
     ax.axhline(0, color=mck.TICK_TEXT, lw=0.6, zorder=1)
     ax.set_xlim(10, 90)
-    ax.set_ylim(-10, 40)
+    ax.set_ylim(-30, 40)
     ax.set_xticks(range(10, 91, 10))
     ax.set_xticklabels([f"{v}%" if v == 10 else f"{v}" for v in range(10, 91, 10)])
     mck.style_value_axis(ax, major=10)

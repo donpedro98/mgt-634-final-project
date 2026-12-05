@@ -1302,3 +1302,12 @@ The review of #26 against the shipped results found differences in how the slide
 - Slide 7 uses the fitted log of one plus days. Moving from 30 to 60 days gives 100 times the gap coefficient times ln(61/31) percentage points. Slide 8 reports group sizes by outcome and flags different pre-trends. Slides 9–10 distinguish overall and rule-timed lift, explain the unstable next-month instrument and count draws at the minimum gap.
 - For team review, keep the validation-selected forecast, describe the developer cases as directional evidence and present the failed nesting check as a limitation. These are proposed interpretations for K, M and the earlier provisional decisions. The proposed speaker rotation also awaits team confirmation.
 - PowerPoint exported the review PDF with Georgia and Liberation Sans. Linking reference labels as shapes preserved all eleven destinations in the PDF. Prices come from IsThereAnyDeal (isthereanydeal.com), used with permission.
+
+### D3 Checking the merged presentation against the saved results (5 Dec 2026, #34)
+
+An independent check starting from the two READMEs reproduced the project estimates in the deck at 8d62350. We kept the estimates, samples and recommendations. We changed how the slides describe them.
+
+- Slides 4, 5 and 10 describe the six-month cutoff because the restricted sample retains unknown release dates. Slide 9 qualifies the multiple-solution warning by sample.
+- Slide 6 extends the revenue axis to −30%. The old lower limit hid losses at deep discounts in two curves. The preferred depths are unchanged.
+- Slide 7 distinguishes weekly chart lift from monthly review lift. Slide 12 explains that the percentages convert group means of log lift. Averaging percentage gains directly would answer a different question.
+- The replication guide records the calculations. The check used shipped results, including a policy rerun from saved moments. Refitting the private panels and independently checking external papers were outside its scope.
