@@ -92,6 +92,8 @@ To check every headline number yourself (about 30 minutes, no downloads, any lap
 
 ## What to open first
 
+To rerun the newer analyses from prepared data, follow the [one-command instructions](submission/docs/REBUILD_ANALYSES.md). The guide also includes a public example using the saved discount policy inputs.
+
 1. **Ten-slide presentation.** Open the [PowerPoint on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pptx) or the [PDF on main](https://github.com/donpedro98/mgt-634-final-project/blob/main/slides/steam_discounts_presentation.pdf).
    - The [slide replication guide](submission/docs/SLIDE_REPLICATION.md) maps the estimates to saved tables and explains how to rebuild the deck. The older 15-slide `steam_discounts_slides.pptx` is historical.
 2. **`reports/steam_discounts_models_explained.pdf`**: a 20-page study guide.

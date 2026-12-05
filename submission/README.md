@@ -16,6 +16,7 @@ We ask whether discounts on Steam raise sales and revenue, and how they should b
 
 ## Choose the shortest route
 
+- **Rerun the newer analyses in one command.** From `submission/src/`, run `python -I rebuild_analyses.py --out output/rebuild1` with the local panels in place. The [runner guide](docs/REBUILD_ANALYSES.md) lists inputs and a public example that needs no private data.
 - **Read the findings.** Start with the [headline table](#where-each-headline-number-comes-from) and the small files in `results/`. No download or API key is needed. For Model 8 and the rank calibration, see also `docs/PREDICTION_AND_RANK_CHECKS.md` if that companion guide is in your checkout.
 - **Assemble the historical report from saved outputs.** Skip the download commands. Follow [Rebuild the report](#rebuild-the-report). The public snapshot alone is missing five inputs.
 - **Rerun the analysis.** Use a separate working folder with an empty `src/output/`. Start at the first step whose inputs you have. For an exact comparison use the original authorized snapshots. Live Steam and IsThereAnyDeal responses can change even with fixed end dates.
