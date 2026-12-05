@@ -25,9 +25,9 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 
 <div class="kicker">MGT 634 · Empirical Strategy with AI · Final project · Team Rocket</div>
 <h1>Related literature</h1>
-<div class="sub">Papers that use Steam or similar data, and what each one means for our eight models. Search done 2 Dec 2026; revised 2 Dec after review (PR #2).</div>
+<div class="sub">Search on 2 Dec 2026. This source includes later citation corrections. Price data for our 2019–26 comparisons come from IsThereAnyDeal (isthereanydeal.com), used with permission.</div>
 
-<div class="box"><b>In one paragraph.</b> The closest paper is Cao &amp; Wang (2024), who find that Steam discounts raise sales <i>after</i> the sale ends because they build up reviews, which matches our "no slump afterwards" result. They measure sales with SteamSpy's estimated owner counts and find a price elasticity of about −2.2, a direct benchmark for our −3.65. We go further on three fronts: (1) we measure demand with Steam's weekly <b>top-100 revenue chart</b>, following the rank-as-quantity approach of Chevalier &amp; Goolsbee (2003) and Garg &amp; Telang (2013), with the warning from Liebowitz &amp; Zentner (2024) that the rank–sales curve is not a straight line in logs; (2) we use <b>2019–2026 daily prices</b> for 3,673 games; and (3) we use Valve's <b>2022 cool-down change</b> as a natural experiment. The video-game literature (Nair 2007; Liu 2010; Ishihara &amp; Ching 2019) and Dana &amp; Williams (2022) treat sales over time as intertemporal price discrimination, and Hendel &amp; Nevo (2006) show that ignoring consumers' timing <b>overstates price elasticities by about 30%</b>. That is the main caveat for our IV elasticity and the optimal discount built on it.</div>
+<div class="box"><b>Closest comparison.</b> Cao &amp; Wang (2024) study promotions and reviews on Steam. Their model uses estimated owners. Our baseline uses reviews to estimate a price response and studies revenue-chart placement separately. The measures and designs differ. Research on buyer timing motivates testing how estimates change with the reference period and the treatment of later sales.</div>
 
 <div class="note"><b>How the citations were checked.</b> Every entry was matched to its publisher page, DOI or RePEc/NBER/arXiv record (title, authors, year, venue). Findings come from the abstract or the full text; where a detail could not be confirmed, the entry says so. Entries marked <span class="tag">working paper</span> are not peer reviewed. Five papers (#3, #4, #12, #15, #17) were first listed in the team's analysis plan (<code>docs/analysis_plan.md</code>) and checked here. A by-hand Google Scholar pass is still worth doing before the slides are final.</div>
 
@@ -42,10 +42,10 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 <td>SteamSpy and SteamDB panel of about 5,570 game-as-a-service apps; regressions of daily sales on discount rate and bundling.</td>
 <td>Discounts and bundling both raise daily sales; the discount effect is <b>weaker when more competing games are on sale</b>.</td>
 <td>We use causal designs (stacked event study, IV) instead of pooled regressions. Our nested logit asks a different question: whether a discount takes buyers from same-genre rivals (we find λ ≈ 0).</td></tr>
-<tr><td class="n">3</td><td class="cite">Jeong, S., Cho, S. &amp; Chung, M. <i>Production and Operations Management</i> (Epic Games Store giveaways and Steam sales). Year, volume and pages not yet confirmed (listed as 2026 in the analysis plan).</td>
+<tr><td class="n">3</td><td class="cite">Jeong, S., Cho, S. &amp; Chung, M. (2026, online 3 March 2026). <a href="https://doi.org/10.1177/10591478261421045">Cross-Platform Spillover Effect of Promotion: Evidence from the PC Game Market</a>. <i>Production and Operations Management</i> 35(8), 3002–3022.</td>
 <td>Games given away free for a week on the Epic Games Store; synthetic control on the same games' Steam sales.</td>
-<td>Epic's free week <b>raised the same games' Steam sales by 59.2%</b>.</td>
-<td>A cross-store promotion rather than a Steam discount, but the same lesson: a price cut to zero can raise later full-price sales. Also a precedent for the synthetic control proposed for our Model 5.</td></tr>
+<td>Steam sales of the same games rose an estimated <b>59.2% during the Epic giveaway week</b>.</td>
+<td>This concurrent cross-store effect illustrates the synthetic control method proposed for Model 5. Later full-price sales would require separate evidence.</td></tr>
 <tr><td class="n">4</td><td class="cite">Reimers, I., Riedl, C. &amp; Waldfogel, J. (2025). Information and the welfare benefits from differentiated products. NBER Working Paper 33401, January 2025. <span class="tag">working paper</span></td>
 <td>Steam playtime for 50,000 consumers and 100 games.</td>
 <td>Consumers often buy games they barely play: over 10% of purchases appear regretted, and fully informed consumers could get 90% of their playtime for 40% of their spending.</td>
@@ -54,7 +54,7 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 <td>Friendship network and game ownership for over 108 million Steam users. IV using the timing of second-degree friends' purchases.</td>
 <td><b>Strong peer effects</b>: a friend's purchase raises the chance of buying the same game in the same week.</td>
 <td>A demand channel we do not separate: part of a discount's lift may come from friends buying together.</td></tr>
-<tr><td class="n">6</td><td class="cite">Lin, D., Bezemer, C.-P., Zou, Y. &amp; Hassan, A. E. (2019; online 2018). An empirical study of game reviews on the Steam platform. <i>Empirical Software Engineering</i>. doi:10.1007/s10664-018-9627-4. Volume and pages not confirmed (the Springer page needs a login).</td>
+<tr><td class="n">6</td><td class="cite">Lin, D., Bezemer, C.-P., Zou, Y. &amp; Hassan, A. E. (2019, online 15 June 2018). An empirical study of game reviews on the Steam platform. <i>Empirical Software Engineering</i>. <a href="https://doi.org/10.1007/s10664-018-9627-4">24(1), 170–207</a>.</td>
 <td>Reviews of 6,224 Steam games, compared with mobile-app reviews; what drives daily review counts.</td>
 <td>Background on how Steam reviews arrive and what they say. (A press figure on daily review counts is left out because we could not check it in the paper.)</td>
 <td>We use review counts only as a stand-in for sales, at monthly frequency.</td></tr>
@@ -74,7 +74,7 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 <tr><td class="n">9</td><td class="cite">Haviv, A., Huang, Y. &amp; Li, N. (2020). Intertemporal demand spillover effects on video game platforms. <i>Management Science</i>, 66(10), 4788–4807.</td>
 <td>Console game sales; natural experiment from the release timing of console-exclusive games.</td>
 <td>A 1% rise in a platform's total copies sold raises <b>other games' sales by 0.153%</b> the next month, a habit-like effect.</td>
-<td>Related: positive cross-game spillovers on a platform over time. Our nested logit asks a different question and finds no within-genre stealing in the same month (λ ≈ 0, Model 7).</td></tr>
+<td>Related: positive cross-game spillovers on a platform over time. Our nested logit asks a different question and finds little evidence of extra within-genre substitution in the same month (λ ≈ 0, Model 7).</td></tr>
 <tr><td class="n">10</td><td class="cite">Ishihara, M. &amp; Ching, A. T. (2019). Dynamic demand for new and used durable goods without physical depreciation: The case of Japanese video games. <i>Marketing Science</i>, 38(3), 392–416.</td>
 <td>Weekly new and used sales of 20 games in Japan, 2004–2008; dynamic structural model of buying and reselling.</td>
 <td>Games are durable but buyers tire of them ("satiation"); lower new-game prices are the main route to higher profits.</td>
@@ -115,7 +115,7 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 <tr><td class="n">18</td><td class="cite">Hendel, I. &amp; Nevo, A. (2006). Measuring the implications of sales and consumer inventory behavior. <i>Econometrica</i>, 74(6), 1637–1673.</td>
 <td>Two years of household scanner data; dynamic model in which consumers stock up during sales.</td>
 <td>Static models <b>overstate own-price elasticities by about 30%</b> and understate cross-price elasticities up to fivefold.</td>
-<td>Steam buyers cannot stock up, but they can <b>wait</b> for a sale, which has the same effect. Our −3.65 may be too large in absolute value, making deeper discounts look better than they are.</td></tr>
+<td>If buyers wait for sales, our static model likely overstates price sensitivity. The size of that bias on Steam is uncertain.</td></tr>
 <tr><td class="n">19</td><td class="cite">Cao, Z., Hui, K.-L. &amp; Xu, H. (2018). When discounts hurt sales: The case of daily-deal markets. <i>Information Systems Research</i>, 29(3), 567–591.</td>
 <td>19,978 Groupon deals, plus a lab experiment.</td>
 <td>Above a threshold, <b>deeper discounts lower sales</b> (−0.035% to −0.256% per 1% deeper), because buyers read them as a sign of low quality.</td>
@@ -142,8 +142,8 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 <ul>
 <li><b>Closest paper:</b> Cao &amp; Wang (2024) find Steam discounts raise sales after the sale through reviews (elasticity about −2.2, from SteamSpy owner estimates). We add a revenue-ranked sales measure, eight years of prices and a policy change.</li>
 <li><b>Sales rank as quantity:</b> Chevalier &amp; Goolsbee (2003); Garg &amp; Telang (2013); Liebowitz &amp; Zentner (2024) on getting the curve right.</li>
-<li><b>Buyers time their purchases:</b> Nair (2007); Hendel &amp; Nevo (2006); Dana &amp; Williams (2022), so static elasticities like ours are likely too large in size.</li>
+<li><b>Timing:</b> If buyers wait for sales, static models likely overstate price sensitivity. The size on Steam is uncertain (Hendel &amp; Nevo, 2006).</li>
 </ul>
 
-<p class="small"><b>Sources checked:</b> publisher and index records at pubsonline.informs.org (Haviv et al.; Ghose &amp; Han; Li, Huang &amp; Sinha; Cao, Hui &amp; Xu; Ishihara &amp; Ching; Dana &amp; Williams), econpapers.repec.org and ideas.repec.org (Nair; Berry; Hendel &amp; Nevo; Chevalier &amp; Goolsbee; Liu; Liebowitz &amp; Zentner; Dana &amp; Williams), aisel.aisnet.org (Garg &amp; Telang), jecr.org (Choi &amp; Chen), link.springer.com and dblp/bibbase (Lin et al.; Tudón), nber.org (Reimers et al.), arxiv.org (Murrian et al.), data.mendeley.com (dataset), the Cao &amp; Wang PDF (china-ces.org), newsletter.gamediscover.co and gamalytic.com (review ratio). The Jeong, Cho &amp; Chung abstract was seen through an index page; confirm its year and volume on the journal site.</p>
+<p class="small"><b>Sources checked:</b> publisher and index records at pubsonline.informs.org (Haviv et al.; Ghose &amp; Han; Li, Huang &amp; Sinha; Cao, Hui &amp; Xu; Ishihara &amp; Ching; Dana &amp; Williams), econpapers.repec.org and ideas.repec.org (Nair; Berry; Hendel &amp; Nevo; Chevalier &amp; Goolsbee; Liu; Liebowitz &amp; Zentner; Dana &amp; Williams), aisel.aisnet.org (Garg &amp; Telang), jecr.org (Choi &amp; Chen), link.springer.com and dblp/bibbase (Lin et al.; Tudón), nber.org (Reimers et al.), arxiv.org (Murrian et al.), data.mendeley.com (dataset), the Cao &amp; Wang PDF (china-ces.org), newsletter.gamediscover.co and gamalytic.com (review ratio). The Jeong, Cho &amp; Chung timing comes from the publisher abstract linked above.</p>
 </body></html>

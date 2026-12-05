@@ -9,24 +9,24 @@ Scripts that build `slides/steam_discounts_presentation.pptx`, the 10-slide talk
 | `build_deck.py` | Builds the `.pptx`; each slide's speaker notes list the results file behind every number |
 | `charts/` | The charts as built (PDF, SVG, 600 dpi PNG) |
 
-## Inputs
+## Review copy
 
-All result folders the deck reads are on `main` (#23, #24 and #25 merged on 5 Dec), so build with `--results results`. The 5 Dec rebuild used `main` at `58f5005`; its charts and numbers are identical to the earlier build from #23 at `8f5c053`, #24 at `759367f` and #25 at `f1ff4e2`.
+The talk has ten slides and allows five minutes for questions. The notes propose two slides per speaker. Confirm the rotation as a team before presenting. Slides 11–14 are for references and questions.
 
-## Build
+The December 5 review used the saved estimates in `submission/results/`. See [the evidence notes](../EVIDENCE.md) and the D2 entry in [the decision log](../../submission/docs/DECISIONS.md). No model was refitted to change a slide.
 
-From `submission/` (python-pptx is in the `deck` dependency group; `uv run --group deck` installs it, and a plain `uv sync` removes it again):
+## Rebuild without overwriting a teammate’s edits
+
+From `submission/`, run the following in Bash or Git Bash. Choose a fresh folder for each comparison. The chart script uses the bundled Liberation Sans files. PowerPoint also needs Georgia and Liberation Sans available on the export machine.
 
 ```bash
-MCK_SANS="Liberation Sans" uv run --group deck python -I ../slides/build/deck_charts.py --results results --out ../slides/build/charts
-uv run --group deck python -I ../slides/build/build_deck.py --results results --charts ../slides/build/charts \
-    --out ../slides/steam_discounts_presentation.pptx
+uv sync --locked --group deck
+MCK_SANS="Liberation Sans" uv run --locked --group deck python -I -X utf8 ../slides/build/deck_charts.py --results results --out work/review/charts
+uv run --locked --group deck python -I -X utf8 ../slides/build/build_deck.py --results results --charts work/review/charts --out work/review/talk.pptx
 ```
 
-`build_deck.py` refuses to overwrite an existing deck. This is the first build: once anyone edits the deck by hand, change it in place (SLIDE_DESIGN.md, section 12) instead of rebuilding.
+For an exact comparison using the checked-in chart images, pass `--charts ../slides/build/charts` to the deck builder. Rendering can vary by platform. The builder refuses to overwrite a deck.
 
-## Known gaps
+Compare the slide text, notes and charts with the current team copy. Preserve any manual changes. Export the reviewed PowerPoint to PDF using PowerPoint’s Save As PDF command. Check that the eleven linked labels on slide 11 open the same sources in both formats. The Cao and Wang link leads to the author’s abstract.
 
-- The PDF next to the deck was exported with LibreOffice on Linux, where Georgia is not installed; Gelasio (same letter widths) stood in for it, and λ fell back to DejaVu Serif. Export again from PowerPoint on a machine with Georgia and Liberation Sans before sharing (SLIDE_DESIGN.md, section 12).
-- Presenters are "TBD" in the speaker notes.
-- The references slide has no links yet (SLIDE_DESIGN.md, section 6 asks for one per source).
+When updating the team copy, keep the source, changed charts, PowerPoint and exported PDF together. Follow the [design and review instructions](../SLIDE_DESIGN.md).

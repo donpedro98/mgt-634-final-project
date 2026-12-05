@@ -133,10 +133,18 @@ def text(slide, x, y, w, h, paras, **kw):
     return tb
 
 
-def notes(slide, presenter, points, sources):
+def notes(slide, page, points, sources):
+    # Proposed rotation only. Keep the five-minute discussion open to everyone.
+    speakers = ("Don-Pedro Ume", "Megan Ballew", "Conor Flanigan",
+                "Jacob Weisman", "Danny Nguyen")
+    if page <= 10:
+        lead = f"Proposed presenter (please confirm): {speakers[(page - 1) // 2]}"
+    else:
+        lead = "For questions only. Any team member can use this slide."
     tf = slide.notes_slide.notes_text_frame
-    lines = [f"Presenter: {presenter}", ""] + points + ["", "Numbers on this slide and their files "
-             "(under submission/results/):"] + [f"- {s}" for s in sources]
+    lines = [lead, ""] + points
+    if sources:
+        lines += ["", "Sources (result paths start in submission/results/)"] + [f"- {s}" for s in sources]
     tf.text = "\n".join(lines)
 
 
@@ -311,25 +319,22 @@ def build(res, charts, out):
     files = lambda *keys: sorted({Rs.used[k] for k in keys})  # noqa: E731
 
     # derived numbers (each from file values; formulas in the notes)
-    rank_lift = n["u_pub_0.39"]  # placeholder to keep names tidy
     import math
     f_rank = "rank_units_u2/units_event_study_summary.csv"
     neg = Rs.row(f_rank, spec="pooled_rank101_floor", outcome="neg_log_rank", design="publisher")
     beta_rank = float(neg["avg_wk0_1"])
     rev_lo, rev_hi = n["u_rev_0.39"], n["u_rev_0.95"]
-    gap_double = 100 * n["fat_gap"] * math.log(2)
     depth10 = 1000 * n["fat_depth"]           # pp per 10 points of depth
-    del rank_lift
 
     # ===================== 1. Cover =========================================
     s = prs.slides.add_slide(BLANK)
     box(s, 0, 0, 5.9, 7.5, fill=NAVY)
     text(s, L, 0.55, 5.0, 0.3, ["MGT 634 Empirical Strategy with AI · Yale SOM"], size=12,
          bold=True, color=PANELTXT)
-    text(s, L, 2.05, 5.0, 2.1, ["Do Steam discounts pay off?"], size=40, font=SERIF,
+    text(s, L, 2.30, 5.0, 1.65, ["Do Steam discounts", "pay off?"], size=35, font=SERIF,
          bold=True, color=WHITE, spacing=0.95)
-    text(s, L, 4.35, 5.0, 1.1, ["Should a publisher discount, how deep and how often? "
-                               "Should Valve change its rules?"], size=18, color=PANELTXT)
+    text(s, L, 4.15, 5.0, 1.1, ["How much should publishers cut prices, and how often? "
+                               "Should Valve change the waiting period between sales?"], size=18, color=PANELTXT)
     rule(s, L, 5.55, 5.4, 5.55, PANELTXT, 0.5)
     text(s, L, 5.7, 5.0, 1.2, ["Megan Ballew · Conor Flanigan · Danny Nguyen", "Don-Pedro Ume · Jacob Weisman",
                               "Team Rocket · December 2026"],
@@ -338,16 +343,14 @@ def build(res, charts, out):
     rule(s, 6.6, 0.95, R, 0.95, BLACK, 0.75)
     cover_rows = [
         (pp(n["m1_pub"], 0) + " pp",
-         f"Chance of a top-100 revenue week in the first two weeks of a publisher's "
-         f"discount, against similar games not on discount ({count(n['m1_pub_events'])} discounts)"),
+         f"Increase in the chance of a top-100 week, in percentage points, relative to comparison "
+         f"games. We tracked {count(n['m1_pub_events'])} publisher discounts."),
         (num(n["eps"], 2),
-         "Price elasticity of demand: a 1% lower price brings about "
-         f"{abs(n['eps']):.1f}% more buyers, "
-         "measured by reviews"),
+         f"Estimated price elasticity. A 1% lower price corresponds to about "
+         f"{abs(n['eps']):.1f}% more monthly reviews, our proxy for sales."),
         (f"{n['dyn_depth']:.0f}%",
-         f"Revenue-maximizing depth ({n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}% across fatigue estimates; "
-         f"{n['dp_2sls_depth']:.0f}% in a second model), against the {n['dyn_obs_depth']:.0f}% "
-         f"publishers typically give"),
+         f"The main model favors a {n['dyn_depth']:.0f}% discount. A weaker effect on the next sale "
+         f"raises that figure to {n['dyn_rng_hi']:.0f}%. The typical discount is {n['dyn_obs_depth']:.0f}%."),
     ]
     y = 1.25
     for i, (big, desc) in enumerate(cover_rows):
@@ -357,85 +360,83 @@ def build(res, charts, out):
         y += 1.4
         if i < 2:
             rule(s, 6.6, y, R, y, RULEGREY, 0.5)
+    mapped = n["_coverage"]["appids_in_id_map"]
+    priced = mapped - n["_coverage"]["empty_histories"]
     text(s, 6.6, 5.7, R - 6.6, 1.0,
-         [f"Daily Steam prices for {count(n['_coverage']['appids_in_id_map'])} games, 2019 to 2026, from IsThereAnyDeal "
-          "(isthereanydeal.com, used with permission), matched to Steam's weekly top-100 "
-          "revenue chart and monthly review counts."], size=12.5, color=GREY)
-    notes(s, "TBD", [
-        "Open with the decision: publishers discount constantly and deeply on Steam. Should they, "
-        "how deep and how often, and should Valve change its rules?",
-        "Three numbers: discounts sell; buyers are price-sensitive; but the best depth is well "
-        "below what publishers give today.",
-    ], [f"{k}: {Rs.used[k]}" for k in ("m1_pub", "m1_pub_events", "eps", "dyn_depth", "dyn_rng_hi",
-                                          "dp_2sls_depth", "dyn_obs_depth")]
-       + ["3,673 games: itad/history_coverage.json (appids_in_id_map)"])
+         [f"We mapped {count(mapped)} Steam games. IsThereAnyDeal (isthereanydeal.com, used with "
+          f"permission) supplied price histories for {count(priced)}. We matched prices to weekly "
+          "chart ranks and monthly reviews over 2019–2026."], size=12.5, color=GREY)
+    notes(s, 1, [
+        "A sale can move a game up the chart while reducing its revenue over the next four months. "
+        "What discount would a publisher want to test, and what can Valve learn from its rule change?",
+        "The chart measures relative performance. Reviews proxy for sales. The proposed depth comes "
+        "from a model whose answer changes with assumptions about repeat sales. Samples vary by model.",
+    ], [f"{k}: {Rs.used[k]}" for k in ("m1_pub", "m1_pub_events", "eps", "dyn_depth", "dyn_rng_lo",
+                                          "dyn_rng_hi", "dyn_obs_depth")]
+       + ["Coverage: itad/history_coverage.json, appids_in_id_map minus empty_histories"])
 
     # ===================== 2. Measurement and literature ===================
     s = content()
     frame(s, 2, "How sales are measured",
-          f"Steam publishes no sales, so we read them off its weekly revenue chart: "
-          f"a 1% better rank means about {n['b']:.2f}% more revenue",
+          f"A 1% improvement in Steam chart rank corresponds to about {n['b']:.2f}% "
+          "more revenue in our proxy measure",
           [ITAD[:-len("team analysis.")] + "Mendeley Steam Games Dataset (CC BY 4.0); team analysis.",
            ])
     lw = 5.9
-    panel_header(s, L, TOP, lw, "Revenue against chart rank,",
-                 f"log points (2019–20, {n['b_games']:.0f} games)")
+    panel_header(s, L, TOP, lw, "Revenue proxy by rank,", f"log points ({n['b_games']:.0f} games, 2019–20)")
     picture(s, charts / "s2_rank_revenue.png", L, TOP + 0.48,
-            f"Binned scatter of monthly log revenue against average chart rank for "
-            f"{n['b_games']:.0f} games: slope {MINUS}{n['b_main']:.2f}.")
+            f"Average adjusted log revenue proxy by chart rank for {n['b_games']:.0f} games. "
+            f"The fitted line has slope {MINUS}{n['b_main']:.2f}.")
     rx = L + lw + 0.5
     rw = R - rx
-    panel_header(s, rx, TOP, rw, "Where this study fits,", "papers we build on")
+    panel_header(s, rx, TOP, rw, "How prior studies guide our estimates")
     lit = [
-        ("Chevalier and Goolsbee (2003)", "Amazon sales ranks as quantities"),
-        ("Garg and Telang (2013)", f"App ranks to downloads from public data; slope about {n['b_gt']:.2f}"),
-        ("Liebowitz and Zentner (2024)", "Rank-sales line is curved; use ranges"),
-        ("Ghose and Han (2014)", "Paid apps: revenue peaks near 50% off"),
-        ("Li, Huang and Sinha (2020)", "Optimal promotion schedule for paid apps"),
-        ("Cao and Wang (2024), WP", "Steam Summer Sale; elasticity about −2.2"),
+        ("Chevalier and Goolsbee (2003)", "Infer book sales from Amazon ranks"),
+        ("Garg and Telang (2013)", f"Test a steeper slope from apps (b ≈ {n['b_gt']:.2f})"),
+        ("Liebowitz and Zentner (2024)", "Curvature motivates testing several slopes"),
+        ("Ghose and Han (2014)", "Paid app revenue peaks near 50% off"),
+        ("Li, Huang and Sinha (2020)", "Model when to promote paid apps"),
+        ("Cao and Wang (2024), WP", "Steam Summer Sale elasticity near −2.2"),
     ]
     ty = table(s, rx, TOP + 0.40, [2.55, rw - 2.55], ["Paper", "What we take from it"],
                [[a, b] for a, b in lit], size=12, head_h=0.34,
                aligns=["l", "l"], bottom=5.55)
     takeaway(s, rx, ty + 0.16, rw,
-             "Publishers cut prices when sales sag, so a plain regression of sales on price "
-             "misleads: we compare each discount with games not on discount that week.",
+             "We approximate revenue with monthly reviews times average posted price, "
+             "then use chart ranks to estimate how sales change.",
              h=BOT - ty - 0.3)
-    notes(s, "TBD", [
-        "Valve does not publish sales. Following Chevalier and Goolsbee (2003) and Garg and Telang "
-        "(2013), we convert Steam's weekly top-100 revenue chart into estimated units.",
-        f"Slope b calibrated with public data only: within a game, monthly reviews x price paid "
-        f"tracks revenue; regress on the game's rank that month with game and month effects. "
-        f"Headline b = {n['b']:.2f} (bootstrap SE {n['b_se']:.3f}); the chart's fitted line is the main "
-        f"specification ({n['b_main']:.2f}, SE {n['b_main_se']:.3f}); app-store benchmark "
-        f"{n['b_gt']:.2f}. We report results at b = 0.39 and 0.95.",
-        f"In-sample: a game at rank {n['b_p10']:.0f} earns about {n['b_ratio']:.1f} times a game at "
-        f"rank {n['b_p90']:.0f}.",
-        "Literature lines come from reports/LITERATURE.md (citations checked against publisher "
-        "pages on 2 Dec). Cao and Wang (2024) is a working paper.",
-        "The chart's points are bin means of about 40 game-months each (binned.csv, column n).",
+    notes(s, 2, [
+        "We lack transaction data. Following the rank literature, we use Steam's weekly revenue "
+        "chart to infer sales. Revenue can include add-ons, and purchases may cluster on cheaper days.",
+        f"We fit game and month effects across {count(n['b_gm'])} fully charted game-months. "
+        f"The calibration gives exponent b = {n['b']:.2f} (game bootstrap SE {n['b_se']:.3f}). "
+        f"The line through the adjusted bins shows the separate linear slope {MINUS}{n['b_main']:.2f} "
+        f"(SE {n['b_main_se']:.3f}). The bins average about 40 game-months each.",
+        f"Within this sample, the fitted revenue proxy at rank {n['b_p10']:.0f} is about "
+        f"{n['b_ratio']:.1f} times its value at rank {n['b_p90']:.0f}. We also test the steeper "
+        f"app-store benchmark b = {n['b_gt']:.2f}. A better rank means a smaller rank number.",
+        "Cao and Wang is a working paper. See the references for the outside studies.",
     ], files("b", "b_se", "b_main", "b_main_se", "b_games", "b_gt", "b_ratio")
        + ["Chart: rank_units/binned.csv", "Papers: reports/LITERATURE.md (#1, 11-15)"])
 
     # ===================== 3. Do discounts sell? =============================
     s = content()
     frame(s, 3, "Do discounts sell?",
-          f"Discounts sell: a publisher's discount adds {pp(n['m1_pub'], 0)[1:]} points to the "
-          f"chance of a top-100 week and {n['u_pub_0.39']:.0f}% to {n['u_pub_0.95']:.0f}% "
-          f"to estimated units",
-          [f"Note: weeks 0–1 vs week {MINUS}1, game × stack and week × stack fixed effects, SEs "
-           f"clustered by game; off-chart weeks coded as rank 101, so the units lift is a lower "
-           f"bound. Units rows drop stack-units with a free week (mostly free-to-play controls); on that sample the top-100 lift is "
-           f"{pp(n['u_top100_reduced'])} pp. " + ITAD])
+          f"During publisher sales, the chance of a top-100 week rises by "
+          f"{100 * n['m1_pub']:.0f} percentage points and estimated unit sales rise by "
+          f"{n['u_pub_0.39']:.0f}% to {n['u_pub_0.95']:.0f}%",
+          [f"We compare weeks 0–1 with week {MINUS}1 unless indicated. We cluster standard errors by game. "
+           f"Unit estimates assign rank 101 off chart and exclude windows with a zero weekly price. "
+           f"That sample gives a top-100 change of {pp(n['u_top100_reduced'])} pp. " + ITAD])
     cw = 7.3
     panel_header(s, L, TOP, cw, "Estimated units and price around a publisher discount,",
                  f"% vs week {MINUS}1")
     picture(s, charts / "s3_units_event_study.png", L, TOP + 0.48,
-            f"Event study: estimated units up {n['u_pub_0.39']:.0f}% (b 0.39) to "
-            f"{n['u_pub_0.95']:.0f}% (b 0.95) in weeks 0–1; price paid {num(n['u_price'], 0)}%.")
+            f"Estimated units rise {n['u_pub_0.39']:.0f}% (b 0.39) to "
+            f"{n['u_pub_0.95']:.0f}% (b 0.95) in weeks 0–1. Posted prices change by {num(n['u_price'], 0)}%.")
     rx = L + cw + 0.5
     rw = R - rx
-    panel_header(s, rx, TOP, rw, "Weeks 0–1 of a discount,", "vs controls")
+    panel_header(s, rx, TOP, rw, "Changes relative to comparison games")
     rows = [
         ["Top-100 chance, publisher", f"{pp(n['m1_pub'])} pp ({pp(n['m1_pub_se'], 1, False)})"],
         ["Top-100, Steam-wide sale", f"{pp(n['m1_plat'])} pp ({pp(n['m1_plat_se'], 1, False)})"],
@@ -443,62 +444,68 @@ def build(res, charts, out):
         ["Top-100, weeks 2–6", f"{pp(n['m1_pub_late'])} pp ({pp(n['m1_pub_late_se'], 1, False)})"],
         ["Units, b = 0.39", f"{num(n['u_pub_0.39'], 1, True)}%"],
         ["Units, b = 0.95", f"{num(n['u_pub_0.95'], 1, True)}%"],
-        ["Price paid", f"{num(n['u_price'], 1, True)}%"],
+        ["Average posted price", f"{num(n['u_price'], 1, True)}%"],
     ]
-    ty = table(s, rx, TOP + 0.40, [rw - 1.65, 1.65], ["Outcome", "Effect (SE)"], rows,
+    ty = table(s, rx, TOP + 0.40, [rw - 1.65, 1.65], ["Outcome", "Change (SE)"], rows,
                head_h=0.30, highlight=0, bottom=5.55)
     takeaway(s, rx, ty + 0.14, rw,
-             f"Most of the units gain is the {num(-n['u_price'], 0)}% lower price: "
-             f"chart-implied revenue rises {rev_lo:.0f}% to {rev_hi:.0f}%.", h=BOT - ty - 0.28)
-    notes(s, "TBD", [
+             f"Prices fall {num(-n['u_price'], 0)}%, so the chart implies a smaller revenue gain "
+             f"of {rev_lo:.0f}% to {rev_hi:.0f}%.", h=BOT - ty - 0.28)
+    notes(s, 3, [
         f"Stacked event study: each of {count(n['m1_pub_events'])} publisher discounts is compared "
         f"with games not discounted in the 11 weeks around it ({count(n['m1_pub_obs'])} game-weeks, "
         f"{count(n['m1_pub_games'])} games). Baseline chance of a top-100 week in week {MINUS}1: "
         f"{pp(n['m1_pub_wkm1'], 1, False)}%.",
-        f"Is it timing? Discounts whose date Valve's cool-down rule set still lift "
+        f"Even when Valve's rule constrains timing, the estimated change is "
         f"{pp(n['rule'], 1, False)} pp ({count(n['rule_n'])} events, pre-trend p "
-        f"{n['rule_pre_p']:.2f}) vs {pp(n['free'], 1, False)} pp for freely timed ones "
-        f"({count(n['free_n'])}). Reference weeks {MINUS}4 to {MINUS}2 instead of {MINUS}1: "
-        f"{pp(n['m1_refwin'], 1, False)} pp.",
-        "No slump after: weeks 2–6 stay positive.",
-        f"Units (Step U2, PR #23, reviewed and reproduced by Don-Pedro and Danny): ln units = b x (-ln rank) - ln price; "
-        f"{count(n['u_pub_events'])} events after dropping free-price weeks. Revenue implied by the "
-        f"rank change: {rev_lo:.1f}% (b 0.39) to {rev_hi:.1f}% (b 0.95), the lr_ rows "
-        f"(= exp(b x {beta_rank:.3f}) - 1 from the neg_log_rank row). Most of the units gain "
-        f"is the lower price: units = revenue / price.",
+        f"{n['rule_pre_p']:.2f}) vs {pp(n['free'], 1, False)} pp for freely timed sales "
+        f"({count(n['free_n'])}). Using weeks {MINUS}4 to {MINUS}2 as the baseline gives "
+        f"{pp(n['m1_refwin'], 1, False)} pp. Publishers choose whether to discount, and pre-sale trends "
+        "differ in the pooled sample. The chart measures relative position.",
+        "The regression includes game and calendar-week effects within each event stack. "
+        "The publisher estimate stays positive in weeks 2–6.",
+        f"We divide inferred revenue by the week's average posted price. The units sample retains "
+        f"{count(n['u_pub_events'])} publisher events. The assumed rank slope b implies a revenue rise "
+        f"of {rev_lo:.1f}% (b 0.39) to {rev_hi:.1f}% (b 0.95). Compute 100 × (exp(b × {beta_rank:.3f}) − 1) "
+        "using the unrounded neg_log_rank coefficient. The chart bars show 95% intervals within each scenario.",
+        f"We assign rank 101 to {100 * Rs.json('rank_units_u2/summary.json')['samples']['publisher']['share_rows_at_rank101_floor']:.1f}% "
+        "of retained publisher rows. Actual off-chart ranks are unknown for both groups, "
+        "so the direction of any bias depends on how those ranks move.",
     ], files("m1_pub", "m1_plat", "rule", "free", "m1_refwin", "u_pub_0.39", "u_price")
-       + ["Chart: rank_units_u2/coefs_units.csv (pooled_rank101_floor, publisher)"])
+       + ["Chart: rank_units_u2/coefs_units.csv (pooled_rank101_floor, publisher)",
+          "Off-chart share: rank_units_u2/summary.json, samples.publisher"])
 
     # ===================== 4. Payoff ========================================
     s = content()
     PX = 9.55
     tw = PX - L - 0.4
     pg = frame(s, 4, "Do discounts pay off?",
-          f"A discount's four-month payoff brackets zero: {num(n['np_age6_m1_R_lower'], 1)} "
-          f"to {num(n['np_age6_m1_R_upper'], 1, True)} months of revenue",
-          ["Note: net payoff = Σ over months 0–3 of (e^β − 1), months of normal revenue; 95% CI "
-           "from a 500-draw game-clustered bootstrap. The 6-month rule was chosen after seeing "
-           "results. " + ITAD], title_w=tw, panel=True)
+          "The full Poisson sample shows losses. Without recent launches, the payoff depends on price",
+          ["We added the six-month cutoff after seeing the results. Bars show separate 95% intervals "
+           "for each price scenario. " + ITAD], title_w=tw, panel=True)
     panel_header(s, L, TOP, tw, "Net payoff over months 0–3,", "months of normal revenue")
     picture(s, charts / "s4_payoff.png", L, TOP + 0.48,
-            "Net payoff by estimator: log OLS +1.45 / -0.70; Poisson all games -2.08 / -2.62; "
-            "Poisson games 6+ months +0.97 / -0.84 (upper / lower bound, vs month -1).")
-    navy_panel(s, PX, "So what", [
+            f"Relative to month −1, both full-sample Poisson estimates are negative. "
+            f"With the six-month cutoff, the two price scenarios give "
+            f"{num(n['np_age6_m1_R_lower'], 2)} and {num(n['np_age6_m1_R_upper'], 2, True)} months of revenue.")
+    navy_panel(s, PX, "Poisson, games 6+ months old,\nrelative to month −1", [
         (num(n["np_age6_m1_R_upper"], 2, True),
-         "months of revenue if extra buyers paid the month's average price"),
+         "months of revenue using the monthly average posted price"),
         (num(n["np_age6_m1_R_lower"], 2),
-         "months of revenue if every extra buyer paid the deepest price"),
-    ], "A discount pays only if enough of its buyers would not have bought at full price.")
+         "months of revenue using the month's largest discount"),
+    ], "We observe posted prices. We lack the transaction prices and costs needed to assess profit.")
     to_front(s, pg)
-    notes(s, "TBD", [
-        "Steam reports no revenue, so we bound it: reviews x the month's average price (upper) "
-        "and x the deepest price (lower).",
+    notes(s, 4, [
+        "For each month we multiply review counts by either the average daily posted price or the "
+        "list price adjusted for the month's largest discount. We sum proportional revenue changes "
+        "over months 0–3. Each scenario has its own confidence interval. Games with unknown release "
+        "dates stay in the restricted sample.",
         f"Headline (Poisson on games at least 6 months old, keeps zero-review months, "
         f"{count(n['np_age6_events'])} discounts, {count(n['np_age6_games'])} games): "
         f"{num(n['np_age6_m1_R_upper'], 2, True)} [{num(n['np_age6_m1_R_upper_lo'], 2)}, "
         f"{num(n['np_age6_m1_R_upper_hi'], 2)}] upper, {num(n['np_age6_m1_R_lower'], 2)} "
         f"[{num(n['np_age6_m1_R_lower_lo'], 2)}, {num(n['np_age6_m1_R_lower_hi'], 2)}] lower.",
-        f"Pre-registered Poisson on all games is negative on both bounds "
+        f"The pre-registered all-games Poisson fit gives losses under both assumptions "
         f"({num(n['np_all_m1_R_upper'], 2)}, {num(n['np_all_m1_R_lower'], 2)}): a few new hits whose "
         f"reviews fall after launch dominate it. The 6-month rule (DECISIONS.md Q3) came after "
         f"seeing that, so we show both.",
@@ -510,33 +517,32 @@ def build(res, charts, out):
     # ===================== 5. Elasticity ===================================
     s = content()
     frame(s, 5, "How price-sensitive are buyers?",
-          f"Buyers are price-sensitive: every elasticity but one launch-driven estimate lies "
-          f"between {num(n['ue_fl_0.39'], 1)} and {num(n['eps'], 2)}",
-          [f"Note: 2SLS and Poisson IV instrument price with the discount's start; SEs clustered "
-           f"by game. Units elasticities are weekly. "
-           + ITAD])
+          f"Monthly reviews suggest a price elasticity of {num(n['eps'], 2)}. "
+          f"Weekly unit estimates range from {num(n['ue_ch_0.95'], 2)} to {num(n['ue_fl_0.39'], 2)}",
+          ["The review models use discount timing as an instrument for price. "
+           "We cluster standard errors by game. The unit models vary the assumed rank slope b. " + ITAD])
     cw = 7.5
-    panel_header(s, L, TOP, cw, "Price elasticity of demand,", "estimate and 95% CI")
+    panel_header(s, L, TOP, cw, "Price elasticity estimates by measure and sample")
     picture(s, charts / "s5_elasticity.png", L, TOP + 0.48,
             f"Elasticity estimates: reviews 2SLS {num(n['eps'], 2)}; Poisson IV "
             f"{num(n['piv_age6'], 2)}; estimated units {num(n['ue_fl_0.39'], 2)} to "
             f"{num(n['ue_ch_0.95'], 2)}.")
     rx = L + cw + 0.45
     rw = R - rx
-    panel_header(s, rx, TOP, rw, "Reading the range")
+    panel_header(s, rx, TOP, rw, "Why the estimates differ")
     ly = label_rows(s, rx, TOP + 0.48, rw, [
-        ("Reviews", f"Monthly reviews track buyers; headline {num(n['eps'], 2)} "
-                    f"({n['eps_se']:.2f}), {count(n['eps_events'])} discounts"),
-        ("Units", "Weekly units from chart ranks; rank-101 coding pulls them toward zero"),
-        ("Poisson", "Keeps zero-review months; on all games, new launches dominate it"),
-    ], label_w=1.15, row_h=0.92, size=12.5)
+        ("Reviews", f"The two-instrument estimate is {num(n['eps'], 2)} "
+                    f"(SE {n['eps_se']:.2f}) across {count(n['eps_events'])} discounts."),
+        ("Units", "Dividing estimated revenue by price builds a −1 term into the elasticity."),
+        ("Poisson", "This model keeps months with zero reviews. Recent launches strongly affect the estimate."),
+    ], label_w=1.15, row_h=0.96, size=12.5)
     takeaway(s, rx, ly + 0.2, rw,
-             "Beyond −1, a lower price raises revenue while the discount runs: the case "
-             "for discounting at all.", h=BOT - ly - 0.35)
-    notes(s, "TBD", [
-        "OLS of quantity on price is biased because publishers cut prices when demand is weak. "
-        "The discount's start shifts price; the jump in demand over the drop in price is the "
-        "elasticity.",
+             "Below −1, a small price cut raises revenue during the sale if the estimate "
+             "captures the response to price alone.", h=BOT - ly - 0.35)
+    notes(s, 5, [
+        "An elasticity measures the percentage change in demand for a 1% price increase. "
+        "Publishers may cut prices as demand weakens. We use discount timing to isolate price variation, "
+        "but visibility or promotion could also affect reviews.",
         f"Headline 2SLS (two instruments): {num(n['eps'], 2)} (SE {n['eps_se']:.2f}); dollar alpha "
         f"{n['alpha']:.3f} ({n['alpha_se']:.4f}). Hansen J p = {n['eps_J']:.3f} (log spec): the two "
         f"instruments disagree, so the one-instrument estimates are shown too.",
@@ -544,83 +550,83 @@ def build(res, charts, out):
         f"[{num(n['piv_age6_lo'], 2)}, {num(n['piv_age6_hi'], 2)}]; on all games "
         f"{num(n['piv_all'], 2)} [{num(n['piv_all_lo'], 2)}, {num(n['piv_all_hi'], 2)}]. "
         f"The month +1 instrument has no stable Poisson IV estimate (DECISIONS.md Q4, Q5.4).",
-        f"Units (PR #23): all charted games {num(n['ue_fl_0.39'], 2)} ({n['ue_fl_0.39_se']:.3f}) at "
-        f"b 0.39 to {num(n['ue_fl_0.95'], 2)} ({n['ue_fl_0.95_se']:.3f}) at b 0.95, F "
-        f"{count(n['ue_fl_F'])}; games charted all 11 weeks {num(n['ue_ch_0.39'], 2)} to "
-        f"{num(n['ue_ch_0.95'], 2)} ({count(n['ue_ch_events'])} events). Lower bounds in size.",
+        f"In the pooled weekly sample, the unit estimate runs from {num(n['ue_fl_0.39'], 2)} "
+        f"at b = 0.39 to {num(n['ue_fl_0.95'], 2)} at b = 0.95. For games on the chart all 11 weeks, "
+        f"it runs from {num(n['ue_ch_0.39'], 2)} to {num(n['ue_ch_0.95'], 2)} "
+        f"({count(n['ue_ch_events'])} events). Diamonds show these two calibration choices.",
+        "Holding rank fixed leaves inferred revenue unchanged, so the implied unit elasticity is "
+        "already −1. Coding off-chart ranks as 101 masks rank changes in either direction.",
     ], files("eps", "alpha", "tsls_d0_all", "tsls_d0_age6", "piv_age6", "piv_all",
              "ue_fl_0.39", "ue_ch_0.39"))
 
     # ===================== 6. Optimal discount =============================
     s = content()
-    pg = frame(s, 6, "What discount is optimal?",
-          f"Discount shallower than the typical {n['dyn_obs_depth']:.0f}%: about "
-          f"{n['dyn_depth']:.0f}% off, {n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}% across fatigue estimates",
-          ["Note: A chooses length and gap within Steam's rules (1–14 days, 30+ days apart) and "
-           "includes discount fatigue; B fixes 7-day discounts 31 days apart, without fatigue. "
-           "Heights differ by design; compare the peaks. " + ITAD], title_w=tw, panel=True)
-    panel_header(s, L, TOP, tw, "Revenue against discount depth,", "% above never discounting")
+    zero_depth = Rs.row("dynamic_discount/fatigue_depth_scale.csv", tier="pooled", label="zero")
+    pg = frame(s, 6, "Choosing a discount",
+          f"Model A favors {n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}% off across fatigue "
+          f"estimates, below the typical {n['dyn_obs_depth']:.0f}% discount",
+          ["Model A chooses depth, duration and spacing. Its curve holds timing at the optimum. "
+           "Model B varies only depth and omits fatigue. " + ITAD], title_w=tw, panel=True)
+    panel_header(s, L, TOP, tw, "Annual revenue by discount depth,", "% above never discounting")
     picture(s, charts / "s6_depth.png", L, TOP + 0.48,
-            f"Revenue by depth: model A peaks at {n['dyn_depth']:.0f}%, model B at "
-            f"{n['dp_2sls_depth']:.0f}% (elasticity -3.65) and {n['dp_piv_depth']:.0f}% (-2.25); "
-            f"typical depth {n['dyn_obs_depth']:.0f}%.")
-    navy_panel(s, PX, "So what", [
+            f"Model A peaks at {n['dyn_depth']:.0f}% off with elasticity {num(n['dyn_list_eps'], 2)} at list. "
+            f"Model B peaks at {n['dp_2sls_depth']:.0f}% with elasticity {num(n['eps'], 2)} "
+            f"and {n['dp_piv_depth']:.0f}% with elasticity {num(n['piv_age6'], 2)}.")
+    navy_panel(s, PX, "What changes the answer?", [
         (f"{n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}%",
-         f"best depth in model A across fatigue estimates ({n['dyn_depth']:.0f}% as shipped); "
-         f"model B: {n['dp_2sls_depth']:.0f}% ({n['dp_piv_depth']:.0f}% at {num(n['piv_age6'], 2)})"),
-        (f"{n['dyn_obs_depth']:.0f}%",
-         "typical custom discount since March 2022, and the static logit's answer"),
-        (f"+{n['dyn_gain']:.0f}% (A)",
-         f"best policy over current practice in model A; in model B, at the same elasticity, "
-         f"+{n['dp_2sls_loss67']:.1f} points a year"),
-    ], f"A's depth rests on fatigue: without it, A's best depth is "
-       f"{n['dyn_nofat']:.0f}%.", num_pitch=1.3, desc_h=0.7)
+         "off in model A as we weaken the estimated penalty from the previous sale’s depth"),
+        (f"{n['dp_2sls_depth']:.0f}% or {n['dp_piv_depth']:.0f}%",
+         "off in model B, depending on how strongly buyers respond to price"),
+        (f"+{n['dyn_gain']:.0f}%",
+         "annual revenue in model A versus typical practice when publishers change depth, duration and spacing"),
+    ], f"Without any fatigue, model A favors {n['dyn_nofat']:.0f}% off. "
+       "Test how the next sale performs.", num_pitch=1.3, desc_h=0.72)
     to_front(s, pg)
-    notes(s, "TBD", [
-        f"Static logit: revenue peaks where the elasticity is -1, p* = 1/alpha = "
-        f"${n['dyn_pstar']:.2f}, or {n['dyn_static']:.0f}% off a ${n['dyn_list']:.2f} game. "
-        f"That is about what publishers do today.",
-        f"Model A (Jacob, analysis 3, PR #24): adds discount fatigue, the lift's decay within a discount and the "
-        f"pre-discount dip, and chooses depth, length and gap. Best: {n['dyn_depth']:.0f}% for "
-        f"{n['dyn_L']:.0f} days, then {n['dyn_G']:.0f} days off; bootstrap depth "
-        f"{n['dyn_d_lo']:.0f}–{n['dyn_d_hi']:.0f}%, gap {n['dyn_G_lo']:.0f}–{n['dyn_G_hi']:.0f} days. "
-        f"Scaling the depth-fatigue term down to the clean review spec's size (D3.4) moves the "
-        f"best depth to {n['dyn_rng_hi']:.0f}% (gap {n['dyn_rng_G_hi']:.0f} days): hence the range. "
-        f"+{n['dyn_gain']:.1f}% vs observed practice ({n['dyn_obs_depth']:.0f}%, "
-        f"{n['dyn_obs_L']:.0f} days, {n['dyn_obs_G']:.0f}-day gap).",
-        f"Model B (Don-Pedro, robustness check, PR #25): depth only, 7-day discounts every {n['dp_gap']:.0f} days, no "
-        f"fatigue. Best {n['dp_2sls_depth']:.0f}% at elasticity {num(n['eps'], 2)} "
-        f"(+{n['dp_2sls_gain']:.1f}% a year vs never; +{n['dp_2sls_gain67']:.1f}% at 67%); "
-        f"{n['dp_piv_depth']:.0f}% at the Poisson IV elasticity.",
-        f"They disagree on why: A's answer moves to {n['dyn_nofat']:.0f}% without fatigue, B gets "
-        f"{n['dp_2sls_depth']:.0f}% without it. "
-        "Seasonal sales and "
-        "effects on the publisher's other games are outside both models (lambda near 0 only "
-        "rules out extra substitution within a genre). Revenue levels are model-specific; the "
-        "depth is what both agree on.",
-    ], files("dyn_depth", "dyn_rng_hi", "dyn_gain", "dyn_nofat", "dyn_static", "dp_2sls_depth", "dp_piv_depth")
-       + ["Chart: dynamic_discount/path_depth.csv; discount_opt/depth_paths.csv"])
+    notes(s, 6, [
+        f"Model A uses a dollar price coefficient. At the ${n['dyn_list']:.2f} list price, "
+        f"the implied elasticity is {num(n['dyn_list_eps'], 2)} and it changes with price. "
+        f"The static model favors {n['dyn_static']:.0f}% off. Model A also accounts for the "
+        "pre-sale dip, the way lift fades during a sale and the effect of past sales.",
+        f"A chooses {n['dyn_depth']:.0f}% off for {n['dyn_L']:.0f} days with {n['dyn_G']:.0f} days off. "
+        f"Its projected gain of {n['dyn_gain']:.1f}% compares that entire policy with the median "
+        f"schedule since March 2022 ({n['dyn_obs_depth']:.0f}% off, {n['dyn_obs_L']:.0f} days on, "
+        f"{n['dyn_obs_G']:.0f} off). These are revenue projections. Costs and profit margins are unknown.",
+        f"The selected cases scale the prior-depth penalty from the baseline to the smaller estimate "
+        f"from reviews. They give {n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}% off and "
+        f"{n['dyn_rng_G_lo']:.0f}–{n['dyn_rng_G_hi']:.0f} days off. Using all events to estimate fatigue "
+        f"gives {n['dyn_alt_depth']:.0f}% off and {n['dyn_alt_gap']:.0f} days off. "
+        f"Removing just the prior-depth penalty gives {float(zero_depth['depth']):.0f}% off. "
+        f"Removing all fatigue gives {n['dyn_nofat']:.0f}% off.",
+        f"B fixes seven sale days followed by {n['dp_gap']:.0f} days off. At elasticity "
+        f"{num(n['eps'], 2)}, moving from {n['dyn_obs_depth']:.0f}% to {n['dp_2sls_depth']:.0f}% off "
+        f"raises its annual gain over never discounting from {n['dp_2sls_gain67']:.1f}% to "
+        f"{n['dp_2sls_gain']:.1f}%, a difference of {n['dp_2sls_loss67']:.1f} percentage points. "
+        f"With the exploratory Poisson estimate of {num(n['piv_age6'], 2)}, B favors "
+        f"{n['dp_piv_depth']:.0f}% off. Compare peak locations carefully because the models "
+        "use different price responses, schedules and assumptions about fatigue.",
+    ], files("dyn_list_eps", "dyn_rng_hi", "dyn_alt_depth", "dyn_gain", "dyn_nofat",
+             "dp_2sls_depth", "dp_piv_depth", "eps", "piv_age6")
+       + ["dynamic_discount/moments.json", "dynamic_discount/path_depth.csv", "discount_opt/depth_paths.csv"])
 
     # ===================== 7. Fatigue =======================================
     s = content()
+    gap_30_60 = 100 * n["fat_gap"] * math.log(61 / 31)
     frame(s, 7, "Discount fatigue and spacing",
-          f"Discount fatigue: a last discount 10 points deeper cuts the next one's lift by "
-          f"{abs(depth10):.0f} points, a third of the average",
-          [f"Note: lift = top-100 chance in weeks 0–1 minus weeks {MINUS}4 to {MINUS}1; game and "
-           f"calendar-month fixed effects, current-depth bins, SEs clustered by game. Clean "
-           f"baseline: no discount in the 3 prior months (added after seeing results); \u2020 discounts 91–180 days before, "
-           f"since that sample has none in the last 90. " + ITAD])
+          f"A 10-point deeper discount predicts a {abs(depth10):.0f}-point smaller gain "
+          "in the chance of reaching the top 100 next time",
+          [f"Lift compares weeks 0–1 with weeks {MINUS}4 to {MINUS}1. Models control for game, month "
+           "and current depth. Standard errors cluster by game. The exploratory clean sample excludes sales "
+           "in the prior three months. † Counts sales 91–180 days earlier. " + ITAD])
     lw = 4.3
-    panel_header(s, L, TOP, lw, "What fatigue costs,", "top-100 chance")
+    panel_header(s, L, TOP, lw, "What predicts the next sale’s lift?")
     big = [
         (f"{num(depth10, 1)} pp",
-         f"on the next lift per 10 points of the last discount's depth (average lift "
-         f"{pp(n['fat_mean'], 1, False)} pp)"),
-        (f"+{gap_double:.1f} pp",
-         "on the next lift when the gap since the last discount doubles"),
-        (f"λ = {num(n['lam'], 2)}",
-         f"little evidence of extra substitution within a genre (95% CI "
-         f"{num(n['lam_lo'], 2)} to {num(n['lam_hi'], 2)})"),
+         f"in top-100 lift per 10 points of prior depth, about a third of the "
+         f"{pp(n['fat_mean'], 1, False)}-point average lift"),
+        (f"+{gap_30_60:.1f} pp",
+         "in predicted top-100 lift when the gap between sales rises from 30 to 60 days"),
+        (f"{count(n['fat_events'])} sales",
+         "in the full chart sample. Publishers may choose shorter gaps when demand is already weak."),
     ]
     y = TOP + 0.55
     for b_, d_ in big:
@@ -629,112 +635,114 @@ def build(res, charts, out):
         y += 1.48
     rx = L + lw + 0.5
     rw = R - rx
-    panel_header(s, rx, TOP, rw, "Regression of each discount's lift,", "coefficient (SE)")
+    panel_header(s, rx, TOP, rw, "Estimated change in lift,", "coefficient (SE)")
     c = lambda b_, se_, d=3, sc=1: f"{num(sc * b_, d, True)} ({sc * se_:.{d}f})"  # noqa: E731
     rows = [
-        ["Last discount's depth, per 10 pts", c(n["fat_depth"], n["fat_depth_se"], sc=10),
+        ["Prior depth, per 10 points", c(n["fat_depth"], n["fat_depth_se"], sc=10),
          c(n["fatp_depth"], n["fatp_depth_se"], sc=10), c(n["fatc_depth"], n["fatc_depth_se"], sc=10)],
-        ["ln days since last discount", c(n["fat_gap"], n["fat_gap_se"]),
+        ["ln(1 + days since last sale)", c(n["fat_gap"], n["fat_gap_se"]),
          c(n["fatp_gap"], n["fatp_gap_se"]), c(n["fatc_gap"], n["fatc_gap_se"])],
-        ["Discounts in previous 180 days", c(n["fat_n180"], n["fat_n180_se"]),
-         c(n["fatp_n180"], n["fatp_n180_se"]), c(n["fatc_n91"], n["fatc_n91_se"]) + "\u2020"],
-        ["Discounts", count(n["fat_events"]), count(n["fatp_events"]), count(n["fatc_events"])],
+        ["Sales in the previous 180 days", c(n["fat_n180"], n["fat_n180_se"]),
+         c(n["fatp_n180"], n["fatp_n180_se"]), c(n["fatc_n91"], n["fatc_n91_se"]) + "†"],
+        ["Number of sales", count(n["fat_events"]), count(n["fatp_events"]), count(n["fatc_events"])],
     ]
     ty = table(s, rx, TOP + 0.40, [2.95, 1.55, 1.55, rw - 6.05],
                ["", "Top-100 lift, all", "Top-100 lift, publisher", "Review lift, clean"],
                rows, head_h=0.5, highlight=0, bottom=5.55)
     takeaway(s, rx, ty + 0.25, rw,
-             "Depth and short gaps wear out the next discount; how many discounts a game "
-             "ran does not.", h=BOT - ty - 0.4)
-    notes(s, "TBD", [
-        f"Each discount's top-100 lift regressed on the previous discount's depth, log days since "
-        f"it, and the count in the previous 180 days ({count(n['fat_events'])} discounts).",
-        f"Per 10 points of the last discount's depth: {num(depth10, 2)} pp; average lift "
-        f"{pp(n['fat_mean'], 2, False)} pp. Doubling the gap adds {n['fat_gap']:.3f} x ln 2 = "
-        f"{gap_double:.2f} pp (computed from the coefficient).",
-        f"Nested logit (N3): b1 = {n['nl_b1']:.4f} ({n['nl_b1_se']:.4f}), b2 = {n['nl_b2']:.4f} "
-        f"({n['nl_b2_se']:.4f}); lambda = -b2/b1 = {num(n['lam'], 4)}: rivals' price cuts "
-        f"show little extra substitution within a genre beyond ordinary logit switching. It says "
-        f"nothing about a publisher's other games.",
-        "Dagger: the clean-baseline column counts discounts 91 to 180 days earlier.",
-    ], files("fat_depth", "fatp_depth", "fatc_depth", "lam"))
+             "Deeper prior sales and shorter gaps predict smaller lifts. The number of recent sales "
+             "shows no consistent penalty.", h=BOT - ty - 0.4)
+    notes(s, 7, [
+        "Top-100 lift is the change in the chance of a chart week. The table reports probability "
+        "units for the first two columns and log review lift for the third. Multiply probabilities "
+        "by 100 for percentage points.",
+        f"The full sample gives {num(depth10, 2)} points per 10 points of prior depth. "
+        f"Moving from 30 to 60 days changes predicted lift by 100 × {n['fat_gap']:.6f} × ln(61/31) "
+        f"or {gap_30_60:.2f} points. The regressor adds one day before taking logs.",
+        "The count coefficient is small and positive across all sales and near zero for publisher sales. "
+        "The clean review sample was added after seeing results. Its count covers days 91 through 180.",
+        "Demand may influence both timing and the next lift. Model A treats these associations as "
+        "policy inputs, which is why the alternative fatigue cases matter.",
+    ], files("fat_depth", "fatp_depth", "fatc_depth") + ["Gap transformation in submission/src/15_saturation.py"])
 
     # ===================== 8. Valve's 2022 change ===========================
     s = content()
-    frame(s, 8, "Valve's 2022 rule change",
-          f"Valve's 2022 cut from {n['cd_mode_2021']:.0f} to {n['cd_mode_2022']:.0f} days changed "
-          f"when constrained games discounted, not how often",
-          [f"Note: difference-in-differences, game and month fixed effects, ±12 months around "
-           f"28 Mar 2022, SEs clustered by game. Gap shares: custom discounts starting each month. "
+    frame(s, 8, "Valve’s 2022 rule change",
+          "After Valve cut the wait from 42 to 28 days, sales came closer together "
+          "with no clear change in relative frequency",
+          ["The table compares changes for constrained and other games over the 12 months on each side "
+           "of 28 March 2022. Estimates include game and month effects. Standard errors cluster by game. "
            + ITAD])
     cw = 6.6
     panel_header(s, L, TOP, cw, "Gap before each custom discount,", "share of discounts that month")
     picture(s, charts / "s8_cooldown_gaps.png", L, TOP + 0.48,
-            f"Share of custom discounts starting 41-43 days after the previous one falls after "
-            f"March 2022 as 27-29-day gaps jump; later 30-day gaps dominate.")
+            "After March 2022, fewer sales followed 41–43 days off. Gaps of 27–29 days became "
+            "more common, followed by a shift toward 30 days.")
     rx = L + cw + 0.5
     rw = R - rx
-    panel_header(s, rx, TOP, rw, f"{count(n['cd_con'])} constrained vs "
-                 f"{count(n['cd_unc'])} other games,", "DiD (SE)")
+    panel_header(s, rx, TOP, rw, "Changes relative to other games")
     c2 = lambda k, d: f"{num(n[k], d, True)} ({n[k + '_se']:.{d}f})"  # noqa: E731
+    full = f"{count(n['cd_con'])} / {count(n['cd_unc'])}"
+    chart = f"{count(n['cd_top_con'])} / {count(n['cd_top_unc'])}"
     rows = [
-        ["Discount days a month", c2("did_discount_days", 2)],
-        ["New custom discounts a month", c2("did_starts_custom", 3)],
-        ["Top-100 weeks a month", c2("did_top100_weeks", 3)],
-        ["Log revenue proxy", c2("did_ln1p_R_upper", 3)],
+        ["Days on sale", full, c2("did_discount_days", 2)],
+        ["New custom sales", full, c2("did_starts_custom", 3)],
+        ["Weeks in top 100", chart, c2("did_top100_weeks", 3)],
+        ["Log revenue proxy", full, c2("did_ln1p_R_upper", 3)],
     ]
-    ty = table(s, rx, TOP + 0.40, [rw - 1.75, 1.75], ["Outcome", "Effect (SE)"], rows,
-               head_h=0.30, highlight=1, bottom=4.55)
+    ty = table(s, rx, TOP + 0.40, [rw - 3.25, 1.65, 1.60],
+               ["Monthly outcome", "Constrained / other games", "Change (SE)"], rows,
+               head_h=0.5, highlight=1, bottom=4.55)
     pre_max = max(n[f"did_{o}_pre"] for o in ("discount_days", "starts_custom",
                                                "top100_weeks", "ln1p_R_upper"))
-    ly = label_rows(s, rx, ty + 0.25, rw, [
-        ("Caveat", f"Pre-trend tests reject for every outcome (p\u00a0<\u00a0{math.ceil(pre_max * 100) / 100:.2f}), "
-                   "so the demand gains are weak evidence"),
-        ("Timing", "Steam Deck launched about a month earlier (25 Feb 2022), another reason "
-                   "to read the demand rows with care"),
-    ], label_w=1.75, row_h=[0.95, 0.95], size=12)
-    notes(s, "TBD", [
-        f"Constrained: {count(n['cd_con'])} games that kept restarting on the first day the old "
-        f"42-day rule allowed; control: {count(n['cd_unc'])} other regular discounters. Modal gap "
-        f"{n['cd_mode_2021']:.0f} days in 2021, {n['cd_mode_2022']:.0f} in 2022, "
-        f"{n['cd_mode_2026']:.0f} by 2026.",
-        f"First stage holds (the chart), but discount days and new discounts did not rise relative "
-        f"to the controls: everyone discounted more often. Each later discount lifted reviews "
-        f"{num(100 * n['cd_lift'], 1)}% ({100 * n['cd_lift_se']:.1f}) less for constrained games.",
-        "Steam Deck launched about a month before the rule change: another reason to read the "
-        "demand rows as weak.",
-        "Synthetic control (optional analysis 4) is not on the slide: not on track for 10 Dec.",
-    ], files("did_discount_days", "cd_con", "cd_mode_2021", "cd_lift")
-       + ["Chart: itad/cooldown/gap_shares_by_month.csv"])
+    label_rows(s, rx, ty + 0.25, rw, [
+        ("Who faced the limit?", "Constrained games often went back on sale as soon as the old rule allowed."),
+        ("Why be cautious?", f"The groups already had different trends for every outcome "
+                             f"(p < {math.ceil(pre_max * 100) / 100:.2f}). We cannot isolate the rule’s effect."),
+    ], label_w=1.32, row_h=[0.90, 1.03], size=12)
+    notes(s, 8, [
+        f"Among custom sales, the most common gap fell from {n['cd_mode_2021']:.0f} days in 2021 "
+        f"to {n['cd_mode_2022']:.0f} in 2022 and reached {n['cd_mode_2026']:.0f} by 2026. "
+        "The chart shows shares of sales starting each month. It describes timing across games.",
+        f"The table asks a different question. Did constrained games change more than other regular "
+        f"discounters? The chart-week estimate uses {count(n['cd_top_con'])} and {count(n['cd_top_unc'])} "
+        f"games respectively. The other rows use {count(n['cd_con'])} and {count(n['cd_unc'])}. "
+        "The revenue measure is the log of one plus the proxy.",
+        "New custom sales show little relative change. That finding allows both groups to increase "
+        "frequency. All four pre-trend tests reject parallel trends, including the frequency tests. "
+        "The Steam Deck launch around the same time also complicates the demand comparison.",
+    ], files("did_discount_days", "cd_con", "cd_top_con", "cd_mode_2021")
+       + ["Chart in itad/cooldown/gap_shares_by_month.csv"])
 
     # ===================== 9. What could be wrong ===========================
     s = content()
-    frame(s, 9, "What could be wrong",
-          "The sales lift survives every timing check; the payoff and the units scale "
-          "remain the least certain numbers",
-          [f"Note: pp = percentage points. Rows ranked by how much each threat could change the "
-           f"recommendations (team judgment). " + ITAD])
-    hdr = ["", "Threat", "What we checked", "Result", "What remains"]
+    frame(s, 9, "How much confidence should we place in the estimates?",
+          "Chart lift stays positive across timing checks. The size of the sales gain "
+          "and the four-month payoff remain uncertain",
+          [f"Reviews rose in {count(n['sales_primary'])} usable primary cases across {count(n['sales_games'])} "
+           f"games and {count(n['sales_secondary'])} secondary cases. These selected reports cannot establish "
+           "how many units each review represents. " + ITAD])
+    hdr = ["", "Source of uncertainty", "What we checked", "Result", "What remains uncertain"]
     widths = [0.6, 2.35, 3.25, 3.0, W - 0.6 - 2.35 - 3.25 - 3.0]
     rows = [
-        ["Discounts timed to demand", "Dates Valve's rule set; reference weeks "
-         f"{MINUS}4 to {MINUS}2", f"{pp(n['rule'])} and {pp(n['m1_refwin'])} pp vs "
-         f"{pp(n['m1_pub'])}", "Rule-timed lift is smaller than freely timed"],
-        ["No sales data", "Ranks to units with b from 0.39 to 0.95",
-         f"Units {num(n['u_pub_0.39'], 0, True)}% to {num(n['u_pub_0.95'], 0, True)}%",
-         "Off-chart weeks at rank 101; no sales data anchor b"],
-        ["Discounts follow a dip", f"Payoff against months {MINUS}3 and {MINUS}2",
-         f"Upper bound {num(n['np_ols_m1_R_upper'], 2, True)} falls to "
-         f"{num(n['np_ols_pd_R_upper'], 2, True)}", "The dip may be selection, not a cost"],
-        ["New launches dominate levels", "Poisson; games 6+ months old",
-         f"{num(n['np_age6_m1_R_lower'], 2)} to {num(n['np_age6_m1_R_upper'], 2, True)} months",
-         "The 6-month rule came after seeing results"],
-        ["Instrument validity", "Two instruments, then each alone",
-         f"Hansen J p {n['eps_J']:.3f}; one instrument {num(n['tsls_d0_all'], 2)}",
-         "Month +1 instrument fails in Poisson IV"],
-        ["Optimization inputs", "Bootstrap; one change at a time",
-         f"Depth {n['dyn_d_lo']:.0f}–{n['dyn_d_hi']:.0f}% in 95% of draws",
-         f"Without fatigue, model A returns to {n['dyn_nofat']:.0f}%"],
+        ["Publishers pick dates", f"Rule-timed sales and a baseline of weeks {MINUS}4 to {MINUS}2",
+         f"{pp(n['rule'])} and {pp(n['m1_refwin'])} pp, versus {pp(n['m1_pub'])} pp overall",
+         "Publishers still choose whether to run a sale"],
+        ["Missing unit sales", "Rank slopes from 0.39 to 0.95",
+         f"Estimated units rise {num(n['u_pub_0.39'], 0)}% to {num(n['u_pub_0.95'], 0)}%",
+         "We assign rank 101 to every off-chart week"],
+        ["Pre-sale dip", f"Log model with months {MINUS}3 and {MINUS}2 as the baseline",
+         f"High-price payoff falls from {num(n['np_ols_m1_R_upper'], 2, True)} to "
+         f"{num(n['np_ols_pd_R_upper'], 2, True)} months", "Buyers may wait for a sale, or demand may already be weak"],
+        ["Recent launches", "Poisson after excluding known launches under six months old",
+         f"{num(n['np_age6_m1_R_lower'], 2)} to {num(n['np_age6_m1_R_upper'], 2, True)} months of revenue",
+         "We chose the age cutoff after seeing the results"],
+        ["Price instruments", "Both instruments together and the current month alone",
+         f"Hansen J p = {n['eps_J']:.3f}. Current month alone gives {num(n['tsls_d0_all'], 2)}",
+         "The next-month Poisson fit has multiple solutions"],
+        ["Discount policy", "Model A under sampling variation and different fatigue assumptions",
+         f"Central 95% bootstrap interval of {n['dyn_d_lo']:.0f}–{n['dyn_d_hi']:.0f}% off",
+         f"Removing all fatigue shifts the optimum to {n['dyn_nofat']:.0f}% off"],
     ]
     x0, y0 = L, TOP + 0.05
     cx = [x0]
@@ -757,36 +765,46 @@ def build(res, charts, out):
         y += rh
         last = r_i == len(rows) - 1
         rule(s, x0, y, R, y, BLACK if last else RULEGREY, 0.75 if last else 0.5)
-    notes(s, "TBD", [
-        "Walk the top two rows; the rest are for questions.",
-        "Ranking is the team's judgment of how much each threat could move the recommendations; "
-        "change it if the team disagrees.",
-        "Process: every number is read from a results file; judgment calls are logged in "
-        "submission/docs/DECISIONS.md; each new analysis was tested on simulated data with a "
-        "known answer first.",
-    ], files("rule", "m1_refwin", "u_pub_0.39", "np_ols_pd_R_upper", "np_age6_m1_R_lower",
-             "eps_J", "tsls_d0_all", "dyn_d_lo", "dyn_nofat"))
+    notes(s, 9, [
+        "Start with the first two rows. The top-100 result stays positive under both timing checks. "
+        "The estimated unit gain depends on the rank conversion, and dividing revenue by price "
+        "mechanically raises implied units when price falls.",
+        f"All {count(n['sales_primary'])} usable primary cases span only {count(n['sales_games'])} games. "
+        f"The {count(n['sales_secondary'])} secondary cases also show rising reviews. Developers select "
+        "what to disclose, and sales and review windows differ. See the comparison tables for individual cases.",
+        "The high-price scenario uses the month’s mean posted price. The four-month payoff changes "
+        "with both the comparison period and the sample.",
+        f"In the six-month sample, the next-month log-price Poisson IV fit converges with multiple "
+        f"solutions when zero-review months are included. {count(n['piv_lag_failed'])} of "
+        f"{count(n['piv_lag_draws'])} bootstrap draws fail. Restricting to positive months yields "
+        "a fit that does not converge. We leave that instrument out of policy calculations.",
+        "The depth interval uses the 2.5th and 97.5th percentiles. Integer discounts can tie at the "
+        "endpoints. Changing the fatigue model introduces a separate source of uncertainty.",
+    ], files("rule", "m1_pub", "m1_refwin", "u_pub_0.39", "np_ols_pd_R_upper", "np_age6_m1_R_lower",
+             "eps_J", "tsls_d0_all", "piv_lag_failed", "dyn_d_lo", "dyn_nofat", "sales_primary", "sales_secondary")
+       + ["dynamic_discount/bootstrap_draws.csv"])
 
     # ===================== 10. Recommendations ==============================
     s = content()
     PX2 = 8.95
     tw2 = PX2 - L - 0.4
     pg = frame(s, 10, "Recommendations",
-          f"Keep discounting, shallower: about {n['dyn_depth']:.0f}% off ({n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}%) "
-          f"for the full {n['dyn_L']:.0f} days",
+          f"Test {n['dyn_depth']:.0f}% off for {n['dyn_L']:.0f} days and track "
+          "revenue through the next sale",
           [ITAD], title_w=tw2, panel=True)
     recs = [
-        [("Discount: ", True), (f"a publisher's discount adds {pp(n['m1_pub'], 0)[1:]} points to "
-                                f"the chance of a top-100 week, also when Valve's rule sets the date.", False)],
-        [("Go shallower: ", True), (f"about {n['dyn_depth']:.0f}% off ({n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}%), not "
-                                   f"{n['dyn_obs_depth']:.0f}%; each 10 points deeper costs the "
-                                   f"next discount {abs(depth10):.0f} points of lift.", False)],
-        [("Run the full 14 days, then go again: ", True),
-         (f"model A's best gap is {n['dyn_rng_G_lo']:.0f} to {n['dyn_rng_G_hi']:.0f} days, "
-          f"at or past the 30-day cool-down.", False)],
-        [("Don't bank on the payoff: ", True),
-         (f"over four months it runs from {num(n['np_age6_m1_R_lower'], 1)} to "
-          f"{num(n['np_age6_m1_R_upper'], 1, True)} months of revenue.", False)],
+        [("Track chart lift. ", True),
+         (f"The chance of a top-100 week rose {pp(n['m1_pub'], 1, False)} points for publisher sales "
+          f"overall and {pp(n['rule'], 1, False)} points for rule-timed sales.", False)],
+        [("Test a smaller cut. ", True),
+         (f"Compare the typical {n['dyn_obs_depth']:.0f}% discount with model A’s "
+          f"{n['dyn_depth']:.0f}%. A deeper sale predicts a smaller lift next time.", False)],
+        [("Vary the gap. ", True),
+         (f"Model A favors {n['dyn_G']:.0f} days off. With a weaker penalty for past depth, "
+          f"it favors up to {n['dyn_rng_G_hi']:.0f} days off and {n['dyn_rng_hi']:.0f}% discounts.", False)],
+        [("Measure four-month revenue. ", True),
+         ("Both price scenarios imply losses in the original Poisson sample. Excluding recent launches "
+          "makes the sign depend on price.", False)],
     ]
     y = TOP + 0.05
     pitch = (BOT - y) / len(recs)
@@ -804,122 +822,210 @@ def build(res, charts, out):
          anchor=MSO_ANCHOR.BOTTOM)
     rule(s, ix, 1.52, ix + iw, 1.52, PANELTXT, 0.5)
     valve = [
-        f"The 2022 cut to {n['cd_mode_2022']:.0f} days moved when constrained publishers "
-        f"discounted, not how often relative to others.",
-        "In model A the 30-day cool-down rarely binds for a revenue-maximizing publisher, so "
-        "loosening it further would change little (inference, not estimated).",
+        "When Valve shortened the waiting period in 2022, sale timing shifted. We find no clear "
+        "relative increase in frequency among games that faced the old limit.",
+        f"The 30-day minimum binds in {count(n['dyn_min_hits'])} of {count(n['dyn_draws'])} "
+        "model A draws. The model gives little reason to expect a broad gain from another cut.",
+        "Test any rule change against total store revenue. A game can gain chart position at another game’s expense.",
     ]
     y = TOP
     for v in valve:
         text(s, ix, y, iw, 1.4, [v], size=14, color=WHITE, spacing=1.0)
         y += 1.55
     to_front(s, pg)
-    notes(s, "TBD", [
-        "Close on the decision, then questions.",
-        "Recommendation 2 rests on analysis 3 (#24, #25) and its fatigue term. Recommendation "
-        "3 is model A's (#24): the fatigue gain from longer gaps is already priced in, and A still "
-        f"picks a {n['dyn_G']:.0f}-day gap (bootstrap {n['dyn_G_lo']:.0f}-{n['dyn_G_hi']:.0f}).",
-        f"The Valve cool-down point is model A's inference (DECISIONS.md, analysis 3): the 30-day "
-        f"gap binds in {100 * n['dyn_G30']:.0f}% of bootstrap draws (pooled).",
-    ], files("m1_pub", "dyn_depth", "dyn_rng_hi", "dyn_rng_G_hi", "fat_depth", "fat_gap", "np_age6_m1_R_lower", "lam",
-             "cd_mode_2022"))
+    notes(s, 10, [
+        f"Treat {n['dyn_depth']:.0f}% as a starting point for a publisher test. Track actual transaction "
+        "prices, units and revenue over the sale and subsequent weeks. Check whether later demand weakens.",
+        f"Under selected assumptions about the effect of prior depth, the pooled optimum ranges from "
+        f"{n['dyn_rng_lo']:.0f}% to {n['dyn_rng_hi']:.0f}% off with {n['dyn_rng_G_lo']:.0f} to "
+        f"{n['dyn_rng_G_hi']:.0f} days between sales. Using all events to estimate fatigue gives "
+        f"{n['dyn_alt_depth']:.0f}% and {n['dyn_alt_gap']:.0f} days. Timing recommendations come from model A.",
+        f"Against month −1, the exploratory six-month sample spans {num(n['np_age6_m1_R_lower'], 2)} "
+        f"to {num(n['np_age6_m1_R_upper'], 2, True)} months of normal revenue. Games with missing release "
+        "dates remain in that sample. We lack margins and cannot estimate profit.",
+        "The share of draws at the minimum describes one model of publisher revenue. It cannot identify "
+        "the platform-wide effect of another rule change. We welcome questions on the assumptions.",
+    ], files("m1_pub", "rule", "dyn_depth", "dyn_rng_hi", "dyn_alt_depth", "dyn_min_hits", "fat_depth",
+             "np_age6_m1_R_lower", "np_all_m1_R_lower", "did_starts_custom"))
 
     # ===================== References =======================================
     s = content()
-    frame(s, 11, "References", "References", None, one_line=True)
-    refs_l = [
-        "Cao, J. and Wang, X. (2024). Endogenous consumer reviews and promotion incentives: "
-        "evidence from an online game platform. Working paper, National University of Singapore.",
-        "Chevalier, J. and Goolsbee, A. (2003). Measuring prices and price competition online: "
-        "Amazon.com and BarnesandNoble.com. Quantitative Marketing and Economics 1(2), 203–222.",
-        "Garg, R. and Telang, R. (2013). Inferring app demand from publicly available data. "
-        "MIS Quarterly 37(4), 1253–1264.",
-        "Ghose, A. and Han, S. P. (2014). Estimating demand for mobile applications in the new "
-        "economy. Management Science 60(6), 1470–1488.",
-    ]
-    refs_r = [
-        "Li, M., Huang, Y. and Sinha, A. (2020). Data-driven promotion planning for paid mobile "
-        "applications. Information Systems Research 31(3), 1007–1029.",
-        "Liebowitz, S. J. and Zentner, A. (2024). The challenges of using ranks to estimate sales. "
-        "Journal of Economics & Management Strategy 33(1), 3–24.",
-        "Wannigamage, D., Barlow, M., Lakshika, E. and Kasmarik, K. (2020). Steam games dataset. "
-        "Mendeley Data v1, doi:10.17632/ycy3sy3vj2.1 (CC BY 4.0).",
-        "Data: IsThereAnyDeal (isthereanydeal.com), used with permission; Steam Web API; Steamworks "
-        "documentation on discounting (partner.steamgames.com/doc/marketing/discounts).",
+    frame(s, 11, "References", "Research, data and Steam’s discount rules",
+          ["Select an underlined source to open it. IsThereAnyDeal (isthereanydeal.com) "
+           "provided price histories with permission."], one_line=True)
+
+    def source_link(x, y, w, label, url):
+        shape = text(s, x, y, w, 0.30, [label], size=14, bold=True, color=NAVY)
+        run = shape.text_frame.paragraphs[0].runs[0]
+        # Link the full label box so PowerPoint can preserve the target in PDF exports.
+        shape.click_action.hyperlink.address = url
+        run.font.underline = True
+
+    # Link the short citation so the clickable text stays on one line.
+    papers = [
+        ("Chevalier, J. and Goolsbee, A. (2003)",
+         "https://doi.org/10.1023/A:1024634613982",
+         "Measuring prices and price competition online: Amazon.com and BarnesandNoble.com. "
+         "Quantitative Marketing and Economics 1(2), pp. 203–222."),
+        ("Garg, R. and Telang, R. (2013)",
+         "https://aisel.aisnet.org/misq/vol37/iss4/14/",
+         "Inferring app demand from publicly available data. MIS Quarterly 37(4), 1253–1264."),
+        ("Liebowitz, S. J. and Zentner, A. (2024)",
+         "https://doi.org/10.1111/jems.12552",
+         "The challenges of using ranks to estimate sales. Journal of Economics & Management "
+         "Strategy 33(1), 3–24."),
+        ("Ghose, A. and Han, S. P. (2014)",
+         "https://doi.org/10.1287/mnsc.2014.1945",
+         "Estimating demand for mobile applications in the new economy. Management Science "
+         "60(6), 1470–1488."),
+        ("Li, M., Huang, Y. and Sinha, A. (2020)",
+         "https://doi.org/10.1287/isre.2020.0928",
+         "Data-driven promotion planning for paid mobile applications. Information Systems "
+         "Research 31(3), 1007–1029."),
+        ("Cao, J. and Wang, X. (2024)",
+         "https://sites.google.com/view/xinbo-wang-econ/research-and-projects",
+         "Endogenous consumer reviews and promotion incentives: Evidence from an online "
+         "game platform. Working paper. The link opens the authors’ abstract."),
     ]
     colw = (W - 0.5) / 2
-    text(s, L, TOP, colw, BOT - TOP, refs_l, size=15, after=16, spacing=1.0)
-    text(s, L + colw + 0.5, TOP, colw, BOT - TOP, refs_r, size=15, after=16, spacing=1.0)
-    notes(s, "TBD", ["Citations as checked in reports/LITERATURE.md. Add a link to each "
-                     "paper's publisher page before sharing (SLIDE_DESIGN.md, section 6)."], [])
+    for col, subject in enumerate(("Estimating sales from ranks", "Pricing and promotions")):
+        x = L + col * (colw + 0.5)
+        panel_header(s, x, TOP, colw, subject)
+        for i, (label, url, citation) in enumerate(papers[col * 3:col * 3 + 3]):
+            y = TOP + 0.48 + i * 1.03
+            source_link(x, y, colw, label, url)
+            text(s, x, y + 0.30, colw, 0.67, [citation], size=13, spacing=1.0)
+    panel_header(s, L, 5.40, W, "Data and platform documentation")
+    source_link(L, 5.89, colw, "Steam Games Dataset",
+                "https://data.mendeley.com/datasets/ycy3sy3vj2/1")
+    text(s, L, 6.19, colw, 0.52,
+         ["Wannigamage, D., Barlow, M., Lakshika, E. and Kasmarik, K. (2020). "
+          "Mendeley Data, version 1 (CC BY 4.0)."], size=13)
+    for i, (label, url) in enumerate([
+            ("IsThereAnyDeal API", "https://docs.isthereanydeal.com/"),
+            ("Steam Web API", "https://partner.steamgames.com/doc/webapi_overview"),
+            ("Steam Top Sellers", "https://partner.steamgames.com/doc/store/top_sellers"),
+            ("Steam discount rules", "https://partner.steamgames.com/doc/marketing/discounts")]):
+        source_link(L + colw + 0.5 + (i % 2) * 3.0, 5.89 + (i // 2) * 0.42,
+                    colw - 3.0, label, url)
+    notes(s, 11, [
+        "Use the rank papers to explain the conversion on slide 2. Each market needs its own "
+        "calibration. The studies on the right give context for pricing and promotion decisions.",
+        "The paper links open journal records, except for Cao and Wang’s working paper. "
+        "The team’s literature review in reports/LITERATURE.md gives the comparison details.",
+        "For the developer disclosures behind the sales check, use the source_url and flags "
+        "columns of the primary and secondary case tables. Selection and different reporting "
+        "windows limit what these cases tell us about the size of a sales response.",
+    ], ["sales_validation/comparison.csv", "sales_validation/secondary/comparison.csv"])
 
     # ===================== Appendix =========================================
     p2 = n["_pred2"]
     es1 = n["_es1"]
     s = content()
-    frame(s, 12, "Appendix",
-          f"A discount's lift is only partly predictable: the model chosen on validation explains "
-          f"{100 * n['p2_average_r2']:.0f}% of it in a later sale",
-          [f"Note: first-week player lift of {count(p2['n_test'])} discounts in the Summer 2020 "
-           f"sale; models tuned on {count(p2['n_dev'])} earlier discounts. The test sale had been "
-           "scored once before this version was designed, so it is not a clean holdout. Source: "
-           "Mendeley Steam Games Dataset (CC BY 4.0); Steam Web API; team analysis."])
-    panel_header(s, L, TOP, 7.0, "Fit on the test sale,", "log lift")
-    ty = table(s, L, TOP + 0.48, [3.6, 1.7, 1.7], ["Model", "MAE", "R²"], [
+    frame(s, 12, "Appendix · Forecasting player activity",
+          "The forecast ranks discounts well but understates large gains "
+          "in the Summer 2020 sale",
+          [f"Note: We tuned models on {count(p2['n_dev'])} earlier discounts and scored "
+           f"{count(p2['n_test'])} summer discounts. An earlier study version already used "
+           "this test sale. MAE is mean absolute error in first-week log lift. "
+           "Source: Mendeley Steam Games Dataset (CC BY 4.0), Steam Web API and team analysis."])
+    panel_header(s, L, TOP, 7.0, "Forecast accuracy in the Summer 2020 sale")
+    table(s, L, TOP + 0.48, [3.6, 1.7, 1.7], ["Model", "MAE", "R²"], [
         [lab, f"{n[f'p2_{m}_mae']:.3f}", num(n[f"p2_{m}_r2"], 3)] for m, lab in (
-            ("train_mean", "Training mean"), ("ols", "OLS"), ("lasso", "LASSO"),
+            ("train_mean", "Training mean"), ("ols", "Ordinary least squares"), ("lasso", "LASSO"),
             ("forest", "Random forest"), ("boosting", "Gradient boosting"),
-            ("average", "Average of LASSO, forest, boosting"))
+            ("average", "Average of LASSO, forest and boosting"))
     ], highlight=5, bottom=BOT)
-    appendix_read(s, "A publisher cannot count on any one discount producing a large lift: "
-                     "most of the variation is specific to the discount.")
-    notes(s, "TBD", ["Backup for questions on prediction (Model 8 v2, chosen model: the average)."],
-          ["prediction_v2/test_scores.csv (mae, r2)", "prediction_v2/summary.json (n_test, n_dev)"])
+    appendix_read(s, f"The combined forecast explains {100 * n['p2_average_r2']:.0f}% of "
+                     f"variation in log lift. Actual lift averaged {n['p2_low_actual']:.0f}% "
+                     f"in the bottom fifth of forecasts and {n['p2_high_actual']:.0f}% in the top fifth.")
+    x = L + 7.6
+    panel_header(s, x, 4.25, R - x, "Where the forecast misses")
+    text(s, x, 4.85, R - x, 1.70, [
+        f"For the top fifth, the model predicted only {n['p2_high_pred']:.0f}% lift on average. "
+        f"Across all discounts, actual lift exceeded the forecast by {n['p2_bias']:.3f} log points on average.",
+        "Publishers can use the ranking to prioritize tests. The size of the gain remains uncertain.",
+    ], size=14, after=10)
+    notes(s, 12, [
+        "Model 8 predicts first-week player activity. Validation on earlier time periods selected "
+        "the average of LASSO, random forest and boosting. Boosting alone scored slightly better "
+        "in the summer sale. Switching after seeing those scores would bias the comparison.",
+        "This is a retrospective exercise. The team had seen the test period in earlier work, "
+        "and some inputs were imperfectly known when a sale began. A forecast cannot establish "
+        "how changing the discount would affect demand.",
+        "Group events by predicted lift. The bottom and top fifths use the average model’s "
+        "first and last quintiles. Bias is actual minus predicted log lift.",
+    ], ["prediction_v2/test_scores.csv (mae, r2, bias)",
+        "prediction_v2/quintiles.csv (average, mean_actual_pct and mean_pred_pct)",
+        "prediction_v2/summary.json (n_test, n_dev and prior use of the test period)",
+        "prediction_v2/feature_availability.csv"])
 
     s = content()
     pub1, plat1 = es1["publisher"], es1["platform"]
-    frame(s, 13, "Appendix",
-          f"In 2019–20 player data, a publisher's discount raised daily players "
-          f"{n['es_slope']:.1f}% in its first week, a Steam-wide sale {plat1['week1']['pct']:.1f}%",
-          [f"Note: Iteration 1, {count(n['_br1']['sample_games'])} games, "
-           f"Apr 2019 to Aug 2020; log daily players, week 0 vs day "
-           f"{MINUS}1. Source: Mendeley Steam Games Dataset (CC BY 4.0); team analysis."])
-    panel_header(s, L, TOP, 7.0, "Daily players, first week,", "% vs controls [95% CI]")
-    table(s, L, TOP + 0.48, [4.0, 3.0], ["Discount", "Effect"], [
-        ["Publisher-timed, slope-matched controls", f"{num(n['es_slope'], 1, True)}% "
+    frame(s, 13, "Appendix · Daily player activity",
+          f"First-week player activity rose {n['es_slope']:.1f}% around publisher discounts "
+          f"and {plat1['week1']['pct']:.1f}% around Steam-wide sales",
+          [f"Note: {count(n['_br1']['sample_games'])} games, April 2019 to August 2020. "
+           "We model log(1 + mean daily players), compare days 0–6 with the day before "
+           "the discount and cluster errors by game. "
+           "Source: Mendeley Steam Games Dataset (CC BY 4.0) and team analysis."])
+    panel_header(s, L, TOP, 7.0, "First-week change relative to controls,", "% [95% interval]")
+    table(s, L, TOP + 0.48, [4.0, 3.0], ["Discount and comparison group", "Change"], [
+        ["Publisher, matched on level and trend", f"{num(n['es_slope'], 1, True)}% "
          f"[{n['es_slope_lo']:.1f}, {n['es_slope_hi']:.1f}]"],
-        ["Publisher-timed, first design", f"{num(pub1['week1']['pct'], 1, True)}% "
+        ["Publisher, original comparison group", f"{num(pub1['week1']['pct'], 1, True)}% "
          f"[{pub1['week1']['ci_lo_pct']:.1f}, {pub1['week1']['ci_hi_pct']:.1f}]"],
         ["Steam-wide sale", f"{num(plat1['week1']['pct'], 1, True)}% [{plat1['week1']['ci_lo_pct']:.1f}, "
                             f"{plat1['week1']['ci_hi_pct']:.1f}]"],
-    ], highlight=0, bottom=4.6)
-    appendix_read(s, "Players and the revenue chart tell the same story: a publisher's own "
-                     "discount lifts demand more than a Steam-wide sale.")
-    notes(s, "TBD", [f"Backup: Iteration 1 player results. The slope-matched design passes its "
-                     f"pre-trend test (p {n['es_slope_pre']:.2f}); the first design does not "
-                     f"(p {pub1['pretrend']['p']:.3f})."],
-          ["event_study_v2/match_level_slope/summary.json (publisher.week1, pretrend)",
-           "event_study/summary.json (publisher.week1, platform.week1)"])
+    ], highlight=0, bottom=4.82)
+    takeaway(s, L, 5.20, 7.0, "Matching games on both their earlier player counts and "
+             "their trends barely changes the publisher estimate.", h=1.30)
+    appendix_read(s, "Both player activity and chart placement rose more around publisher "
+                     "discounts than around Steam-wide sales.")
+    x = L + 7.6
+    panel_header(s, x, 4.25, R - x, "What player counts miss")
+    text(s, x, 4.85, R - x, 1.70,
+         ["Existing owners can return during a sale. More active players need not mean as many "
+          "new buyers, and the two types of sale may attract different games."], size=14)
+    notes(s, 13, [
+        f"The test for different trends before the sale gives p = {n['es_slope_pre']:.2f} "
+        f"with trend matching and p = {pub1['pretrend']['p']:.3f} in the original design. "
+        "The first result leaves room for selection even though the test does not reject.",
+        "The table converts the log estimates to percentage changes in one plus the daily "
+        "mean player count. The two sale designs use their own control groups.",
+    ], ["panels_v2/build_report.json (sample_games)",
+        "event_study_v2/match_level_slope/summary.json (settings, publisher.week1 and pretrend)",
+        "event_study/summary.json (publisher.week1, platform.week1 and pretrend)"])
 
     s = content()
-    frame(s, 14, "Appendix",
-          f"The nested logit finds little extra substitution within a genre: "
-          f"λ = {num(n['lam'], 3)}, 95% CI {num(n['lam_lo'], 3)} to {num(n['lam_hi'], 3)}",
-          ["Note: N3 compares a game's review response to its own price cut (b1) and to "
-           "same-genre rivals' cuts (b2); λ = −b2/b1, α = b1 + b2; bootstrap CI. "
+    frame(s, 14, "Appendix · Competition within a genre",
+          "The data leave open how much a discount shifts demand away from games in the same genre",
+          ["Note: The model compares a game’s review response to its own price cut (b1) "
+           "and to same-genre rivals’ cuts (b2). We calculate λ = −b2/b1 and α = b1 + b2. "
            + ITAD])
-    panel_header(s, L, TOP, 7.0, "Nested logit, main specification,", "estimate (SE)")
+    panel_header(s, L, TOP, 7.0, "Nested logit estimates,", "standard errors in parentheses")
     table(s, L, TOP + 0.48, [4.0, 3.0], ["Parameter", "Estimate"], [
         ["b1, own price cut", f"{n['nl_b1']:.4f} ({n['nl_b1_se']:.4f})"],
-        ["b2, rivals' price cuts", f"{n['nl_b2']:.4f} ({n['nl_b2_se']:.4f})"],
+        ["b2, rivals’ price cuts", f"{n['nl_b2']:.4f} ({n['nl_b2_se']:.4f})"],
         ["λ, nesting parameter", num(n["lam"], 4)],
-        ["α, price coefficient per $", f"{n['nl_alpha']:.4f}"],
+        ["α, price coefficient per dollar", f"{n['nl_alpha']:.4f}"],
     ], highlight=2, bottom=BOT)
-    appendix_read(s, "Little switching within a genre beyond what a plain logit already "
-                     "implies; this says nothing about a publisher's other games.")
-    notes(s, "TBD", ["Backup: nested logit (Model 7). Earlier IV versions failed validity "
-                     "checks; see nested_logit/summary_v2/all_specs_validity.csv."],
-          files("lam", "nl_b1", "nl_alpha"))
+    appendix_read(s, f"The estimate of extra switching within a genre is close to zero. "
+                     f"The 95% bootstrap interval for λ runs from {num(n['lam_lo'], 3)} "
+                     f"to {num(n['lam_hi'], 3)}.")
+    x = L + 7.6
+    panel_header(s, x, 4.25, R - x, "Why the estimate is inconclusive")
+    text(s, x, 4.85, R - x, 1.70, [
+        "The model requires a nonnegative nesting parameter. The estimate falls below zero, "
+        "so the fitted model fails that check.",
+        "We cannot rule out switching or infer how much a publisher loses on its other games.",
+    ], size=14, after=10)
+    notes(s, 14, [
+        "Model 7 asks whether a price cut draws more demand from same-genre rivals than a "
+        "plain logit would predict. A zero nesting parameter still allows substitution.",
+        "The main genre fit fails the nesting restriction. Use it as a diagnostic only. "
+        "Do not use it to value losses on rival games or to justify a platform-wide change.",
+    ], files("lam", "nl_b1", "nl_alpha"))
 
     prs.save(out)
     print("saved", out, "slides:", len(prs.slides))

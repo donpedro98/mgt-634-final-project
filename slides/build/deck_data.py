@@ -4,10 +4,7 @@ Nothing here is typed by hand: each value is read from a CSV or JSON under the
 results root and recorded with the file it came from, so the speaker notes can
 list the source of every number (slides/SLIDE_DESIGN.md, section 5).
 
-The results root is `submission/results/` once the pull requests behind it are
-merged: #23 (rank_units_u2), #24 (dynamic_discount) and #25 (discount_opt).
-Until then, pass a folder that combines main's results with those branches'
-result folders (see slides/build/README.md).
+Use the shipped tables in `submission/results/`. See slides/build/README.md.
 """
 import csv
 import json
@@ -167,6 +164,11 @@ def load(root):
         n[f"piv_{tag}_lo"] = R.get(f"piv_{tag}_lo", f, r["piv_all_months_ci_lo"])
         n[f"piv_{tag}_hi"] = R.get(f"piv_{tag}_hi", f, r["piv_all_months_ci_hi"])
 
+    f = "poisson_age6/elasticity_poisson_iv.csv"
+    r = R.row(f, spec="log", instrument="D+1")
+    n["piv_lag_failed"] = R.get("piv_lag_failed", f, r["boot_draws_failed"])
+    n["piv_lag_draws"] = R.get("piv_lag_draws", f, r["boot_draws"])
+
     # ---- Analysis 3: Jacob's dynamic model (PR #24) --------------------
     f = "dynamic_discount/results.json"
     d = R.json(f)["pooled"]
@@ -187,6 +189,20 @@ def load(root):
     n["dyn_nofat"] = R.get("dyn_nofat", f, d["sensitivity"]["no_fatigue"]["depth"])
     n["dyn_pstar"] = R.get("dyn_pstar", f, d["foc_iteration_s0_small"]["p_star"])
     n["dyn_list"] = R.get("dyn_list", f, d["list_price"])
+    n["dyn_list_eps"] = R.get("dyn_list_eps", f, d["elasticity_at_list"])
+
+    f = "dynamic_discount/scenarios.csv"
+    r = R.row(f, tier="pooled", scenario="fatigue_all_events")
+    n["dyn_alt_depth"] = R.get("dyn_alt_depth", f, r["depth"])
+    n["dyn_alt_gap"] = R.get("dyn_alt_gap", f, r["G"])
+
+    f = "dynamic_discount/bootstrap_draws.csv"
+    draws = R.rows(f, tier="pooled")
+    hits = sum(int(row["G"]) == 30 for row in draws)
+    if not draws or not math.isclose(hits / len(draws), n["dyn_G30"]):
+        raise ValueError("Pooled draws disagree with the reported share at the 30-day minimum")
+    n["dyn_min_hits"] = R.get("dyn_min_hits", f, hits)
+    n["dyn_draws"] = R.get("dyn_draws", f, len(draws))
 
     f = "dynamic_discount/fatigue_depth_scale.csv"
     r = R.row(f, tier="pooled", label="as_shipped")
@@ -254,6 +270,9 @@ def load(root):
 
     # ---- Model 5: 2022 cool-down change -------------------------------
     f = "itad/cooldown/did_summary.csv"
+    top = R.row(f, sample="all", outcome="top100_weeks")
+    n["cd_top_con"] = R.get("cd_top_con", f, top["n_constrained"])
+    n["cd_top_unc"] = R.get("cd_top_unc", f, top["n_unconstrained"])
     for o in ("discount_days", "starts_custom", "top100_weeks", "ln1p_R_upper", "mean_depth_new"):
         r = R.row(f, sample="all", outcome=o)
         n[f"did_{o}"] = R.get(f"did_{o}", f, r["did"])
@@ -279,6 +298,16 @@ def load(root):
     f = "itad/history_coverage.json"
     n["_coverage"] = R.json(f)
 
+    for group, folder in (("primary", ""), ("secondary", "secondary/")):
+        f = f"sales_validation/{folder}comparison.csv"
+        usable = [row for row in R.rows(f) if row["review_lift"].strip()]
+        if not usable or not all(float(row["review_lift"]) > 0 for row in usable):
+            raise ValueError(f"Revisit the sales comparison wording for {group} cases")
+        key = "sales_" + group
+        n[key] = R.get(key, f, len(usable))
+        if group == "primary":
+            n["sales_games"] = R.get("sales_games", f, len({row["appid"] for row in usable}))
+
     # ---- Model 8 and Iteration 1 (appendix) ----------------------------
     f = "prediction/summary.json"
     d = R.json(f)
@@ -296,6 +325,13 @@ def load(root):
         r = R.row(f, model=m)
         n[f"p2_{m}_mae"] = R.get(f"p2_{m}_mae", f, r["mae"])
         n[f"p2_{m}_r2"] = R.get(f"p2_{m}_r2", f, r["r2"])
+    n["p2_bias"] = R.get("p2_bias", f, R.row(f, model="average")["bias"])
+    f = "prediction_v2/quintiles.csv"
+    low = R.row(f, model="average", quintile=1)
+    high = R.row(f, model="average", quintile=5)
+    n["p2_low_actual"] = R.get("p2_low_actual", f, low["mean_actual_pct"])
+    n["p2_high_actual"] = R.get("p2_high_actual", f, high["mean_actual_pct"])
+    n["p2_high_pred"] = R.get("p2_high_pred", f, high["mean_pred_pct"])
     n["_pred2"] = R.json("prediction_v2/summary.json")
     n["_br1"] = R.json("panels_v2/build_report.json")
     return n, R
