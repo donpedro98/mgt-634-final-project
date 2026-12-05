@@ -426,7 +426,7 @@ def build(res, charts, out):
           [f"Note: weeks 0–1 vs week {MINUS}1, game × stack and week × stack fixed effects, SEs "
            f"clustered by game; off-chart weeks coded as rank 101, so the units lift is a lower "
            f"bound. Units rows drop stack-units with a free week (mostly free-to-play controls); on that sample the top-100 lift is "
-           f"{pp(n['u_top100_reduced'])} pp. Units estimates are from a pull request awaiting review. " + ITAD])
+           f"{pp(n['u_top100_reduced'])} pp. " + ITAD])
     cw = 7.3
     panel_header(s, L, TOP, cw, "Estimated units and price around a publisher discount,",
                  f"% vs week {MINUS}1")
@@ -461,11 +461,11 @@ def build(res, charts, out):
         f"({count(n['free_n'])}). Reference weeks {MINUS}4 to {MINUS}2 instead of {MINUS}1: "
         f"{pp(n['m1_refwin'], 1, False)} pp.",
         "No slump after: weeks 2–6 stay positive.",
-        f"Units (Jacob, PR #23, not yet reviewed or reproduced): ln units = b x (-ln rank) - ln price; "
+        f"Units (Step U2, PR #23, reviewed and reproduced by Don-Pedro and Danny): ln units = b x (-ln rank) - ln price; "
         f"{count(n['u_pub_events'])} events after dropping free-price weeks. Revenue implied by the "
         f"rank change: {rev_lo:.1f}% (b 0.39) to {rev_hi:.1f}% (b 0.95), the lr_ rows "
-        f"(= exp(b x {beta_rank:.3f}) - 1 from the neg_log_rank row). CLAUDE.md: a teammate must reproduce "
-        f"these before they stay on the slide.",
+        f"(= exp(b x {beta_rank:.3f}) - 1 from the neg_log_rank row). Most of the units gain "
+        f"is the lower price: units = revenue / price.",
     ], files("m1_pub", "m1_plat", "rule", "free", "m1_refwin", "u_pub_0.39", "u_price")
        + ["Chart: rank_units_u2/coefs_units.csv (pooled_rank101_floor, publisher)"])
 
@@ -513,7 +513,7 @@ def build(res, charts, out):
           f"Buyers are price-sensitive: every elasticity but one launch-driven estimate lies "
           f"between {num(n['ue_fl_0.39'], 1)} and {num(n['eps'], 2)}",
           [f"Note: 2SLS and Poisson IV instrument price with the discount's start; SEs clustered "
-           f"by game. Units elasticities are weekly and from a pull request awaiting review. "
+           f"by game. Units elasticities are weekly. "
            + ITAD])
     cw = 7.5
     panel_header(s, L, TOP, cw, "Price elasticity of demand,", "estimate and 95% CI")
@@ -580,7 +580,7 @@ def build(res, charts, out):
         f"Static logit: revenue peaks where the elasticity is -1, p* = 1/alpha = "
         f"${n['dyn_pstar']:.2f}, or {n['dyn_static']:.0f}% off a ${n['dyn_list']:.2f} game. "
         f"That is about what publishers do today.",
-        f"Model A (Jacob, PR #24): adds discount fatigue, the lift's decay within a discount and the "
+        f"Model A (Jacob, analysis 3, PR #24): adds discount fatigue, the lift's decay within a discount and the "
         f"pre-discount dip, and chooses depth, length and gap. Best: {n['dyn_depth']:.0f}% for "
         f"{n['dyn_L']:.0f} days, then {n['dyn_G']:.0f} days off; bootstrap depth "
         f"{n['dyn_d_lo']:.0f}–{n['dyn_d_hi']:.0f}%, gap {n['dyn_G_lo']:.0f}–{n['dyn_G_hi']:.0f} days. "
@@ -588,13 +588,13 @@ def build(res, charts, out):
         f"best depth to {n['dyn_rng_hi']:.0f}% (gap {n['dyn_rng_G_hi']:.0f} days): hence the range. "
         f"+{n['dyn_gain']:.1f}% vs observed practice ({n['dyn_obs_depth']:.0f}%, "
         f"{n['dyn_obs_L']:.0f} days, {n['dyn_obs_G']:.0f}-day gap).",
-        f"Model B (Don-Pedro, PR #25): depth only, 7-day discounts every {n['dp_gap']:.0f} days, no "
+        f"Model B (Don-Pedro, robustness check, PR #25): depth only, 7-day discounts every {n['dp_gap']:.0f} days, no "
         f"fatigue. Best {n['dp_2sls_depth']:.0f}% at elasticity {num(n['eps'], 2)} "
         f"(+{n['dp_2sls_gain']:.1f}% a year vs never; +{n['dp_2sls_gain67']:.1f}% at 67%); "
         f"{n['dp_piv_depth']:.0f}% at the Poisson IV elasticity.",
         f"They disagree on why: A's answer moves to {n['dyn_nofat']:.0f}% without fatigue, B gets "
         f"{n['dp_2sls_depth']:.0f}% without it. "
-        "Both PRs are open; this slide changes if either changes. Seasonal sales and "
+        "Seasonal sales and "
         "effects on the publisher's other games are outside both models (lambda near 0 only "
         "rules out extra substitution within a genre). Revenue levels are model-specific; the "
         "depth is what both agree on.",
@@ -816,7 +816,7 @@ def build(res, charts, out):
     to_front(s, pg)
     notes(s, "TBD", [
         "Close on the decision, then questions.",
-        "Recommendation 2 depends on the open analysis 3 pull requests (#24, #25). Recommendation "
+        "Recommendation 2 rests on analysis 3 (#24, #25) and its fatigue term. Recommendation "
         "3 is model A's (#24): the fatigue gain from longer gaps is already priced in, and A still "
         f"picks a {n['dyn_G']:.0f}-day gap (bootstrap {n['dyn_G_lo']:.0f}-{n['dyn_G_hi']:.0f}).",
         f"The Valve cool-down point is model A's inference (DECISIONS.md, analysis 3): the 30-day "
