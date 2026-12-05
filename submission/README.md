@@ -3,7 +3,7 @@
 MGT 634 Empirical Strategy with AI, Yale SOM, Fall 2026.
 Team: Megan Ballew, Conor Flanigan, Danny Nguyen, Don-Pedro Ume, Jacob Weisman.
 
-The [slide replication guide](docs/SLIDE_REPLICATION.md) maps each presentation estimate to a table and calculation. It includes steps 25 and 29 and the deck build. The 3,673 mapped IsThereAnyDeal games include 25 empty histories. Model samples vary. The completed Poisson results are in `results/poisson/` and `results/poisson_age6/`.
+The [slide replication guide](docs/SLIDE_REPLICATION.md) maps each presentation estimate to a table and calculation. It includes steps 25 and 29 and the deck build. The completed Poisson results are in `results/poisson/` and `results/poisson_age6/`.
 
 We ask whether discounts on Steam raise sales and revenue, and how they should be designed. Methods:
 
@@ -51,7 +51,7 @@ Under our agreement with IsThereAnyDeal, the raw ITAD price data are not redistr
 | Steam store `appdetails` | Genres, publishers, release dates | `01_download.py`, `nl_02_download_appdetails.py` |
 | Steam weekly Top Sellers (`IStoreTopSellersService/GetWeeklyTopSellers`) | US top 100 by revenue, weekly, Jan 2019 to Nov 2026 | `10_download_topsellers.py --through YYYY-MM-DD` |
 | Steam news (`ISteamNews/GetNewsForApp`) | Game update posts (confound check) | `12_download_news.py` |
-| **IsThereAnyDeal API** (isthereanydeal.com) | Daily Steam prices for 3,673 games, Jan 2019 to Nov 2026 | `20_itad_lookup.py`, `21_itad_history.py`. **Requires your own ITAD API key** in `~/.itad_key` (mode 600). The network steps need the key. Offline analysis of saved panels does not. Stay within ITAD's published rate limits; we ran `--min-interval 3.2`. |
+| **IsThereAnyDeal API** (isthereanydeal.com) | Daily Steam prices, Jan 2019 to Nov 2026. Of 3,673 mapped games, 3,648 have nonempty histories. Model samples vary. | `20_itad_lookup.py`, `21_itad_history.py`. **Requires your own ITAD API key** in `~/.itad_key` (mode 600). The network steps need the key. Offline analysis of saved panels does not. Stay within ITAD's published rate limits; we ran `--min-interval 3.2`. |
 
 ## Environment
 
