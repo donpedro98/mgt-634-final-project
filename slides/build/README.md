@@ -9,29 +9,17 @@ Scripts that build `slides/steam_discounts_presentation.pptx`, the 10-slide talk
 | `build_deck.py` | Builds the `.pptx`; each slide's speaker notes list the results file behind every number |
 | `charts/` | The charts as built (PDF, SVG, 600 dpi PNG) |
 
-## Inputs not yet on `main`
+## Inputs
 
-Three result folders come from open pull requests: `rank_units_u2/` (#23), `dynamic_discount/` (#24) and `discount_opt/` (#25). Until they merge, build from a folder that combines `submission/results/` with those branches' folders:
-
-```bash
-R=/tmp/deckres; mkdir -p $R && cp -r submission/results/. $R/
-for spec in jacob/u2-ranks-to-units:rank_units_u2 jacob/a3-dynamic-discount:dynamic_discount \
-            don-pedro/discount-optimization:discount_opt; do
-  git fetch origin ${spec%%:*}
-  git archive origin/${spec%%:*} submission/results/${spec##*:} | tar -x -C /tmp
-  cp -r /tmp/submission/results/${spec##*:} $R/
-done
-```
-
-After they merge, pass `--results results` instead. The deck reads these exact commits: #23 at `8f5c053`, #24 at `759367f`, #25 at `f1ff4e2`. If a PR changes, rebuild the charts and check the slides that use it (3, 5, 6, 9, 10).
+All result folders the deck reads are on `main` (#23, #24 and #25 merged on 5 Dec), so build with `--results results`. The 5 Dec rebuild used `main` at `58f5005`; its charts and numbers are identical to the earlier build from #23 at `8f5c053`, #24 at `759367f` and #25 at `f1ff4e2`.
 
 ## Build
 
 From `submission/` (python-pptx is in the `deck` dependency group; `uv run --group deck` installs it, and a plain `uv sync` removes it again):
 
 ```bash
-MCK_SANS="Liberation Sans" uv run --group deck python -I ../slides/build/deck_charts.py --results $R --out ../slides/build/charts
-uv run --group deck python -I ../slides/build/build_deck.py --results $R --charts ../slides/build/charts \
+MCK_SANS="Liberation Sans" uv run --group deck python -I ../slides/build/deck_charts.py --results results --out ../slides/build/charts
+uv run --group deck python -I ../slides/build/build_deck.py --results results --charts ../slides/build/charts \
     --out ../slides/steam_discounts_presentation.pptx
 ```
 
