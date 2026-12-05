@@ -1318,3 +1318,11 @@ An independent check starting from the two READMEs reproduced the project estima
 - The cover now gives the presentation date, "December 10, 2026", instead of "December 2026".
 - The PDF was re-exported for the new date. PowerPoint on Don-Pedro's Mac embedded Arial in place of Liberation Sans (it had not picked up the newly installed font), which SLIDE_DESIGN.md rules out next to Georgia, so this export comes from LibreOffice, which embeds Georgia and Liberation Sans. All eleven slide 11 links keep their destinations. A PowerPoint export with both fonts loaded remains part of #28.
 - The archived full report (`reports/steam_discounts_full_report_v8.pdf`) read "[team names]" on its title line. It now reads "Team Rocket", replaced in place at the same font, size and color, as with the NetID fix of 2 Dec. The members' names are on the deck's cover and in `submission/README.md`. The decision-log appendix inside the report still quotes the old placeholder as a record. The report builders are unchanged: the historical source keeps its placeholder by design (#20).
+
+### D5 Literature check (5 Dec 2026, Don-Pedro; issue #45)
+
+- Every entry in `reports/LITERATURE.md` and its formatted source was matched to its Crossref, DataCite, NBER, arXiv or RePEc record: authors, year, title, journal, volume and pages. All matched, including the six papers on slides 2 and 11. Choi & Chen's journal is not indexed in Crossref; its details match an indexed copy of the paper.
+- The two papers listed as "found, not yet read" are now entries 21 (Tudón 2022, *QME* 20(3)) and 22 (Di Lizia 2024, Warwick WP 1505). Both summaries come from the papers' abstracts, not a full reading.
+- Slide 11's eleven links point to the right pages. Three publisher DOIs (Wiley, INFORMS) refuse scripted requests, so those were confirmed through Crossref rather than by opening them.
+- The slide 2 table (Chevalier and Goolsbee; Garg and Telang; Liebowitz and Zentner; Ghose and Han; Li, Huang and Sinha; Cao and Wang) stays as in the deck. Garg and Telang's 150-fold download ratio between ranks 1 and 200 implies a slope of ln 150 / ln 200 ≈ 0.95, the steeper b the deck tests.
+- `reports/steam_discounts_related_literature.pdf` was reprinted from the updated HTML with headless Chrome, as before.

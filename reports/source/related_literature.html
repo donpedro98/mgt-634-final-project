@@ -29,7 +29,7 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 
 <div class="box"><b>Closest comparison.</b> Cao &amp; Wang (2024) study promotions and reviews on Steam. Their model uses estimated owners. Our baseline uses reviews to estimate a price response and studies revenue-chart placement separately. The measures and designs differ. Research on buyer timing motivates testing how estimates change with the reference period and the treatment of later sales.</div>
 
-<div class="note"><b>How the citations were checked.</b> Every entry was matched to its publisher page, DOI or RePEc/NBER/arXiv record (title, authors, year, venue). Findings come from the abstract or the full text; where a detail could not be confirmed, the entry says so. Entries marked <span class="tag">working paper</span> are not peer reviewed. Five papers (#3, #4, #12, #15, #17) were first listed in the team's analysis plan (<code>docs/analysis_plan.md</code>) and checked here. A by-hand Google Scholar pass is still worth doing before the slides are final.</div>
+<div class="note"><b>How the citations were checked.</b> Every entry was matched to its publisher page, DOI or RePEc/NBER/arXiv record (title, authors, year, venue). Findings come from the abstract or the full text; where a detail could not be confirmed, the entry says so. Entries marked <span class="tag">working paper</span> are not peer reviewed. Five papers (#3, #4, #12, #15, #17) were first listed in the team's analysis plan (<code>docs/analysis_plan.md</code>) and checked here. On 5 Dec 2026 every entry was checked again against its Crossref, DataCite, NBER, arXiv or RePEc record (issue #45); all matched.</div>
 
 <h2>A. Studies that use Steam data</h2>
 <table>
@@ -58,6 +58,14 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 <td>Reviews of 6,224 Steam games, compared with mobile-app reviews; what drives daily review counts.</td>
 <td>Background on how Steam reviews arrive and what they say. (A press figure on daily review counts is left out because we could not check it in the paper.)</td>
 <td>We use review counts only as a stand-in for sales, at monthly frequency.</td></tr>
+<tr><td class="n">21</td><td class="cite">Tudón, J. (2022). Distilling network effects from Steam. <i>Quantitative Marketing and Economics</i>, 20(3), 293–312. <a href="https://doi.org/10.1007/s11129-022-09254-5">doi:10.1007/s11129-022-09254-5</a>.</td>
+<td>Steam purchases and friend networks; demand with individual fixed effects, comparing price elasticities of users with and without friends who own the game.</td>
+<td><b>Peer effects</b>: a 1% rise in friends' demand raises demand by 0.13%; a giveaway to the 1% most-connected users raises demand by about 5%.</td>
+<td>Like #5, a peer channel inside a discount's lift that we do not model.</td></tr>
+<tr><td class="n">22</td><td class="cite">Di Lizia, A. (2024). Social influence in online reviews: Evidence from the Steam store. Warwick Economics Research Paper 1505 (also CAGE Working Paper 714), July 2024. <span class="tag">working paper</span></td>
+<td>Steam reviews before and after Steam's 2019 review-system change, which reduced users' exposure to earlier ratings.</td>
+<td>A 10% higher average rating raised the chance a review is positive by 5.4% before the change and 2.8% after; a 1% higher rating is worth about a $2.50 price cut.</td>
+<td>Reviews respond to earlier reviews, and Steam's review process changed in 2019, so review counts are not a constant stand-in for sales (see the warning below).</td></tr>
 </table>
 
 <h2>B. Video-game pricing and demand (consoles and other platforms)</h2>
@@ -131,12 +139,6 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 
 <div class="warn"><b>Watch out: Steam's review prompt changed in late 2019.</b> At the end of October 2019, Steam began asking players who had played a game for a few hours to review it. GameDiscoverCo's "NB number" survey of 237 games (Carless, 3 Aug 2020) reports average sales per review of <b>81 for games launched before 2017, 57 for 2019 launches and 41 for 2020 launches</b> (medians 74, 51 and 38; overall average 63, median 58). The same post cites Jake Birkett's 2018 survey at an average of 82. Gamalytic (Jul 2023) says the prompt cut the ratio in half. These are industry sources, not peer reviewed. For us: review counts stand in for sales in Models 2, 3 and 5–7, and the stand-in is <b>not constant over 2019–2026</b>. Game and month fixed effects absorb a platform-wide shift, and the event studies compare nearby months, so the main risk is to comparisons across years (for example, the 2019–20 vs 2022+ splits). Worth one line on the credibility slide.</div>
 
-<h2>Found but not yet read</h2>
-<ul>
-<li>Tudón, J. (2022). Distilling network effects from Steam. <i>Quantitative Marketing and Economics</i>, 20, 293–312. doi:10.1007/s11129-022-09254-5. On Steam and peer reviewed; we could not get the abstract. Likely relevant to spillovers (Model 7).</li>
-<li>Di Lizia, A. (2024). Social influence in online reviews: Evidence from the Steam store. Warwick Economics Research Paper 1505. On how earlier reviews shape later ones on Steam.</li>
-</ul>
-
 <h2>Suggested related-work text for the literature slide (three lines)</h2>
 <p class="small">Slide 2 in the analysis plan, slide 3 in the earlier draft; to settle when the deck is cut.</p>
 <ul>
@@ -145,5 +147,6 @@ ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 <li><b>Timing:</b> If buyers wait for sales, static models likely overstate price sensitivity. The size on Steam is uncertain (Hendel &amp; Nevo, 2006).</li>
 </ul>
 
+<p class="small"><b>Citation check, 5 Dec 2026 (issue #45):</b> every entry's authors, year, title, journal, volume and pages were matched to its Crossref, DataCite, NBER, arXiv or RePEc record, and all matched. Choi &amp; Chen's journal is not indexed in Crossref; its details match an indexed copy of the paper. Entries 21 and 22 were added from their abstracts.</p>
 <p class="small"><b>Sources checked:</b> publisher and index records at pubsonline.informs.org (Haviv et al.; Ghose &amp; Han; Li, Huang &amp; Sinha; Cao, Hui &amp; Xu; Ishihara &amp; Ching; Dana &amp; Williams), econpapers.repec.org and ideas.repec.org (Nair; Berry; Hendel &amp; Nevo; Chevalier &amp; Goolsbee; Liu; Liebowitz &amp; Zentner; Dana &amp; Williams), aisel.aisnet.org (Garg &amp; Telang), jecr.org (Choi &amp; Chen), link.springer.com and dblp/bibbase (Lin et al.; Tudón), nber.org (Reimers et al.), arxiv.org (Murrian et al.), data.mendeley.com (dataset), the Cao &amp; Wang PDF (china-ces.org), newsletter.gamediscover.co and gamalytic.com (review ratio). The Jeong, Cho &amp; Chung timing comes from the publisher abstract linked above.</p>
 </body></html>
