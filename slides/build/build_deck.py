@@ -135,8 +135,8 @@ def text(slide, x, y, w, h, paras, **kw):
 
 def notes(slide, page, points, sources):
     # Proposed rotation only. Keep the five-minute discussion open to everyone.
-    speakers = ("Megan Ballew", "Conor Flanigan", "Jacob Weisman",
-                "Danny Nguyen", "Don-Pedro Ume")
+    speakers = ("Don-Pedro Ume", "Megan Ballew", "Conor Flanigan",
+                "Jacob Weisman", "Danny Nguyen")
     if page <= 10:
         lead = f"Proposed presenter (please confirm): {speakers[(page - 1) // 2]}"
     else:
@@ -563,8 +563,8 @@ def build(res, charts, out):
     s = content()
     zero_depth = Rs.row("dynamic_discount/fatigue_depth_scale.csv", tier="pooled", label="zero")
     pg = frame(s, 6, "Choosing a discount",
-          f"Two models favor discounts near {n['dyn_depth']:.0f}%, below the "
-          f"typical {n['dyn_obs_depth']:.0f}% discount",
+          f"Model A favors {n['dyn_rng_lo']:.0f}–{n['dyn_rng_hi']:.0f}% off across fatigue "
+          f"estimates, below the typical {n['dyn_obs_depth']:.0f}% discount",
           ["Model A chooses depth, duration and spacing. Its curve holds timing at the optimum. "
            "Model B varies only depth and omits fatigue. " + ITAD], title_w=tw, panel=True)
     panel_header(s, L, TOP, tw, "Annual revenue by discount depth,", "% above never discounting")
@@ -644,7 +644,7 @@ def build(res, charts, out):
          c(n["fatp_gap"], n["fatp_gap_se"]), c(n["fatc_gap"], n["fatc_gap_se"])],
         ["Sales in the previous 180 days", c(n["fat_n180"], n["fat_n180_se"]),
          c(n["fatp_n180"], n["fatp_n180_se"]), c(n["fatc_n91"], n["fatc_n91_se"]) + "†"],
-        ["Sales", count(n["fat_events"]), count(n["fatp_events"]), count(n["fatc_events"])],
+        ["Number of sales", count(n["fat_events"]), count(n["fatp_events"]), count(n["fatc_events"])],
     ]
     ty = table(s, rx, TOP + 0.40, [2.95, 1.55, 1.55, rw - 6.05],
                ["", "Top-100 lift, all", "Top-100 lift, publisher", "Review lift, clean"],
