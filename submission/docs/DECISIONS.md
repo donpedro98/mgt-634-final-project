@@ -1318,3 +1318,9 @@ An independent check starting from the two READMEs reproduced the project estima
 - The cover now gives the presentation date, "December 10, 2026", instead of "December 2026".
 - The PDF was re-exported for the new date. PowerPoint on Don-Pedro's Mac embedded Arial in place of Liberation Sans (it had not picked up the newly installed font), which SLIDE_DESIGN.md rules out next to Georgia, so this export comes from LibreOffice, which embeds Georgia and Liberation Sans. All eleven slide 11 links keep their destinations. A PowerPoint export with both fonts loaded remains part of #28.
 - The archived full report (`reports/steam_discounts_full_report_v8.pdf`) read "[team names]" on its title line. It now reads "Team Rocket", replaced in place at the same font, size and color, as with the NetID fix of 2 Dec. The members' names are on the deck's cover and in `submission/README.md`. The decision-log appendix inside the report still quotes the old placeholder as a record. The report builders are unchanged: the historical source keeps its placeholder by design (#20).
+
+### Retire the proposal pilot (#44, 5 Dec 2026)
+
+We removed `submission/src/pilot_analysis.py` from the submission. The proposal used it to draw three exploratory figures and write `pilot_summary.json` from the public Mendeley data. The locked environment lacks its `upshot_style` dependency. No current script calls the pilot or reads those files. Porting the figures to the course style would add a second analysis to maintain without helping anyone rebuild the submitted results.
+
+The [original script](https://github.com/donpedro98/mgt-634-final-project/blob/482c7fc4f121a0fc29fbcbc78d60b2ff5a7b2b65/submission/src/pilot_analysis.py) remains available for readers of the historical proposal runbook. The separate API feasibility check and the estimation pipeline are unchanged.
